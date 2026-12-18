@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#F5F0E8">
+<title>مساعدي الذكي 🤖</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  body {
+    font-family: 'Tajawal', sans-serif;
+    background: #F5F0E8;
+    color: #3A3F3C;
+    min-height: 100vh;
+    padding: 20px;
+    padding-bottom: 120px;
+  }
+  .container { max-width: 750px; margin: 0 auto; }
+  .header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 20px; padding: 10px 0;
+  }
+  .back-btn {
+    background: rgba(255,255,255,0.75); border: none;
+    border-radius: 12px; padding: 10px 16px;
+    font-family: inherit; font-size: 15px;
+    color: #8BA3B8; cursor: pointer;
+    text-decoration: none; font-weight: 500;
+  }
+  .page-title { font-size: 22px; font-weight: 700; color: #8BA3B8; text-align: center; flex: 1; }
+  .spacer { width: 70px; }
+
+  /* شريط المعلومات */
+  .assistant-info {
+    background: linear-gradient(135deg, rgba(139,163,184,0.15), rgba(168,181,160,0.15));
+    border-radius: 18px; padding: 16px 18px;
+    margin-bottom: 20px;
+    border: 1px solid rgba(139,163,184,0.2);
+    text-align: center;
+  }
+  .assistant-info-title {
+    font-size: 14px; font-weight: 600; color: #6B8EA3;
+    margin-bottom: 6px;
+  }
+  .assistant-info-desc {
+    font-size: 12px; color: #8B918D; line-height: 1.6;
+  }
+
+  /* أزرار الأوامر السريعة */
+  .quick-actions {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    margin-bottom: 20px;
+  }
+  .quick-btn {
+    background: rgba(255,255,255,0.85);
+    border: 1px solid rgba(139,163,184,0.2);
+    border-radius: 12px; padding: 10px 14px;
+    font-family: inherit; font-size: 13px;
+    color: #6B8EA3; cursor: pointer;
+    font-weight: 500;
+    transition: all 0.2s;
+  }
+  .quick-btn:active {
+    transform: scale(0.96);
+    background: #8BA3B8;
+    color: white;
+  }
+
+  /* المحادثة */
+  .chat-container {
+    display: flex; flex-direction: column; gap: 12px;
+    margin-bottom: 20px;
+    min-height: 300px;
+  }
+  .message {
+    max-width: 85%;
+    padding: 14px 18px;
+    border-radius: 18px;
+    font-size: 15px;
+    line-height: 1.6;
+    word-wrap: break-word;
+    animation: fadeIn 0.3s ease;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .message.user {
+    background: #8BA3B8;
+    color: white;
+    align-self: flex-start;
+    border-bottom-right-radius: 6px;
+  }
+  .message.bot {
+    background: rgba(255,255,255,0.9);
+    color: #4A554E;
+    align-self: flex-end;
+    border-bottom-left-radius: 6px;
+    border: 1px solid rgba(139,163,184,0.15);
+  }
+  .message.bot.success {
+    background: rgba(107,142,123,0.15);
+    border-color: rgba(107,142,123,0.3);
+    color: #4A7B5A;
+  }
+  .message.bot.error {
+    background: rgba(201,123,123,0.15);
+    border-color: rgba(201,123,123,0.3);
+    color: #A85A5A;
+  }
+
+  /* حقل الإدخال */
+  .input-container {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: calc(100% - 40px);
+    max-width: 710px;
+    display: flex;
+    gap: 8px;
+    background: #F5F0E8;
+    padding: 8px;
+    border-radius: 30px;
+    box-shadow: 0 -4px 20px rgba(139,163,184,0.15);
+  }
+  .input-field {
+    flex: 1;
+    padding: 14px 18px;
+    border: 1px solid rgba(139,163,184,0.2);
+    border-radius: 30px;
+    background: white;
+    font-family: inherit;
+    font-size: 15px;
+    color: #3A3F3C;
+    outline: none;
+  }
+  .input-field:focus { border-color: #8BA3B8; }
+  .send-btn {
+    width: 50px; height: 50px;
+    border-radius: 50%;
+    background: #8BA3B8;
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-size: 20px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: inherit;
+    transition: all 0.2s;
+    flex-shrink: 0;
+  }
+  .send-btn:active { transform: scale(0.92); }
+
+  .toast {
+    position: fixed; bottom: 100px; left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: #6B8E7B; color: white;
+    padding: 14px 24px; border-radius: 50px;
+    font-size: 14px; font-weight: 600;
+    box-shadow: 0 6px 20px rgba(107,142,123,0.4);
+    opacity: 0; transition: all 0.3s ease;
+    z-index: 300;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <a href="index.html" class="back-btn">← رجوع</a>
+    <div class="page-title">🤖 مساعدي الذكي</div>
+    <div class="spacer"></div>
+  </div>
+
+  <div class="assistant-info">
+    <div class="assistant-info-title">✨ كيف أساعدك؟</div>
+    <div class="assistant-info-desc">
+      اكتبي أمر مثل: "ذكريني أصلي الفجر" · "عندي هدف أقرأ 10 كتب" · "اليوم مزاجي حلو"
+    </div>
+  </div>
+
+  <div class="quick-actions">
+    <button class="quick-btn" onclick="quickAction('مهمة')">📅 مهمة</button>
+    <button class="quick-btn" onclick="quickAction('هدف')">🎯 هدف</button>
+    <button class="quick-btn" onclick="quickAction('عادة')">🌱 عادة</button>
+    <button class="quick-btn" onclick="quickAction('يومية')">📖 يومية</button>
+    <button class="quick-btn" onclick="clearHistory()">🗑️ مسح</button>
+  </div>
+
+  <div class="chat-container" id="chatContainer"></div>
+</div>
+
+<div class="input-container">
+  <input type="text" class="input-field" id="inputField" placeholder="اكتبي أمرك..." onkeypress="if(event.key==='Enter') sendMessage()">
+  <button class="send-btn" onclick="sendMessage()">📤</button>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  let chatHistory = [];
+  try { chatHistory = JSON.parse(localStorage.getItem('assistantChat') || '[]'); } catch(e) { chatHistory = []; }
+
+  function save() {
+    try { localStorage.setItem('assistantChat', JSON.stringify(chatHistory.slice(-50))); } catch(e) {}
+  }
+  function escapeHtml(t) {
+    const div = document.createElement('div');
+    div.textContent = t;
+    return div.innerHTML;
+  }
+  function showToast(msg) {
+    const toast = document.getElementById('toast');
+    toast.textContent = msg;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 2000);
+  }
+  function dateKey(d) {
+    return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+  }
+
+  function addMessage(text, type = 'user', extraClass = '') {
+    const msg = { text, type, extraClass, time: Date.now() };
+    chatHistory.push(msg);
+    save();
+    renderChat();
+  }
+
+  function renderChat() {
+    const container = document.getElementById('chatContainer');
+    container.innerHTML = '';
+    if (chatHistory.length === 0) {
+      container.innerHTML = `
+        <div class="message bot" style="align-self:center;max-width:90%;text-align:center;">
+          🤖 مرحباً! أنا مساعدك الذكي<br>
+          <span style="font-size:13px;color:#8B918D;">اكتبي "ذكريني..." أو اضغطي على أحد الأزرار فوق</span>
+        </div>
+      `;
+      return;
+    }
+    chatHistory.forEach(m => {
+      const div = document.createElement('div');
+      div.className = `message ${m.type} ${m.extraClass || ''}`;
+      div.innerHTML = escapeHtml(m.text).replace(/\n/g, '<br>');
+      container.appendChild(div);
+    });
+    // Scroll to bottom
+    window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+  }
+
+  // ===== فهم الأوامر =====
+  function processCommand(text) {
+    const t = text.trim().toLowerCase();
+    
+    // 1. أمر إضافة مهمة
+    if (t.includes('ذكريني') || t.includes('مهمة') || t.includes('تذكريني') || t.includes('أضيفي مهمة') || t.includes('أضف مهمة')) {
+      let taskTitle = text.replace(/ذكريني|تذكريني|مهمة|أضيفي مهمة|أضف مهمة|أضيفي|أضف/gi, '').trim();
+      taskTitle = taskTitle.replace(/^ب|^أن|^اني|^إني/i, '').trim();
+      if (!taskTitle) {
+        return { response: '✏️ اكتبي: "ذكريني + المهمة"\nمثلاً: "ذكريني أصلي الفجر"', type: 'error' };
+      }
+      return addTask(taskTitle);
+    }
+    
+    // 2. أمر إضافة هدف
+    if (t.includes('هدف') || t.includes('أريد أن') || t.includes('أبا') || t.includes('نفسي')) {
+      let goalTitle = text.replace(/عندي هدف|هدفي|أريد أن|أبا|نفسي|أضيفي هدف|أضف هدف|أضيفي|أضف/gi, '').trim();
+      if (!goalTitle || goalTitle.length < 3) {
+        return { response: '✏️ اكتبي: "عندي هدف + الهدف"\nمثلاً: "عندي هدف أقرأ 10 كتب"', type: 'error' };
+      }
+      return addGoal(goalTitle);
+    }
+    
+    // 3. أمر إضافة عادة
+    if (t.includes('عادة') || t.includes('عادة جديدة') || t.includes('أضيفي عادة') || t.includes('أضف عادة')) {
+      let habitTitle = text.replace(/عادة جديدة|عادة|أضيفي عادة|أضف عادة|أضيفي|أضف/gi, '').trim();
+      if (!habitTitle) {
+        return { response: '✏️ اكتبي: "عادة جديدة + الاسم"\nمثلاً: "عادة جديدة قراءة القرآن"', type: 'error' };
+      }
+      return addHabit(habitTitle);
+    }
+    
+    // 4. أمر مزاج
+    if (t.includes('مزاجي') || t.includes('مزاج')) {
+      if (t.includes('حلو') || t.includes('ممتاز') || t.includes('سعيد') || t.includes('فرحان')) {
+        return { response: '😊 الله يديم عليك السعادة! لا تنسي تكتبين يومياتك في قسم 📖 يومياتي.', type: 'success' };
+      } else if (t.includes('تعبان') || t.includes('تعب') || t.includes('حزين') || t.includes('زعلان')) {
+        return { response: '🤍 الله يعينك، خذي وقت للراحة. افتحي 📖 يومياتي وفضفضي بأي شي في خاطرك.', type: 'success' };
+      } else {
+        return { response: '💭 اكتبي: "اليوم مزاجي حلو" أو "اليوم مزاجي تعبان"', type: 'success' };
+      }
+    }
+    
+    // 5. أمر مساعدة
+    if (t.includes('مساعدة') || t.includes('ساعدني') || t.includes('كيف')) {
+      return { 
+        response: '🤖 أقدر أساعدك في:\n\n📅 إضافة مهمة: "ذكريني + المهمة"\n🎯 إضافة هدف: "عندي هدف + الهدف"\n🌱 إضافة عادة: "عادة جديدة + الاسم"\n📖 تسجيل مزاج: "اليوم مزاجي حلو"\n\nأو اضغطي على الأزرار السريعة فوق!', 
+        type: 'success' 
+      };
+    }
+    
+    // 6. رد افتراضي
+    return { 
+      response: '🤔 ما فهمت. جربي:\n\n• "ذكريني أصلي الفجر"\n• "عندي هدف أقرأ 10 كتب"\n• "عادة جديدة قراءة القرآن"\n• "مساعدة" للقائمة الكاملة',
+      type: 'error'
+    };
+  }
+
+  function addTask(title) {
+    let tasks = [];
+    try { tasks = JSON.parse(localStorage.getItem('plannerTasks') || '[]'); } catch(e) {}
+    const today = dateKey(new Date());
+    tasks.push({
+      id: 't_' + Date.now() + '_' + Math.random().toString(36).substr(2,4),
+      title, desc: '', date: today, time: '', priority: 'medium', done: false
+    });
+    localStorage.setItem('plannerTasks', JSON.stringify(tasks));
+    return { 
+      response: `✅ تمت إضافة المهمة:\n"${title}"\n📅 في اليوم ${today}\n\nافتحي قسم 📅 منظمي لتشوفينها!`, 
+      type: 'success' 
+    };
+  }
+
+  function addGoal(title) {
+    let goals = [];
+    try { goals = JSON.parse(localStorage.getItem('goalsData') || '[]'); } catch(e) {}
+    goals.push({
+      id: 'goal_' + Date.now() + '_' + Math.random().toString(36).substr(2,4),
+      name: title, desc: '',
+      targetDate: '', status: 'active',
+      category: 'شخصي', steps: [], dream: false
+    });
+    localStorage.setItem('goalsData', JSON.stringify(goals));
+    return { 
+      response: `✅ تمت إضافة الهدف:\n"${title}"\n\nافتحي قسم 🎯 أهدافي لتشوفينه!`, 
+      type: 'success' 
+    };
+  }
+
+  function addHabit(title) {
+    let habits = [];
+    try { habits = JSON.parse(localStorage.getItem('habits') || '[]'); } catch(e) {}
+    habits.push({
+      id: 'h_' + Date.now() + '_' + Math.random().toString(36).substr(2,5),
+      name: title, category: 'شخصية', history: []
+    });
+    localStorage.setItem('habits', JSON.stringify(habits));
+    return { 
+      response: `✅ تمت إضافة العادة:\n"${title}"\n\nافتحي قسم 🌱 عاداتي لتشوفينها!`, 
+      type: 'success' 
+    };
+  }
+
+  function sendMessage() {
+    const input = document.getElementById('inputField');
+    const text = input.value.trim();
+    if (!text) return;
+    
+    addMessage(text, 'user');
+    input.value = '';
+    
+    setTimeout(() => {
+      const result = processCommand(text);
+      addMessage(result.response, 'bot', result.type);
+    }, 400);
+  }
+
+  function quickAction(type) {
+    const examples = {
+      'مهمة': 'ذكريني أصلي الفجر',
+      'هدف': 'عندي هدف أقرأ 10 كتب',
+      'عادة': 'عادة جديدة قراءة القرآن',
+      'يومية': 'اليوم مزاجي حلو'
+    };
+    const input = document.getElementById('inputField');
+    input.value = examples[type] || '';
+    input.focus();
+  }
+
+  function clearHistory() {
+    if (!confirm('تأكيد مسح المحادثة؟')) return;
+    chatHistory = [];
+    save();
+    renderChat();
+    showToast('✓ تم المسح');
+  }
+
+  renderChat();
+</script>
+</body>
+</html>
