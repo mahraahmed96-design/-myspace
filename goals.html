@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#F5F0E8">
+<title>أهدافي 🎯</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  body {
+    font-family: 'Tajawal', sans-serif;
+    background: #F5F0E8;
+    color: #3A3F3C;
+    min-height: 100vh;
+    padding: 20px;
+    padding-bottom: 100px;
+  }
+  .container { max-width: 750px; margin: 0 auto; }
+  .header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 20px; padding: 10px 0;
+  }
+  .back-btn {
+    background: rgba(255,255,255,0.75); border: none;
+    border-radius: 12px; padding: 10px 16px;
+    font-family: inherit; font-size: 15px;
+    color: #6B8E7B; cursor: pointer;
+    text-decoration: none; font-weight: 500;
+  }
+  .page-title { font-size: 22px; font-weight: 700; color: #6B8E7B; text-align: center; flex: 1; }
+  .spacer { width: 70px; }
+
+  .main-tabs {
+    display: flex; gap: 6px;
+    background: rgba(255,255,255,0.5);
+    padding: 6px; border-radius: 16px; margin-bottom: 20px;
+  }
+  .main-tab {
+    flex: 1; padding: 10px 8px; border: none;
+    background: transparent; border-radius: 12px;
+    font-family: inherit; font-size: 12px; font-weight: 500;
+    color: #6B756F; cursor: pointer; transition: all 0.2s;
+  }
+  .main-tab.active {
+    background: #6B8E7B; color: white;
+    box-shadow: 0 2px 8px rgba(107,142,123,0.3);
+  }
+
+  .filter-tabs {
+    display: flex; gap: 6px; margin-bottom: 16px;
+    overflow-x: auto; padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+  .filter-tabs::-webkit-scrollbar { display: none; }
+  .filter-tab {
+    background: rgba(255,255,255,0.7);
+    border: 1px solid rgba(107,142,123,0.15);
+    border-radius: 12px; padding: 8px 14px;
+    font-family: inherit; font-size: 12px;
+    color: #6B756F; cursor: pointer;
+    white-space: nowrap; font-weight: 500;
+    flex-shrink: 0;
+  }
+  .filter-tab.active {
+    background: #6B8E7B; color: white; border-color: #6B8E7B;
+  }
+
+  /* بطاقة الهدف */
+  .goal-card {
+    background: rgba(255,255,255,0.85);
+    border-radius: 18px; padding: 18px;
+    margin-bottom: 12px;
+    border-right: 4px solid #6B8E7B;
+    box-shadow: 0 2px 10px rgba(107,142,123,0.06);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .goal-card:active { transform: scale(0.98); }
+  .goal-card.completed { opacity: 0.7; border-right-color: #C9A96E; }
+  .goal-card.postponed { opacity: 0.7; border-right-color: #A8AEA9; }
+  .goal-card.category-ديني { border-right-color: #6B8E7B; }
+  .goal-card.category-صحي { border-right-color: #C97B7B; }
+  .goal-card.category-مهني { border-right-color: #8BA3B8; }
+  .goal-card.category-مالي { border-right-color: #B8935A; }
+  .goal-card.category-شخصي { border-right-color: #B8A3C9; }
+  .goal-card.category-تعليمي { border-right-color: #A8B5A0; }
+
+  .goal-header {
+    display: flex; justify-content: space-between;
+    align-items: flex-start; margin-bottom: 10px;
+  }
+  .goal-title {
+    font-size: 16px; font-weight: 700; color: #4A554E;
+    flex: 1; margin-bottom: 4px;
+  }
+  .goal-card.completed .goal-title { text-decoration: line-through; }
+  .goal-status {
+    font-size: 11px; padding: 4px 10px;
+    border-radius: 10px; font-weight: 600;
+  }
+  .goal-status.active { background: rgba(107,142,123,0.15); color: #6B8E7B; }
+  .goal-status.completed { background: rgba(201,169,110,0.2); color: #B8935A; }
+  .goal-status.postponed { background: rgba(168,174,169,0.2); color: #8B918D; }
+  .goal-desc {
+    font-size: 13px; color: #8B918D; line-height: 1.6;
+    margin-bottom: 10px;
+  }
+  .goal-meta {
+    display: flex; gap: 10px; flex-wrap: wrap;
+    font-size: 12px; color: #8B918D;
+    margin-bottom: 10px;
+  }
+  .goal-progress-bar {
+    height: 8px; background: rgba(107,142,123,0.15);
+    border-radius: 10px; overflow: hidden;
+    margin-bottom: 6px;
+  }
+  .goal-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #6B8E7B, #8BA3B8);
+    border-radius: 10px;
+    transition: width 0.5s ease;
+  }
+  .goal-progress-text {
+    font-size: 11px; color: #8B918D; text-align: left;
+  }
+
+  /* خطوات الهدف */
+  .steps-section {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px dashed rgba(107,142,123,0.2);
+  }
+  .steps-title {
+    font-size: 12px; font-weight: 600; color: #6B8E7B;
+    margin-bottom: 8px;
+  }
+  .step-item {
+    display: flex; align-items: center; gap: 8px;
+    padding: 6px 0;
+    font-size: 13px;
+  }
+  .step-check {
+    width: 20px; height: 20px;
+    border-radius: 6px; border: 2px solid rgba(107,142,123,0.3);
+    background: transparent; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    color: transparent; font-size: 12px;
+    flex-shrink: 0; font-family: inherit;
+  }
+  .step-item.done .step-check {
+    background: #6B8E7B; border-color: #6B8E7B; color: white;
+  }
+  .step-item.done .step-text {
+    text-decoration: line-through; opacity: 0.6;
+  }
+  .step-text { flex: 1; color: #4A554E; }
+  .step-delete {
+    background: none; border: none; font-size: 14px;
+    color: #C4A8B8; cursor: pointer; padding: 4px;
+    opacity: 0.5; font-family: inherit;
+  }
+  .add-step-btn {
+    background: rgba(107,142,123,0.1); border: none;
+    border-radius: 8px; padding: 6px 12px;
+    font-family: inherit; font-size: 12px;
+    color: #6B8E7B; cursor: pointer;
+    font-weight: 600; margin-top: 6px;
+  }
+
+  .empty-state {
+    text-align: center; padding: 40px 20px;
+    color: #A8AEA9; font-size: 14px; line-height: 1.8;
+  }
+  .empty-state-icon { font-size: 48px; margin-bottom: 12px; display: block; opacity: 0.6; }
+
+  .add-btn {
+    position: fixed; bottom: 25px; left: 50%;
+    transform: translateX(-50%);
+    background: #6B8E7B; color: white; border: none;
+    border-radius: 50px; padding: 16px 28px;
+    font-family: inherit; font-size: 16px; font-weight: 600;
+    cursor: pointer; box-shadow: 0 6px 20px rgba(107,142,123,0.4);
+    display: flex; align-items: center; gap: 8px; z-index: 100;
+  }
+
+  .modal-overlay {
+    position: fixed; inset: 0;
+    background: rgba(58,63,60,0.5);
+    display: none; align-items: flex-end; justify-content: center;
+    z-index: 200; backdrop-filter: blur(4px);
+  }
+  .modal-overlay.show { display: flex; }
+  .modal {
+    background: #F5F0E8; width: 100%; max-width: 500px;
+    border-radius: 24px 24px 0 0; padding: 24px 20px 30px;
+    max-height: 85vh; overflow-y: auto;
+  }
+  .modal-title {
+    font-size: 18px; font-weight: 700; color: #6B8E7B;
+    margin-bottom: 16px; text-align: center;
+  }
+  .modal-input, .modal-textarea {
+    width: 100%; padding: 13px 15px;
+    border: 1px solid rgba(107,142,123,0.2);
+    border-radius: 12px; background: white;
+    font-family: inherit; font-size: 15px; color: #3A3F3C;
+    margin-bottom: 12px; outline: none;
+  }
+  .modal-textarea { min-height: 70px; resize: vertical; line-height: 1.6; }
+  .modal-input:focus, .modal-textarea:focus { border-color: #6B8E7B; }
+  .modal-label { font-size: 13px; color: #6B756F; margin-bottom: 6px; display: block; font-weight: 500; }
+  .category-select {
+    display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px;
+  }
+  .cat-opt {
+    background: rgba(255,255,255,0.8);
+    border: 1px solid rgba(107,142,123,0.15);
+    border-radius: 10px; padding: 8px 12px;
+    font-family: inherit; font-size: 13px;
+    color: #6B756F; cursor: pointer;
+    transition: all 0.2s;
+  }
+  .cat-opt.selected {
+    background: #6B8E7B; color: white; border-color: #6B8E7B;
+  }
+  .modal-actions { display: flex; gap: 10px; margin-top: 8px; }
+  .modal-btn {
+    flex: 1; padding: 13px; border: none; border-radius: 12px;
+    font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer;
+  }
+  .modal-btn.primary { background: #6B8E7B; color: white; }
+  .modal-btn.secondary { background: rgba(107,142,123,0.1); color: #6B8E7B; }
+  .modal-btn.danger { background: rgba(201,123,123,0.15); color: #C97B7B; }
+
+  .toast {
+    position: fixed; bottom: 30px; left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: #6B8E7B; color: white;
+    padding: 14px 24px; border-radius: 50px;
+    font-size: 14px; font-weight: 600;
+    box-shadow: 0 6px 20px rgba(107,142,123,0.4);
+    opacity: 0; transition: all 0.3s ease;
+    z-index: 300;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <a href="index.html" class="back-btn">← رجوع</a>
+    <div class="page-title">🎯 أهدافي</div>
+    <div class="spacer"></div>
+  </div>
+
+  <div class="main-tabs">
+    <button class="main-tab active" onclick="switchView('goals')">🎯 أهدافي</button>
+    <button class="main-tab" onclick="switchView('steps')">✅ خطواتي</button>
+    <button class="main-tab" onclick="switchView('dreams')">🌟 أحلامي</button>
+  </div>
+
+  <div id="viewContent"></div>
+</div>
+
+<button class="add-btn" onclick="openGoalModal()">➕ هدف جديد</button>
+
+<!-- نافذة الهدف -->
+<div class="modal-overlay" id="goalModal" onclick="closeGoalOnBg(event)">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="modal-title" id="goalModalTitle">هدف جديد 🎯</div>
+    <label class="modal-label">اسم الهدف</label>
+    <input type="text" class="modal-input" id="goalName" placeholder="مثلاً: أحفظ القرآن">
+    <label class="modal-label">الوصف (اختياري)</label>
+    <textarea class="modal-textarea" id="goalDesc" placeholder="ليش هذا الهدف مهم لك؟"></textarea>
+    <label class="modal-label">التصنيف</label>
+    <div class="category-select" id="goalCategorySelect"></div>
+    <div style="display:flex;gap:10px;margin-bottom:12px;">
+      <div style="flex:1;">
+        <label class="modal-label">التاريخ المستهدف</label>
+        <input type="date" class="modal-input" id="goalDate">
+      </div>
+      <div style="flex:1;">
+        <label class="modal-label">الحالة</label>
+        <select class="modal-input" id="goalStatus">
+          <option value="active">قيد التنفيذ</option>
+          <option value="completed">مكتمل</option>
+          <option value="postponed">مؤجل</option>
+        </select>
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="modal-btn secondary" onclick="closeGoalModal()">إلغاء</button>
+      <button class="modal-btn primary" onclick="saveGoal()">حفظ</button>
+    </div>
+  </div>
+</div>
+
+<!-- نافذة الخطوة -->
+<div class="modal-overlay" id="stepModal" onclick="closeStepOnBg(event)">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="modal-title">خطوة جديدة ✅</div>
+    <label class="modal-label">نص الخطوة</label>
+    <input type="text" class="modal-input" id="stepText" placeholder="مثلاً: أقرأ صفحة يومياً">
+    <div class="modal-actions">
+      <button class="modal-btn secondary" onclick="closeStepModal()">إلغاء</button>
+      <button class="modal-btn primary" onclick="saveStep()">إضافة</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">✓ تم الحفظ</div>
+
+<script>
+  let goals = [];
+  try { goals = JSON.parse(localStorage.getItem('goalsData') || '[]'); } catch(e) { goals = []; }
+
+  let currentView = 'goals';
+  let currentFilter = 'all';
+  let currentEditingId = null;
+  let currentStepGoalId = null;
+  let selectedCategory = 'شخصي';
+
+  const CATEGORIES = [
+    { id: 'ديني', icon: '🕌' },
+    { id: 'صحي', icon: '💪' },
+    { id: 'مهني', icon: '💼' },
+    { id: 'مالي', icon: '💰' },
+    { id: 'شخصي', icon: '🌟' },
+    { id: 'تعليمي', icon: '📚' }
+  ];
+
+  const STATUS_LABELS = {
+    active: 'قيد التنفيذ',
+    completed: 'مكتمل',
+    postponed: 'مؤجل'
+  };
+
+  function save() {
+    try { localStorage.setItem('goalsData', JSON.stringify(goals)); } catch(e) {}
+  }
+  function escapeHtml(t) {
+    const div = document.createElement('div');
+    div.textContent = t;
+    return div.innerHTML;
+  }
+  function showToast(msg) {
+    const toast = document.getElementById('toast');
+    toast.textContent = msg;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 2000);
+  }
+  function dateKey(d) {
+    return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+  }
+  function daysUntil(dateStr) {
+    if (!dateStr) return null;
+    const target = new Date(dateStr);
+    const today = new Date();
+    today.setHours(0,0,0,0);
+    const diff = Math.ceil((target - today) / (1000 * 60 * 60 * 24));
+    return diff;
+  }
+
+  function switchView(view) {
+    currentView = view;
+    document.querySelectorAll('.main-tab').forEach((btn, i) => {
+      const views = ['goals','steps','dreams'];
+      btn.classList.toggle('active', views[i] === view);
+    });
+    document.querySelector('.add-btn').textContent = view === 'dreams' ? '➕ حلم جديد' : '➕ هدف جديد';
+    render();
+  }
+
+  function render() {
+    const content = document.getElementById('viewContent');
+    if (currentView === 'goals') renderGoals(content, false);
+    else if (currentView === 'steps') renderStepsView(content);
+    else if (currentView === 'dreams') renderGoals(content, true);
+  }
+
+  // ===== الأهداف =====
+  function renderGoals(container, isDream) {
+    let filtered = goals.filter(g => isDream ? g.dream : !g.dream);
+
+    let html = '';
+    
+    if (!isDream) {
+      html += '<div class="filter-tabs">';
+      const filters = [
+        { id: 'all', label: 'الكل' },
+        { id: 'active', label: '⏳ قيد التنفيذ' },
+        { id: 'completed', label: '✅ مكتمل' },
+        { id: 'postponed', label: '⏸️ مؤجل' }
+      ];
+      filters.forEach(f => {
+        html += `<button class="filter-tab ${currentFilter === f.id ? 'active' : ''}" onclick="setFilter('${f.id}')">${f.label}</button>`;
+      });
+      html += '</div>';
+      
+      if (currentFilter !== 'all') {
+        filtered = filtered.filter(g => g.status === currentFilter);
+      }
+    }
+
+    if (filtered.length === 0) {
+      html += `<div class="empty-state">
+        <span class="empty-state-icon">${isDream ? '🌟' : '🎯'}</span>
+        ${isDream ? 'ما فيه أحلام بعد<br>اكتبي أحلامك الكبيرة هنا' : 'ما فيه أهداف بعد<br>اضغط "➕ هدف جديد" للبدء'}
+      </div>`;
+    } else {
+      filtered.sort((a,b) => {
+        const order = { active: 0, completed: 1, postponed: 2 };
+        return (order[a.status || 'active']) - (order[b.status || 'active']);
+      });
+      filtered.forEach(g => {
+        const steps = g.steps || [];
+        const doneSteps = steps.filter(s => s.done).length;
+        const progress = steps.length > 0 ? Math.round((doneSteps / steps.length) * 100) : (g.status === 'completed' ? 100 : 0);
+        const cat = CATEGORIES.find(c => c.id === g.category);
+        const status = g.status || 'active';
+        const days = daysUntil(g.targetDate);
+
+        let daysText = '';
+        if (days !== null && status !== 'completed') {
+          if (days < 0) daysText = `⚠️ متأخر ${Math.abs(days)} يوم`;
+          else if (days === 0) daysText = '📅 اليوم!';
+          else daysText = `📅 ${days} يوم متبقي`;
+        }
+
+        html += `
+          <div class="goal-card category-${g.category} ${status === 'completed' ? 'completed' : ''} ${status === 'postponed' ? 'postponed' : ''}" onclick="openGoalModal('${g.id}')">
+            <div class="goal-header">
+              <div class="goal-title">${cat ? cat.icon : '🎯'} ${escapeHtml(g.name)}</div>
+              <div class="goal-status ${status}">${STATUS_LABELS[status]}</div>
+            </div>
+            ${g.desc ? `<div class="goal-desc">${escapeHtml(g.desc)}</div>` : ''}
+            <div class="goal-meta">
+              ${daysText ? `<span>${daysText}</span>` : ''}
+              ${steps.length > 0 ? `<span>✅ ${doneSteps}/${steps.length} خطوة</span>` : ''}
+            </div>
+            <div class="goal-progress-bar">
+              <div class="goal-progress-fill" style="width:${progress}%"></div>
+            </div>
+            <div class="goal-progress-text">${progress}% مكتمل</div>
+            ${!isDream && steps.length > 0 ? `
+              <div class="steps-section" onclick="event.stopPropagation()">
+                <div class="steps-title">📋 خطوات الهدف</div>
+                ${steps.map(s => `
+                  <div class="step-item ${s.done ? 'done' : ''}">
+                    <button class="step-check" onclick="toggleStep('${g.id}','${s.id}')">✓</button>
+                    <span class="step-text">${escapeHtml(s.text)}</span>
+                    <button class="step-delete" onclick="deleteStep('${g.id}','${s.id}')">🗑️</button>
+                  </div>
+                `).join('')}
+                <button class="add-step-btn" onclick="openStepModal('${g.id}')">➕ إضافة خطوة</button>
+              </div>
+            ` : ''}
+            ${!isDream && steps.length === 0 ? `
+              <div class="steps-section" onclick="event.stopPropagation()">
+                <button class="add-step-btn" onclick="openStepModal('${g.id}')">➕ إضافة خطوة</button>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      });
+    }
+    container.innerHTML = html;
+  }
+
+  function renderStepsView(container) {
+    const allSteps = [];
+    goals.forEach(g => {
+      if (g.dream) return;
+      (g.steps || []).forEach(s => {
+        allSteps.push({ goal: g, step: s });
+      });
+    });
+
+    const pending = allSteps.filter(x => !x.step.done);
+    const done = allSteps.filter(x => x.step.done);
+
+    let html = '';
+    if (allSteps.length === 0) {
+      html = `<div class="empty-state">
+        <span class="empty-state-icon">✅</span>
+        ما فيه خطوات بعد<br>
+        أضيفي خطوات لأهدافك
+      </div>`;
+    } else {
+      html += `<div class="filter-tabs">
+        <button class="filter-tab active">⏳ قيد التنفيذ (${pending.length})</button>
+        <button class="filter-tab">✅ منجزة (${done.length})</button>
+      </div>`;
+
+      if (pending.length > 0) {
+        html += '<div style="font-size:13px;color:#6B756F;font-weight:600;margin-bottom:8px;">⏳ خطوات قيد التنفيذ:</div>';
+        pending.forEach(x => {
+          html += `
+            <div class="step-item" style="background:rgba(255,255,255,0.85);padding:12px;border-radius:12px;margin-bottom:8px;">
+              <button class="step-check" onclick="toggleStep('${x.goal.id}','${x.step.id}')">✓</button>
+              <div class="step-text">
+                ${escapeHtml(x.step.text)}
+                <div style="font-size:11px;color:#8B918D;margin-top:4px;">🎯 ${escapeHtml(x.goal.name)}</div>
+              </div>
+            </div>
+          `;
+        });
+      }
+
+      if (done.length > 0) {
+        html += '<div style="font-size:13px;color:#6B756F;font-weight:600;margin:16px 0 8px;">✅ خطوات منجزة:</div>';
+        done.forEach(x => {
+          html += `
+            <div class="step-item done" style="background:rgba(255,255,255,0.6);padding:12px;border-radius:12px;margin-bottom:8px;opacity:0.7;">
+              <button class="step-check" onclick="toggleStep('${x.goal.id}','${x.step.id}')">✓</button>
+              <div class="step-text">
+                ${escapeHtml(x.step.text)}
+                <div style="font-size:11px;color:#8B918D;margin-top:4px;">🎯 ${escapeHtml(x.goal.name)}</div>
+              </div>
+            </div>
+          `;
+        });
+      }
+    }
+    container.innerHTML = html;
+  }
+
+  function setFilter(f) {
+    currentFilter = f;
+    render();
+  }
+
+  // ===== إضافة / تعديل هدف =====
+  function openGoalModal(id) {
+    const isDream = currentView === 'dreams';
+    document.getElementById('goalModalTitle').textContent = id ? 'تعديل الهدف' : (isDream ? 'حلم جديد 🌟' : 'هدف جديد 🎯');
+    
+    if (id) {
+      const g = goals.find(x => x.id === id);
+      if (!g) return;
+      currentEditingId = id;
+      document.getElementById('goalName').value = g.name;
+      document.getElementById('goalDesc').value = g.desc || '';
+      document.getElementById('goalDate').value = g.targetDate || '';
+      document.getElementById('goalStatus').value = g.status || 'active';
+      selectedCategory = g.category || 'شخصي';
+    } else {
+      currentEditingId = null;
+      document.getElementById('goalName').value = '';
+      document.getElementById('goalDesc').value = '';
+      document.getElementById('goalDate').value = '';
+      document.getElementById('goalStatus').value = 'active';
+      selectedCategory = 'شخصي';
+    }
+    renderCategorySelect();
+    document.getElementById('goalModal').classList.add('show');
+  }
+
+  function renderCategorySelect() {
+    const sel = document.getElementById('goalCategorySelect');
+    sel.innerHTML = '';
+    CATEGORIES.forEach(c => {
+      const btn = document.createElement('button');
+      btn.className = 'cat-opt' + (selectedCategory === c.id ? ' selected' : '');
+      btn.textContent = `${c.icon} ${c.id}`;
+      btn.onclick = () => {
+        selectedCategory = c.id;
+        renderCategorySelect();
+      };
+      sel.appendChild(btn);
+    });
+  }
+
+  function closeGoalModal() {
+    document.getElementById('goalModal').classList.remove('show');
+    currentEditingId = null;
+  }
+  function closeGoalOnBg(e) { if (e.target.id === 'goalModal') closeGoalModal(); }
+
+  function saveGoal() {
+    const name = document.getElementById('goalName').value.trim();
+    const desc = document.getElementById('goalDesc').value.trim();
+    const targetDate = document.getElementById('goalDate').value;
+    const status = document.getElementById('goalStatus').value;
+    if (!name) { showToast('اكتبي اسم الهدف'); return; }
+
+    const isDream = currentView === 'dreams';
+    
+    if (currentEditingId) {
+      const g = goals.find(x => x.id === currentEditingId);
+      if (g) {
+        g.name = name;
+        g.desc = desc;
+        g.targetDate = targetDate;
+        g.status = status;
+        g.category = selectedCategory;
+      }
+    } else {
+      goals.push({
+        id: 'goal_' + Date.now() + '_' + Math.random().toString(36).substr(2,4),
+        name, desc, targetDate, status,
+        category: selectedCategory,
+        steps: [],
+        dream: isDream
+      });
+    }
+    save();
+    closeGoalModal();
+    render();
+    showToast('✓ تم الحفظ');
+  }
+
+  // ===== الخطوات =====
+  function openStepModal(goalId) {
+    currentStepGoalId = goalId;
+    document.getElementById('stepText').value = '';
+    document.getElementById('stepModal').classList.add('show');
+  }
+  function closeStepModal() {
+    document.getElementById('stepModal').classList.remove('show');
+    currentStepGoalId = null;
+  }
+  function closeStepOnBg(e) { if (e.target.id === 'stepModal') closeStepModal(); }
+
+  function saveStep() {
+    const text = document.getElementById('stepText').value.trim();
+    if (!text) { showToast('اكتبي نص الخطوة'); return; }
+    const g = goals.find(x => x.id === currentStepGoalId);
+    if (!g) return;
+    if (!g.steps) g.steps = [];
+    g.steps.push({
+      id: 's_' + Date.now() + '_' + Math.random().toString(36).substr(2,4),
+      text, done: false
+    });
+    save();
+    closeStepModal();
+    render();
+    showToast('✓ تمت الإضافة');
+  }
+
+  function toggleStep(goalId, stepId) {
+    const g = goals.find(x => x.id === goalId);
+    if (!g) return;
+    const s = (g.steps || []).find(x => x.id === stepId);
+    if (s) {
+      s.done = !s.done;
+      save();
+      render();
+    }
+  }
+
+  function deleteStep(goalId, stepId) {
+    if (!confirm('تأكيد حذف الخطوة؟')) return;
+    const g = goals.find(x => x.id === goalId);
+    if (!g) return;
+    g.steps = (g.steps || []).filter(x => x.id !== stepId);
+    save();
+    render();
+    showToast('✓ تم الحذف');
+  }
+
+  render();
+</script>
+</body>
+</html>
