@@ -728,3 +728,15 @@
 
   function closeModal() { document.getElementById('modal').classList.remove('show'); }
   function closeModalOnBg(e) { if (e.target.id === 'modal') closeModal(); }
+   document.querySelectorAll('.priority-opt').forEach(btn => {
+    btn.onclick = () => {
+      selectedPriority = btn.dataset.p;
+      document.querySelectorAll('.priority-opt').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+    };
+  });
+
+  render();
+</script>
+</body>
+</html>
