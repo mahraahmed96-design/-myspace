@@ -13,7 +13,7 @@
   .title{font-size:19px;font-weight:700;color:#B8A3C9;flex:1;text-align:center}
   .tabs{display:flex;gap:4px;background:rgba(255,255,255,0.5);padding:6px;border-radius:16px;margin-bottom:20px;overflow-x:auto}
   .tabs::-webkit-scrollbar{display:none}
-  .tab{flex:1;min-width:74px;padding:10px 4px;border:none;background:transparent;border-radius:12px;font:500 11px 'Tajawal';color:#6B756F;cursor:pointer;white-space:nowrap}
+  .tab{flex:1;min-width:70px;padding:10px 4px;border:none;background:transparent;border-radius:12px;font:500 10px 'Tajawal';color:#6B756F;cursor:pointer;white-space:nowrap}
   .tab.active{background:#B8A3C9;color:#fff}
   .board{background:rgba(255,255,255,0.85);border-radius:20px;padding:18px;margin-bottom:16px;border:1px solid rgba(184,163,201,0.15)}
   .status{display:flex;justify-content:space-between;gap:8px;margin-bottom:16px;padding:10px 14px;background:rgba(184,163,201,0.1);border-radius:12px;font:600 13px 'Tajawal';color:#6B5A7B;flex-wrap:wrap}
@@ -36,7 +36,6 @@
   .sopt.ok{background:#8BA88B;color:#fff}
   .sopt.no{background:#C97B7B;color:#fff}
   .lbl{font-size:12px;color:#8B918D;margin-bottom:6px;font-weight:500}
- 
   .row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
   .cbtn{width:34px;height:34px;border-radius:50%;border:2px solid rgba(184,163,201,0.3);cursor:pointer}
   .cbtn.sel{border-color:#6B5A7B;transform:scale(1.15)}
@@ -59,9 +58,13 @@
   .simon-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;max-width:340px;margin:0 auto}
   .sbtn{aspect-ratio:1;border-radius:18px;cursor:pointer;opacity:0.4;transition:all 0.3s;border:none}
   .sbtn.lit{opacity:1;transform:scale(1.05);box-shadow:0 0 20px rgba(0,0,0,0.3)}
-  .focus-arena{position:relative;background:rgba(184,163,201,0.1);border-radius:20px;height:320px;overflow:hidden;margin-bottom:14px}
-  .target{position:absolute;width:50px;height:50px;border-radius:50%;background:linear-gradient(135deg,#B8A3C9,#8BA3B8);cursor:pointer;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:18px;box-shadow:0 0 0 4px rgba(184,163,201,0.3)}
-  .word-prompt{font-size:22px;font-weight:700;color:#6B5A7B;text-align:center;margin:20px 0}
+  .ice-grid{display:grid;gap:6px;max-width:340px;margin:0 auto 14px;grid-template-columns:repeat(4,1fr)}
+  .ice-cell{aspect-ratio:1;border-radius:10px;cursor:pointer;transition:all 0.2s;border:2px solid rgba(255,255,255,0.4)}
+  .puz-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:340px;margin:0 auto 14px}
+  .puz-tile{aspect-ratio:1;border-radius:12px;background:linear-gradient(135deg,#B8A3C9,#9A85B5);color:#fff;font:700 24px 'Tajawal';cursor:pointer;display:flex;align-items:center;justify-content:center;border:none;transition:all 0.15s}
+  .puz-tile.empty{background:rgba(184,163,201,0.1);cursor:default}
+  .puz-tile:active{transform:scale(0.94)}
+  #wireCanvas{width:100%;display:block;border-radius:16px;background:rgba(184,163,201,0.1);touch-action:none;cursor:pointer}
 </style>
 </head>
 <body>
@@ -74,117 +77,92 @@
   <div class="tabs">
     <button class="tab active" onclick="go('memory')">🃏 ذاكرة</button>
     <button class="tab" onclick="go('stroop')">👁️ انتباه</button>
-    <button class="tab" onclick="go('draw')">🎨 رسم</button>
     <button class="tab" onclick="go('simon')">🧩 تسلسل</button>
-    <button class="tab" onclick="go('words')">🔤 كلمات</button>
-    <button class="tab" onclick="go('focus')">🎯 تركيز</button>
+    <button class="tab" onclick="go('draw')">🎨 رسم</button>
+    <button class="tab" onclick="go('ice')">🧊 جليد</button>
+    <button class="tab" onclick="go('puz')">🔢 أرقام</button>
+    <button class="tab" onclick="go('wire')">⚡ أسلاك</button>
     <button class="tab" onclick="go('stats')">📊 إحصائيات</button>
   </div>
   <div id="view"></div>
 </div>
 <div class="toast" id="toast"></div>
 <script>
-var S={games:0,mem:{easy:0,medium:0,hard:0},str:0,draw:0,simon:0,words:0,focus:0};
+var S={games:0,mem:{easy:0,medium:0,hard:0},str:0,draw:0,simon:0,ice:0,puz:0,wire:0};
 try{var d=JSON.parse(localStorage.getItem('brainStats')||'{}');for(var k in d)S[k]=d[k]}catch(e){}
 var cur='memory';
 function sv(){try{localStorage.setItem('brainStats',JSON.stringify(S))}catch(e){}}
 function toast(m){var t=document.getElementById('toast');t.textContent=m;t.className='toast show';setTimeout(function(){t.className='toast'},2000)}
-function go(v){cur=v;var vs=['memory','stroop','draw','simon','words','focus','stats'];document.querySelectorAll('.tab').forEach(function(b,i){b.classList.toggle('active',vs[i]===v)});render()}
-function render(){var c=document.getElementById('view');if(cur==='memory')rMem(c);else if(cur==='stroop')rStr(c);else if(cur==='draw')rDraw(c);else if(cur==='simon')rSim(c);else if(cur==='words')rWords(c);else if(cur==='focus')rFocus(c);else rStats(c)}
+function go(v){cur=v;var vs=['memory','stroop','simon','draw','ice','puz','wire','stats'];document.querySelectorAll('.tab').forEach(function(b,i){b.classList.toggle('active',vs[i]===v)});render()}
+function render(){var c=document.getElementById('view');if(cur==='memory')rMem(c);else if(cur==='stroop')rStr(c);else if(cur==='simon')rSim(c);else if(cur==='draw')rDraw(c);else if(cur==='ice')rIce(c);else if(cur==='puz')rPuz(c);else if(cur==='wire')rWire(c);else rStats(c)}
 
-var EM=['🌟','🌸','🦋','🌙','🍀','🔮','🎨','💎','🌺','🌿','⭐','🔥','💧','🍁','🌊','🎭','🎯','🍎'];
+
+ var EM=['🌟','🌸','🦋','🌙','🍀','🔮','🎨','💎','🌺','🌿','⭐','🔥','💧','🍁','🌊','🎭','🎯','🍎'];
 var M={cards:[],flip:[],match:[],mv:0,lock:false,diff:'easy',sz:{easy:4,medium:5,hard:6}};
 function initMem(d){M.diff=d;var sz=M.sz[d],p=sz*sz/2,e=EM.slice(0,p),dk=e.concat(e);for(var i=dk.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=dk[i];dk[i]=dk[j];dk[j]=t}M.cards=dk;M.flip=[];M.match=[];M.mv=0;M.lock=false;render()}
-function rMem(c){if(!M.cards.length){initMem(M.diff);return}var sz=M.sz[M.diff],all=M.match.length===M.cards.length;var h='<div class="board"><div class="diffs"><button class="diff '+(M.diff==='easy'?'active':'')+'" onclick="initMem(\'easy\')">😊 سهل 4×4</button><button class="diff '+(M.diff==='medium'?'active':'')+'" onclick="initMem(\'medium\')">🙂 متوسط 5×5</button><button class="diff '+(M.diff==='hard'?'active':'')+'" onclick="initMem(\'hard\')">😤 صعب 6×6</button></div><div class="status"><span>🎮 الحركات: '+M.mv+'</span><span>✅ متطابق: '+(M.match.length/2)+'/'+(M.cards.length/2)+'</span></div><div class="mgrid s'+sz+'">';M.cards.forEach(function(e,i){var f=M.flip.indexOf(i)>-1,m=M.match.indexOf(i)>-1;h+='<div class="mcard '+(f?'flip':'')+' '+(m?'match':'')+'" onclick="flipC('+i+')">'+(f||m?e:'')+'</div>'});h+='</div>';if(all&&M.mv>0){var b=S.mem[M.diff],ib=b===0||M.mv<b;if(ib)S.mem[M.diff]=M.mv;S.games++;sv();h+='<div class="res"><div class="res-e">'+(ib?'🏆':'🎉')+'</div><div class="res-t">'+(ib?'نتيجة جديدة!':'مبروك!')+'</div><div class="res-s">أكملتي في '+M.mv+' حركة</div><button class="btn" onclick="initMem(\''+M.diff+'\')">🔄 العبي مرة ثانية</button></div>'}c.innerHTML=h+'</div>'}
+function rMem(c){if(!M.cards.length){initMem(M.diff);return}var sz=M.sz[M.diff],all=M.match.length===M.cards.length;var h='<div class="board"><div class="diffs"><button class="diff '+(M.diff==='easy'?'active':'')+'" onclick="initMem(\'easy\')">😊 سهل</button><button class="diff '+(M.diff==='medium'?'active':'')+'" onclick="initMem(\'medium\')">🙂 متوسط</button><button class="diff '+(M.diff==='hard'?'active':'')+'" onclick="initMem(\'hard\')">😤 صعب</button></div><div class="status"><span>🎮 الحركات: '+M.mv+'</span><span>✅ '+(M.match.length/2)+'/'+(M.cards.length/2)+'</span></div><div class="mgrid s'+sz+'">';M.cards.forEach(function(e,i){var f=M.flip.indexOf(i)>-1,m=M.match.indexOf(i)>-1;h+='<div class="mcard '+(f?'flip':'')+' '+(m?'match':'')+'" onclick="flipC('+i+')">'+(f||m?e:'')+'</div>'});h+='</div>';if(all&&M.mv>0){var b=S.mem[M.diff],ib=b===0||M.mv<b;if(ib)S.mem[M.diff]=M.mv;S.games++;sv();h+='<div class="res"><div class="res-e">'+(ib?'🏆':'🎉')+'</div><div class="res-t">'+(ib?'نتيجة جديدة!':'مبروك!')+'</div><div class="res-s">أكملتي في '+M.mv+' حركة</div><button class="btn" onclick="initMem(\''+M.diff+'\')">🔄 مرة ثانية</button></div>'}c.innerHTML=h+'</div>'}
 function flipC(i){if(M.lock||M.match.indexOf(i)>-1||M.flip.indexOf(i)>-1)return;M.flip.push(i);render();if(M.flip.length===2){M.lock=true;M.mv++;var a=M.flip[0],b=M.flip[1];if(M.cards[a]===M.cards[b]){M.match.push(a,b);M.flip=[];M.lock=false;render()}else setTimeout(function(){M.flip=[];M.lock=false;render()},900)}}
-
- var CO=[{n:'أحمر',h:'#C97B7B'},{n:'أزرق',h:'#6B8EA3'},{n:'أخضر',h:'#6B8E7B'},{n:'أصفر',h:'#C9A96E'},{n:'بنفسجي',h:'#9A85B5'},{n:'بني',h:'#8B6F47'}];
+var CO=[{n:'أحمر',h:'#C97B7B'},{n:'أزرق',h:'#6B8EA3'},{n:'أخضر',h:'#6B8E7B'},{n:'أصفر',h:'#C9A96E'},{n:'بنفسجي',h:'#9A85B5'},{n:'بني',h:'#8B6F47'}];
 var ST={w:null,c:null,sc:0,rnd:0,total:15,lock:false,fin:false,sel:null,show:false,opts:[]};
 function genStr(){var wi=Math.floor(Math.random()*CO.length),ci=Math.floor(Math.random()*CO.length);while(ci===wi)ci=Math.floor(Math.random()*CO.length);var o=[ci];while(o.length<4){var x=Math.floor(Math.random()*CO.length);if(o.indexOf(x)===-1)o.push(x)}for(var i=o.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=o[i];o[i]=o[j];o[j]=t}ST.w=CO[wi];ST.c=CO[ci];ST.opts=o.map(function(i){return CO[i]});ST.sel=null;ST.show=false;ST.lock=false}
-function rStr(c){if(!ST.w&&!ST.fin)genStr();var h='<div class="board"><div class="status"><span>🎯 الجولة: '+ST.rnd+'/'+ST.total+'</span><span>🏆 النتيجة: '+ST.sc+'</span><span>🥇 أفضل: '+S.str+'</span></div>';if(ST.fin){var ib=ST.sc>S.str;if(ib)S.str=ST.sc;S.games++;sv();h+='<div class="res"><div class="res-e">'+(ib?'🏆':'🎯')+'</div><div class="res-t">'+(ib?'نتيجة جديدة!':'انتهت اللعبة!')+'</div><div class="res-s">نتيجتك: '+ST.sc+'/'+ST.total+'</div><button class="btn" onclick="startStr()">🔄 العبي مرة ثانية</button></div>'}else if(ST.w){h+='<div class="lbl">👁️ اختاري <b>لون الخط</b> (مو الكلمة)</div><div class="sword" style="color:'+ST.c.h+'">'+ST.w.n+'</div><div class="sopts">';ST.opts.forEach(function(o){var cls='sopt';if(ST.show){if(o===ST.c)cls+=' ok';else if(o===ST.sel)cls+=' no'}h+='<button class="'+cls+'" onclick="ansStr(\''+o.n+'\')">'+o.n+'</button>'});h+='</div>'}c.innerHTML=h+'</div>'}
+function rStr(c){if(!ST.w&&!ST.fin)genStr();var h='<div class="board"><div class="status"><span>🎯 '+ST.rnd+'/'+ST.total+'</span><span>🏆 '+ST.sc+'</span><span>🥇 '+S.str+'</span></div>';if(ST.fin){var ib=ST.sc>S.str;if(ib)S.str=ST.sc;S.games++;sv();h+='<div class="res"><div class="res-e">'+(ib?'🏆':'🎯')+'</div><div class="res-t">'+(ib?'نتيجة جديدة!':'انتهت!')+'</div><div class="res-s">'+ST.sc+'/'+ST.total+'</div><button class="btn" onclick="startStr()">🔄 مرة ثانية</button></div>'}else if(ST.w){h+='<div class="lbl">👁️ اختاري <b>لون الخط</b> (مو الكلمة)</div><div class="sword" style="color:'+ST.c.h+'">'+ST.w.n+'</div><div class="sopts">';ST.opts.forEach(function(o){var cls='sopt';if(ST.show){if(o===ST.c)cls+=' ok';else if(o===ST.sel)cls+=' no'}h+='<button class="'+cls+'" onclick="ansStr(\''+o.n+'\')">'+o.n+'</button>'});h+='</div>'}c.innerHTML=h+'</div>'}
 function startStr(){ST.sc=0;ST.rnd=1;ST.fin=false;ST.w=null;ST.lock=false;genStr();render()}
 function ansStr(name){if(ST.lock)return;ST.lock=true;ST.show=true;var sel=CO.find(function(x){return x.n===name});ST.sel=sel;if(name===ST.c.n){ST.sc++;toast('✓ صحيح')}else toast('✗ لون الخط هو '+ST.c.n);render();setTimeout(function(){ST.rnd++;if(ST.rnd>ST.total){ST.fin=true;render()}else{genStr();render()}},1500)}
-
+var SIM={seq:[],user:[],round:0,lock:false,fin:false,colors:['#C97B7B','#8BA3B8','#8BA88B','#C9A96E'],flash:-1};
+function startSimon(){SIM.seq=[];SIM.user=[];SIM.round=0;SIM.fin=false;SIM.lock=false;nextSimonRound()}
+function nextSimonRound(){SIM.round++;SIM.user=[];SIM.seq.push(Math.floor(Math.random()*4));render();SIM.lock=true;var i=0;var step=function(){if(i>=SIM.seq.length){SIM.lock=false;return}SIM.flash=SIM.seq[i];render();setTimeout(function(){SIM.flash=-1;render();i++;setTimeout(step,300)},500)};step()}
+function rSim(c){if(!SIM.seq.length&&!SIM.fin)startSimon();var h='<div class="board"><div class="status"><span>🎯 '+SIM.round+'</span><span>🏆 '+S.simon+'</span></div>';if(SIM.fin){var ib=SIM.round-1>S.simon;if(ib)S.simon=SIM.round-1;S.games++;sv();h+='<div class="res"><div class="res-e">'+(ib?'🏆':'🎉')+'</div><div class="res-t">'+(ib?'نتيجة جديدة!':'انتهت!')+'</div><div class="res-s">أفضل مستوى: '+(SIM.round-1)+'</div><button class="btn" onclick="startSimon()">🔄 مرة ثانية</button></div>'}else{h+='<div class="lbl" style="text-align:center;margin-bottom:12px">'+(SIM.lock?'👀 راقبي التسلسل...':'👆 أعيدي التسلسل')+'</div><div class="simon-grid">';for(var i=0;i<4;i++){h+='<button class="sbtn '+(SIM.flash===i?'lit':'')+'" style="background:'+SIM.colors[i]+'" onclick="clickSimon('+i+')"></button>'}h+='</div>'}c.innerHTML=h+'</div>'}
+function clickSimon(i){if(SIM.lock||SIM.fin)return;SIM.user.push(i);var idx=SIM.user.length-1;if(SIM.user[idx]!==SIM.seq[idx]){SIM.fin=true;render();return}if(SIM.user.length===SIM.seq.length){SIM.flash=-1;setTimeout(function(){nextSimonRound()},700)}}
 var DR={color:'#B8A3C9',brush:'normal',size:4,undo:[],maxUndo:15};
-function rDraw(c){
-  var cols=['#B8A3C9','#C9A96E','#8BA3B8','#6B8E7B','#C97B7B','#4A554E','#3A3F3C','#E8B4B4','#9A85B5','#A8B5A0','#D4B896','#FFFFFF'];
-  var h='<div class="board"><div class="lbl">🎨 اللون</div><div class="row">';
-  cols.forEach(function(c){h+='<button class="cbtn '+(DR.color===c?'sel':'')+'" style="background:'+c+'" onclick="DR.color=\''+c+'\';render()"></button>'});
-  h+='</div><div class="lbl">🖌️ الفرشاة</div><div class="row">';
-  [['fine','✏️ رفيع'],['normal','🖌️ عادي'],['thick','🖍️ سميك'],['watercolor','💧 مائي']].forEach(function(b){h+='<button class="opt '+(DR.brush===b[0]?'act':'')+'" onclick="DR.brush=\''+b[0]+'\';render()">'+b[1]+'</button>'});
-  h+='</div><div class="lbl">📏 الحجم</div><div class="row">';
-  [2,4,8,14].forEach(function(s){h+='<button class="opt '+(DR.size===s?'act':'')+'" onclick="DR.size='+s+';render()"><div style="width:'+s+'px;height:'+s+'px;border-radius:50%;background:#6B5A7B;margin:0 auto"></div></button>'});
-  h+='</div><canvas id="canvas" width="700" height="500"></canvas><div class="row" style="margin-top:12px"><button class="dact und" onclick="undoDraw()">↩️ تراجع</button><button class="dact clr" onclick="clearDraw()">🗑️ مسح</button><button class="dact sav" onclick="saveDraw()">💾 حفظ</button></div></div>';
-  c.innerHTML=h;
-  var cv=document.getElementById('canvas'),ctx=cv.getContext('2d');
-  ctx.fillStyle='#fff';ctx.fillRect(0,0,cv.width,cv.height);ctx.lineCap='round';ctx.lineJoin='round';
-  if(DR.undo.length){var img=new Image();img.onload=function(){ctx.drawImage(img,0,0)};img.src=DR.undo[DR.undo.length-1]}
-  function pos(e){var r=cv.getBoundingClientRect(),sx=cv.width/r.width,sy=cv.height/r.height,t=e.touches?e.touches[0]:e;return{x:(t.clientX-r.left)*sx,y:(t.clientY-r.top)*sy}}
-  function apply(){var m={fine:0.5,normal:1,thick:2,watercolor:3}[DR.brush]||1;ctx.lineWidth=DR.size*m;ctx.strokeStyle=DR.color;ctx.globalAlpha=DR.brush==='watercolor'?0.35:1}
-  var drawing=false;
-  function start(e){drawing=true;var p=pos(e);ctx.beginPath();ctx.moveTo(p.x,p.y)}
-  function move(e){if(!drawing)return;var p=pos(e);apply();ctx.lineTo(p.x,p.y);ctx.stroke()}
-  function end(){if(!drawing)return;drawing=false;try{DR.undo.push(cv.toDataURL());if(DR.undo.length>DR.maxUndo)DR.undo.shift()}catch(e){}}
-  cv.addEventListener('mousedown',start);cv.addEventListener('mousemove',move);cv.addEventListener('mouseup',end);cv.addEventListener('mouseleave',end);
-  cv.addEventListener('touchstart',function(e){e.preventDefault();start(e)},{passive:false});
-  cv.addEventListener('touchmove',function(e){e.preventDefault();move(e)},{passive:false});
-  cv.addEventListener('touchend',function(e){e.preventDefault();end()},{passive:false});
-}
+function rDraw(c){var cols=['#B8A3C9','#C9A96E','#8BA3B8','#6B8E7B','#C97B7B','#4A554E','#3A3F3C','#E8B4B4','#9A85B5','#A8B5A0','#D4B896','#FFFFFF'];var h='<div class="board"><div class="lbl">🎨 اللون</div><div class="row">';cols.forEach(function(c){h+='<button class="cbtn '+(DR.color===c?'sel':'')+'" style="background:'+c+'" onclick="DR.color=\''+c+'\';render()"></button>'});h+='</div><div class="lbl">🖌️ الفرشاة</div><div class="row">';[['fine','✏️ رفيع'],['normal','🖌️ عادي'],['thick','🖍️ سميك'],['watercolor','💧 مائي']].forEach(function(b){h+='<button class="opt '+(DR.brush===b[0]?'act':'')+'" onclick="DR.brush=\''+b[0]+'\';render()">'+b[1]+'</button>'});h+='</div><div class="lbl">📏 الحجم</div><div class="row">';[2,4,8,14].forEach(function(s){h+='<button class="opt '+(DR.size===s?'act':'')+'" onclick="DR.size='+s+';render()"><div style="width:'+s+'px;height:'+s+'px;border-radius:50%;background:#6B5A7B;margin:0 auto"></div></button>'});h+='</div><canvas id="canvas" width="700" height="500"></canvas><div class="row" style="margin-top:12px"><button class="dact und" onclick="undoDraw()">↩️ تراجع</button><button class="dact clr" onclick="clearDraw()">🗑️ مسح</button><button class="dact sav" onclick="saveDraw()">💾 حفظ</button></div></div>';c.innerHTML=h;var cv=document.getElementById('canvas'),ctx=cv.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,cv.width,cv.height);ctx.lineCap='round';ctx.lineJoin='round';if(DR.undo.length){var img=new Image();img.onload=function(){ctx.drawImage(img,0,0)};img.src=DR.undo[DR.undo.length-1]}function pos(e){var r=cv.getBoundingClientRect(),sx=cv.width/r.width,sy=cv.height/r.height,t=e.touches?e.touches[0]:e;return{x:(t.clientX-r.left)*sx,y:(t.clientY-r.top)*sy}}function apply(){var m={fine:0.5,normal:1,thick:2,watercolor:3}[DR.brush]||1;ctx.lineWidth=DR.size*m;ctx.strokeStyle=DR.color;ctx.globalAlpha=DR.brush==='watercolor'?0.35:1}var drawing=false;function start(e){drawing=true;var p=pos(e);ctx.beginPath();ctx.moveTo(p.x,p.y)}function move(e){if(!drawing)return;var p=pos(e);apply();ctx.lineTo(p.x,p.y);ctx.stroke()}function end(){if(!drawing)return;drawing=false;try{DR.undo.push(cv.toDataURL());if(DR.undo.length>DR.maxUndo)DR.undo.shift()}catch(e){}}cv.addEventListener('mousedown',start);cv.addEventListener('mousemove',move);cv.addEventListener('mouseup',end);cv.addEventListener('mouseleave',end);cv.addEventListener('touchstart',function(e){e.preventDefault();start(e)},{passive:false});cv.addEventListener('touchmove',function(e){e.preventDefault();move(e)},{passive:false});cv.addEventListener('touchend',function(e){e.preventDefault();end()},{passive:false})}
 function undoDraw(){if(!DR.undo.length){toast('لا يوجد شي للتراجع');return}DR.undo.pop();render()}
 function clearDraw(){if(!confirm('تأكيد المسح؟'))return;DR.undo=[];render()}
 function saveDraw(){var cv=document.getElementById('canvas');if(!cv)return;var a=document.createElement('a');a.download='رسمتي-'+Date.now()+'.png';a.href=cv.toDataURL('image/png');a.click();S.draw++;sv();toast('✓ تم حفظ الرسمة')}
 
-var SIM={seq:[],user:[],round:0,lock:false,fin:false,colors:['#C97B7B','#8BA3B8','#8BA88B','#C9A96E'],flash:-1};
-function startSimon(){SIM.seq=[];SIM.user=[];SIM.round=0;SIM.fin=false;SIM.lock=false;nextSimonRound()}
-function nextSimonRound(){SIM.round++;SIM.user=[];SIM.seq.push(Math.floor(Math.random()*4));render();SIM.lock=true;var i=0;var step=function(){if(i>=SIM.seq.length){SIM.lock=false;return}SIM.flash=SIM.seq[i];render();setTimeout(function(){SIM.flash=-1;render();i++;setTimeout(step,300)},500)};step()}
-function rSim(c){if(!SIM.seq.length&&!SIM.fin)startSimon();var h='<div class="board"><div class="status"><span>🎯 الجولة: '+SIM.round+'</span><span>🏆 أفضل: '+S.simon+'</span></div>';if(SIM.fin){var ib=SIM.round-1>S.simon;if(ib)S.simon=SIM.round-1;S.games++;sv();h+='<div class="res"><div class="res-e">'+(ib?'🏆':'🎉')+'</div><div class="res-t">'+(ib?'نتيجة جديدة!':'انتهت اللعبة!')+'</div><div class="res-s">أفضل مستوى: '+(SIM.round-1)+'</div><button class="btn" onclick="startSimon()">🔄 العبي مرة ثانية</button></div>'}else{h+='<div class="lbl" style="text-align:center;margin-bottom:12px">'+(SIM.lock?'👀 راقبي التسلسل...':'👆 أعيدي التسلسل')+'</div><div class="simon-grid">';for(var i=0;i<4;i++){h+='<button class="sbtn '+(SIM.flash===i?'lit':'')+'" style="background:'+SIM.colors[i]+'" onclick="clickSimon('+i+')"></button>'}h+='</div>'}c.innerHTML=h+'</div>'}
-function clickSimon(i){if(SIM.lock||SIM.fin)return;SIM.user.push(i);var idx=SIM.user.length-1;if(SIM.user[idx]!==SIM.seq[idx]){SIM.fin=true;render();return}if(SIM.user.length===SIM.seq.length){SIM.flash=-1;setTimeout(function(){nextSimonRound()},700)}}
 
-var WORDS=[
-  {q:'ضد كلمة: "كبير"',a:'صغير',opts:['صغير','ضخم','طويل','عريض']},
-  {q:'ضد كلمة: "سريع"',a:'بطيء',opts:['بطيء','سريع','خفيف','قوي']},
-  {q:'مرادف كلمة: "جميل"',a:'حسن',opts:['حسن','قبيح','ممل','قديم']},
-  {q:'ضد كلمة: "كثير"',a:'قليل',opts:['قليل','وفير','زائد','كبير']},
-  {q:'مرادف كلمة: "شجاع"',a:'جسور',opts:['جسور','جبان','خائف','ضعيف']},
-  {q:'ضد كلمة: "نظيف"',a:'وسخ',opts:['وسخ','طاهر','صافي','لميع']},
-  {q:'مرادف كلمة: "ذكي"',a:'فطن',opts:['فطن','غبي','ساذج','بليد']},
-  {q:'ضد كلمة: "قوي"',a:'ضعيف',opts:['ضعيف','صلب','حازم','شديد']},
-  {q:'مرادف كلمة: "سعيد"',a:'مسرور',opts:['مسرور','حزين','زعلان','تعبان']},
-  {q:'ضد كلمة: "فاتح"',a:'مغلق',opts:['مغلق','مفتوح','واسع','صغير']},
-  {q:'مرادف كلمة: "صعب"',a:'عسير',opts:['عسير','سهل','بسيط','يسير']},
-  {q:'ضد كلمة: "قديم"',a:'جديد',opts:['جديد','عتيق','بالٍ','قديم']}
-];
-var W={q:null,sc:0,rnd:0,total:10,lock:false,fin:false,sel:null,show:false,opts:[]};
-function genW(){var w=WORDS[Math.floor(Math.random()*WORDS.length)];var sh=w.opts.slice();for(var i=sh.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=sh[i];sh[i]=sh[j];sh[j]=t}W.q=w;W.opts=sh;W.sel=null;W.show=false;W.lock=false}
-function rWords(c){if(!W.q&&!W.fin)genW();var h='<div class="board"><div class="status"><span>🎯 الجولة: '+W.rnd+'/'+W.total+'</span><span>🏆 النتيجة: '+W.sc+'</span><span>🥇 أفضل: '+S.words+'</span></div>';if(W.fin){var ib=W.sc>S.words;if(ib)S.words=W.sc;S.games++;sv();h+='<div class="res"><div class="res-e">'+(ib?'🏆':'🎯')+'</div><div class="res-t">'+(ib?'نتيجة جديدة!':'انتهت اللعبة!')+'</div><div class="res-s">نتيجتك: '+W.sc+'/'+W.total+'</div><button class="btn" onclick="startWords()">🔄 العبي مرة ثانية</button></div>'}else if(W.q){h+='<div class="word-prompt">'+W.q.q+'</div><div class="sopts">';W.opts.forEach(function(o){var cls='sopt';if(W.show){if(o===W.q.a)cls+=' ok';else if(o===W.sel)cls+=' no'}h+='<button class="'+cls+'" onclick="ansWord(\''+o+'\')">'+o+'</button>'});h+='</div>'}c.innerHTML=h+'</div>'}
-function startWords(){W.sc=0;W.rnd=1;W.fin=false;W.q=null;W.lock=false;genW();render()}
-function ansWord(o){if(W.lock)return;W.lock=true;W.sel=o;W.show=true;if(o===W.q.a){W.sc++;toast('✓ صحيح')}else toast('✗ الصح: '+W.q.a);render();setTimeout(function(){W.rnd++;if(W.rnd>W.total){W.fin=true;render()}else{genW();render()}},1500)}
+var ICE={grid:[],size:4,tries:0,steps:0};
+function startIce(){ICE.size=4;ICE.tries=0;initIce()}
+function initIce(){ICE.grid=[];for(var i=0;i<ICE.size*ICE.size;i++)ICE.grid.push(Math.floor(Math.random()*4));ICE.tries++;ICE.steps=0;render()}
+function rIce(c){if(!ICE.grid.length)initIce();var won=isIceWon();var h='<div class="board"><div class="status"><span>🎯 المحاولة: '+ICE.tries+'</span><span>🎮 الحركات: '+ICE.steps+'</span><span>🥇 أفضل: '+(S.ice||'-')+'</span></div><div class="lbl" style="text-align:center;margin-bottom:8px">🧊 اضغطي أي مربع عشان تلوّنين الصف + العمود</div><div class="ice-grid">';var cols=['#C97B7B','#8BA3B8','#8BA88B','#C9A96E'];ICE.grid.forEach(function(v,i){h+='<div class="ice-cell" style="background:'+cols[v]+'" onclick="clickIce('+i+')"></div>'});h+='</div>';if(won){if(S.ice===0||ICE.steps<S.ice)S.ice=ICE.steps;S.games++;sv();h+='<div class="res"><div class="res-e">🏆</div><div class="res-t">مبروك! خلصتي النهر</div><div class="res-s">بـ '+ICE.steps+' حركة</div><button class="btn" onclick="startIce()">🔄 لعبة جديدة</button></div>'}else{h+='<button class="btn" onclick="startIce()">🔄 إعادة</button>'}c.innerHTML=h+'</div>'}
+function clickIce(i){if(isIceWon())return;var sz=ICE.size,row=Math.floor(i/sz),col=i%sz;for(var c1=0;c1<sz;c1++)ICE.grid[row*sz+c1]=(ICE.grid[row*sz+c1]+1)%4;for(var r=0;r<sz;r++)ICE.grid[r*sz+col]=(ICE.grid[r*sz+col]+1)%4;ICE.grid[i]=(ICE.grid[i]+3)%4;ICE.steps++;render()}
+function isIceWon(){for(var i=1;i<ICE.grid.length;i++)if(ICE.grid[i]!==ICE.grid[0])return false;return true}
 
-var FO={sc:0,tm:30,tid:null,play:false,fin:false};
-function rFocus(c){var h='<div class="board"><div class="status"><span>⏱️ الوقت: '+FO.tm+'s</span><span>🏆 النتيجة: '+FO.sc+'</span><span>🥇 أفضل: '+S.focus+'</span></div>';if(FO.fin){var ib=FO.sc>S.focus;if(ib)S.focus=FO.sc;S.games++;sv();h+='<div class="res"><div class="res-e">'+(ib?'🏆':'🎯')+'</div><div class="res-t">'+(ib?'نتيجة جديدة!':'انتهى الوقت!')+'</div><div class="res-s">أصبت '+FO.sc+' هدف</div><button class="btn" onclick="startFocus()">🔄 العبي مرة ثانية</button></div>'}else if(FO.play){h+='<div class="lbl" style="text-align:center;margin-bottom:8px">🎯 اضغطي الهدف قبل ما يختفي</div><div class="focus-arena" id="arena"></div>'}else{h+='<div class="res"><div class="res-e">🎯</div><div class="res-t">لعبة التركيز</div><div class="res-s">اضغطي أكبر عدد من الأهداف في 30 ثانية</div><button class="btn" onclick="startFocus()">▶️ ابدأ</button></div>'}c.innerHTML=h+'</div>';if(FO.play)spawnTarget()}
-function startFocus(){FO.sc=0;FO.tm=30;FO.play=true;FO.fin=false;render();if(FO.tid)clearInterval(FO.tid);FO.tid=setInterval(function(){FO.tm--;if(FO.tm<=0){stopFocus(true)}else if(cur==='focus')render()},1000)}
-function spawnTarget(){if(!FO.play||cur!=='focus')return;var a=document.getElementById('arena');if(!a)return;a.innerHTML='';var t=document.createElement('div');t.className='target';var w=a.clientWidth-60,h=a.clientHeight-60;t.style.left=(Math.max(0,Math.random()*w))+'px';t.style.top=(Math.max(0,Math.random()*h))+'px';t.textContent='🎯';t.onclick=function(){if(!FO.play)return;FO.sc++;toast('✓');a.innerHTML='';spawnTarget()};a.appendChild(t);setTimeout(function(){if(FO.play&&t.parentNode)spawnTarget()},2000)}
-function stopFocus(r){FO.play=false;FO.fin=r;if(FO.tid){clearInterval(FO.tid);FO.tid=null}if(r){S.games++;sv()}if(cur==='focus')render()}
+var PUZ={tiles:[],empty:15,steps:0};
+function startPuz(){PUZ.tiles=[];for(var i=1;i<=15;i++)PUZ.tiles.push(i);PUZ.tiles.push(0);do{shufflePuz()}while(isPuzWon());PUZ.empty=PUZ.tiles.indexOf(0);PUZ.steps=0;render()}
+function shufflePuz(){for(var i=PUZ.tiles.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=PUZ.tiles[i];PUZ.tiles[i]=PUZ.tiles[j];PUZ.tiles[j]=t}}
+function rPuz(c){if(!PUZ.tiles.length)startPuz();var won=isPuzWon();var h='<div class="board"><div class="status"><span>🎮 الحركات: '+PUZ.steps+'</span><span>🥇 أفضل: '+(S.puz||'-')+'</span></div><div class="lbl" style="text-align:center;margin-bottom:8px">🔢 رتبي الأرقام من 1 إلى 15</div><div class="puz-grid">';PUZ.tiles.forEach(function(t,i){if(t===0)h+='<button class="puz-tile empty"></button>';else h+='<button class="puz-tile" onclick="clickPuz('+i+')">'+t+'</button>'});h+='</div>';if(won){if(S.puz===0||PUZ.steps<S.puz)S.puz=PUZ.steps;S.games++;sv();h+='<div class="res"><div class="res-e">🏆</div><div class="res-t">مبروك!</div><div class="res-s">'+PUZ.steps+' حركة</div><button class="btn" onclick="startPuz()">🔄 لعبة جديدة</button></div>'}else{h+='<button class="btn" onclick="startPuz()">🔄 خلط جديد</button>'}c.innerHTML=h+'</div>'}
+function clickPuz(i){var sz=4,eRow=Math.floor(PUZ.empty/sz),eCol=PUZ.empty%sz,r=Math.floor(i/sz),c2=i%sz;if(Math.abs(eRow-r)+Math.abs(eCol-c2)!==1)return;var t=PUZ.tiles[PUZ.empty];PUZ.tiles[PUZ.empty]=PUZ.tiles[i];PUZ.tiles[i]=t;PUZ.empty=i;PUZ.steps++;render()}
+function isPuzWon(){for(var i=0;i<15;i++)if(PUZ.tiles[i]!==i+1)return false;return PUZ.tiles[15]===0}
 
-function rStats(c){
-  var h='<div class="board"><div class="status"><span>📊 إحصائياتك</span></div><div class="sgrid">'+
-    '<div class="sbox"><div>🎮</div><div style="font-size:11px;color:#8B918D">ألعاب لعبتي</div><div class="sbox-v">'+S.games+'</div></div>'+
-    '<div class="sbox"><div>🎨</div><div style="font-size:11px;color:#8B918D">رسوماتي</div><div class="sbox-v">'+S.draw+'</div></div>'+
-    '<div class="sbox"><div>🃏</div><div style="font-size:11px;color:#8B918D">أفضل ذاكرة (سهل)</div><div class="sbox-v">'+(S.mem.easy||0)+'</div></div>'
 
-    '<div class="sbox"><div>👁️</div><div style="font-size:11px;color:#8B918D">أفضل انتباه</div><div class="sbox-v">'+S.str+'</div></div>'+
-    '<div class="sbox"><div>🧩</div><div style="font-size:11px;color:#8B918D">أفضل تسلسل</div><div class="sbox-v">'+S.simon+'</div></div>'+
-    '<div class="sbox"><div>🔤</div><div style="font-size:11px;color:#8B918D">أفضل كلمات</div><div class="sbox-v">'+S.words+'</div></div>'+
-    '<div class="sbox"><div>🎯</div><div style="font-size:11px;color:#8B918D">أفضل تركيز</div><div class="sbox-v">'+S.focus+'</div></div>'+
-  '</div>'+
-  '<button class="btn" onclick="resetStats()">🗑️ تصفير الإحصائيات</button></div>';
-  c.innerHTML=h;
+var WR={cols:4,rows:4,pairs:[],curPair:null,curPath:[],paths:[],colors:['#C97B7B','#8BA3B8','#8BA88B','#C9A96E'],fin:false};
+function startWire(){WR.pairs=[];WR.paths=[[],[],[],[]];WR.curPair=null;WR.curPath=[];WR.fin=false;var cells=[];for(var i=0;i<16;i++)cells.push(i);for(var i=cells.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=cells[i];cells[i]=cells[j];cells[j]=t}for(var i=0;i<4;i++){WR.pairs.push({color:WR.colors[i],start:cells[i*2],end:cells[i*2+1]})}render()}
+function rWire(c){if(!WR.pairs.length)startWire();var h='<div class="board"><div class="status"><span>⚡ وصّلي كل زوج بلونه</span><span>🥇 '+(S.wire||'-')+'</span></div><div class="lbl" style="text-align:center;margin-bottom:8px">اضغطي على نقطة وحرّكي إصبعك للنقطة الثانية</div><canvas id="wireCanvas" width="400" height="400"></canvas>';if(WR.fin){if(!S.wire)S.wire=1;S.games++;sv();h+='<div class="res"><div class="res-e">🏆</div><div class="res-t">مبروك! وصّلتي كل الأسلاك</div><button class="btn" onclick="startWire()">🔄 لعبة جديدة</button></div>'}else{h+='<button class="btn" onclick="startWire()">🔄 خلط جديد</button>'}c.innerHTML=h+'</div>';drawWire()}
+function drawWire(){var cv=document.getElementById('wireCanvas');if(!cv)return;var ctx=cv.getContext('2d');var W=cv.width,H=cv.height;ctx.clearRect(0,0,W,H);var cellW=W/4,cellH=H/4;ctx.lineWidth=8;ctx.lineCap='round';ctx.lineJoin='round
+
+
+
+;
+WR.paths.forEach(function(path,pi){if(path.length<2)return;ctx.strokeStyle=WR.colors[pi];ctx.beginPath();var first=path[0];ctx.moveTo(first%4*cellW+cellW/2,Math.floor(first/4)*cellH+cellH/2);for(var i=1;i<path.length;i++){var c=path[i];ctx.lineTo(c%4*cellW+cellW/2,Math.floor(c/4)*cellH+cellH/2)}ctx.stroke()});
+var allConnected=true;
+WR.pairs.forEach(function(p,pi){var path=WR.paths[pi];var connects=path.length>0&&path[0]===p.start&&path[path.length-1]===p.end;if(connects){ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.start%4*cellW+cellW/2,Math.floor(p.start/4)*cellH+cellH/2,16,0,Math.PI*2);ctx.fill();ctx.beginPath();ctx.arc(p.end%4*cellW+cellW/2,Math.floor(p.end/4)*cellH+cellH/2,16,0,Math.PI*2);ctx.fill()}else{allConnected=false;ctx.strokeStyle=p.color;ctx.lineWidth=4;ctx.beginPath();ctx.arc(p.start%4*cellW+cellW/2,Math.floor(p.start/4)*cellH+cellH/2,12,0,Math.PI*2);ctx.stroke();ctx.beginPath();ctx.arc(p.end%4*cellW+cellW/2,Math.floor(p.end/4)*cellH+cellH/2,12,0,Math.PI*2);ctx.stroke();ctx.lineWidth=8}});
+if(allConnected&&!WR.fin){WR.fin=true;render()}
 }
-function resetStats(){if(!confirm('تأكيد التصفير؟'))return;S={games:0,mem:{easy:0,medium:0,hard:0},str:0,draw:0,simon:0,words:0,focus:0};sv();render()}
+function wirePos(e){var cv=document.getElementById('wireCanvas');var r=cv.getBoundingClientRect();var t=e.touches?e.touches[0]:e;var x=(t.clientX-r.left)/r.width*4;var y=(t.clientY-r.top)/r.height*4;return{row:Math.floor(y),col:Math.floor(x),cell:Math.floor(y)*4+Math.floor(x)}}
+function wireStart(e){if(WR.fin)return;e.preventDefault();var p=wirePos(e);var cell=p.cell;if(cell<0||cell>=16)return;for(var i=0;i<WR.pairs.length;i++){if(WR.pairs[i].start===cell||WR.pairs[i].end===cell){WR.curPair=i;WR.curPath=[cell];var existing=WR.paths[i];if(existing.length>0){WR.paths[i]=[]}break}}}
+function wireMove(e){if(WR.curPair===null)return;e.preventDefault();var p=wirePos(e);var cell=p.cell;if(cell<0||cell>=16)return;if(WR.curPath.indexOf(cell)>-1)return;var last=WR.curPath[WR.curPath.length-1];var lastRow=Math.floor(last/4),lastCol=last%4,newRow=p.row,newCol=p.col;if(Math.abs(lastRow-newRow)+Math.abs(lastCol-newCol)!==1)return;WR.curPath.push(cell);WR.paths[WR.curPair]=WR.curPath.slice();drawWire()}
+function wireEnd(e){if(WR.curPair===null)return;var p=WR.pairs[WR.curPair];var path=WR.paths[WR.curPair];if(path.length>0&&(path[path.length-1]===p.end||path[0]===p.end)){if(path[path.length-1]!==p.end)WR.paths[WR.curPair]=path.reverse();WR.curPair=null;WR.curPath=[];drawWire()}else{WR.paths[WR.curPair]=[];WR.curPair=null;WR.curPath=[];drawWire()}}
+setTimeout(function(){var cv=document.getElementById('wireCanvas');if(!cv)return;cv.addEventListener('mousedown',wireStart);cv.addEventListener('mousemove',wireMove);cv.addEventListener('mouseup',wireEnd);cv.addEventListener('mouseleave',wireEnd);cv.addEventListener('touchstart',wireStart,{passive:false});cv.addEventListener('touchmove',wireMove,{passive:false});cv.addEventListener('touchend',wireEnd,{passive:false})},50);
 
+function rStats(c){var h='<div class="board"><div class="status"><span>📊 إحصائياتك</span></div><div class="sgrid"><div class="sbox"><div>🎮</div><div style="font-size:11px;color:#8B918D">ألعاب لعبتي</div><div class="sbox-v">'+S.games+'</div></div><div class="sbox"><div>🎨</div><div style="font-size:11px;color:#8B918D">رسوماتي</div><div class="sbox-v">'+S.draw+'</div></div><div class="sbox"><div>🃏</div><div style="font-size:11px;color:#8B918D">أفضل ذاكرة</div><div class="sbox-v">'+(S.mem.easy||0)+'</div></div><div class="sbox"><div>👁️</div><div style="font-size:11px;color:#8B918D">أفضل انتباه</div><div class="sbox-v">'+S.str+'</div></div><div class="sbox"><div>🧩</div><div style="font-size:11px;color:#8B918D">أفضل تسلسل</div><div class="sbox-v">'+S.simon+'</div></div><div class="sbox"><div>🧊</div><div style="font-size:11px;color:#8B918D">أفضل جليد</div><div class="sbox-v">'+(S.ice||0)+'</div></div><div class="sbox"><div>🔢</div><div style="font-size:11px;color:#8B918D">أفضل أرقام</div><div class="sbox-v">'+(S.puz||0)+'</div></div></div><button class="btn" onclick="resetStats()">🗑️ تصفير الإحصائيات</button></div>';c.innerHTML=h}
+function resetStats(){if(!confirm('تأكيد التصفير؟'))return;S={games:0,mem:{easy:0,medium:0,hard:0},str:0,draw:0,simon:0,ice:0,puz:0,wire:0};sv();render()}
 render();
 </script>
 </body>
 </html>
+
+
+
+                    
  
  
