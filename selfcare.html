@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#F5F0E8">
+<title>عنايتي بنفسي 🌸</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  body {
+    font-family: 'Tajawal', sans-serif;
+    background: #F5F0E8;
+    color: #3A3F3C;
+    min-height: 100vh;
+    padding: 20px;
+    padding-bottom: 100px;
+  }
+  .container { max-width: 750px; margin: 0 auto; }
+  .header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 20px; padding: 10px 0;
+  }
+  .back-btn {
+    background: rgba(255,255,255,0.75); border: none;
+    border-radius: 12px; padding: 10px 16px;
+    font-family: inherit; font-size: 15px;
+    color: #C4A8B8; cursor: pointer;
+    text-decoration: none; font-weight: 500;
+  }
+  .page-title { font-size: 22px; font-weight: 700; color: #C4A8B8; text-align: center; flex: 1; }
+  .spacer { width: 70px; }
+
+  .main-tabs {
+    display: flex; gap: 6px;
+    background: rgba(255,255,255,0.5);
+    padding: 6px; border-radius: 16px; margin-bottom: 20px;
+  }
+  .main-tab {
+    flex: 1; padding: 10px 8px; border: none;
+    background: transparent; border-radius: 12px;
+    font-family: inherit; font-size: 13px; font-weight: 500;
+    color: #6B756F; cursor: pointer; transition: all 0.2s;
+  }
+  .main-tab.active {
+    background: #C4A8B8; color: white;
+    box-shadow: 0 2px 8px rgba(196,168,184,0.3);
+  }
+
+  .date-display {
+    text-align: center; margin-bottom: 20px;
+    padding: 14px 18px;
+    background: linear-gradient(135deg, rgba(196,168,184,0.15), rgba(139,163,184,0.12));
+    border-radius: 16px;
+    border: 1px solid rgba(196,168,184,0.2);
+  }
+  .date-display-text {
+    font-size: 16px; font-weight: 600; color: #A88498;
+  }
+
+  .section-title {
+    font-size: 15px; font-weight: 700; color: #6B756F;
+    margin-bottom: 12px; padding-right: 4px;
+    display: flex; align-items: center; gap: 8px;
+  }
+
+  /* بطاقة الروتين */
+  .routine-card {
+    background: rgba(255,255,255,0.85);
+    border-radius: 18px; padding: 18px;
+    margin-bottom: 14px;
+    border: 1px solid rgba(196,168,184,0.15);
+    box-shadow: 0 2px 10px rgba(196,168,184,0.08);
+  }
+  .routine-card.morning { border-top: 4px solid #C9A96E; }
+  .routine-card.evening { border-top: 4px solid #8BA3B8; }
+  .routine-title {
+    font-size: 16px; font-weight: 700;
+    margin-bottom: 12px;
+  }
+  .routine-card.morning .routine-title { color: #B8935A; }
+  .routine-card.evening .routine-title { color: #6B8EA3; }
+
+  .routine-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(196,168,184,0.1);
+  }
+  .routine-item:last-child { border-bottom: none; }
+  .routine-check {
+    width: 26px; height: 26px;
+    border-radius: 8px; border: 2px solid rgba(196,168,184,0.4);
+    background: transparent; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    color: transparent; font-size: 13px;
+    flex-shrink: 0; font-family: inherit;
+  }
+  .routine-item.done .routine-check {
+    background: #C4A8B8; border-color: #C4A8B8; color: white;
+  }
+  .routine-item.done .routine-text {
+    text-decoration: line-through; opacity: 0.6;
+  }
+  .routine-text {
+    flex: 1; font-size: 14px; color: #4A554E;
+  }
+  .routine-delete {
+    background: none; border: none; font-size: 14px;
+    color: #C4A8B8; cursor: pointer; padding: 4px;
+    opacity: 0.5; font-family: inherit;
+  }
+  .add-routine-btn {
+    background: rgba(196,168,184,0.15); border: none;
+    border-radius: 10px; padding: 8px 14px;
+    font-family: inherit; font-size: 13px;
+    color: #A88498; cursor: pointer;
+    font-weight: 600; margin-top: 8px;
+  }
+
+  /* عدّاد الماء */
+  .water-card {
+    background: rgba(255,255,255,0.85);
+    border-radius: 18px; padding: 20px;
+    margin-bottom: 14px;
+    border: 1px solid rgba(139,163,184,0.15);
+    text-align: center;
+  }
+  .water-title {
+    font-size: 16px; font-weight: 700; color: #6B8EA3;
+    margin-bottom: 8px;
+  }
+  .water-count {
+    font-size: 28px; font-weight: 700; color: #6B8EA3;
+    margin-bottom: 14px;
+  }
+  .water-glasses {
+    display: flex; justify-content: center; gap: 8px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+  .glass {
+    width: 38px; height: 46px;
+    border: 2px solid rgba(139,163,184,0.4);
+    border-radius: 6px 6px 12px 12px;
+    cursor: pointer;
+    display: flex; align-items: flex-end; justify-content: center;
+    font-size: 18px; color: transparent;
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+    background: rgba(255,255,255,0.5);
+  }
+  .glass.filled {
+    background: linear-gradient(to top, #8BA3B8 60%, rgba(139,163,184,0.3) 60%);
+    border-color: #8BA3B8;
+  }
+  .water-hint {
+    font-size: 12px; color: #8B918D;
+  }
+
+  /* النوم والمزاج */
+  .stat-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 12px; margin-bottom: 14px;
+  }
+  .stat-card {
+    background: rgba(255,255,255,0.85);
+    border-radius: 16px; padding: 16px;
+    border: 1px solid rgba(196,168,184,0.15);
+    text-align: center;
+  }
+  .stat-label {
+    font-size: 13px; color: #8B918D; margin-bottom: 8px;
+    font-weight: 500;
+  }
+  .stat-input {
+    width: 100%; padding: 12px;
+    border: 1px solid rgba(196,168,184,0.25);
+    border-radius: 12px; background: white;
+    font-family: inherit; font-size: 18px; font-weight: 700;
+    color: #A88498; text-align: center;
+    outline: none;
+  }
+  .stat-input:focus { border-color: #C4A8B8; }
+  .stat-input::-webkit-inner-spin-button { display: none; }
+
+  /* المزاج */
+  .mood-card {
+    background: rgba(255,255,255,0.85);
+    border-radius: 16px; padding: 16px;
+    margin-bottom: 14px;
+    border: 1px solid rgba(196,168,184,0.15);
+  }
+  .mood-title {
+    font-size: 14px; color: #6B756F; font-weight: 600;
+    margin-bottom: 12px; text-align: center;
+  }
+  .mood-selector {
+    display: flex; gap: 8px;
+  }
+  .mood-opt {
+    flex: 1; padding: 12px 6px;
+    border: 2px solid rgba(196,168,184,0.2);
+    border-radius: 12px; background: rgba(255,255,255,0.7);
+    cursor: pointer; text-align: center;
+    transition: all 0.2s;
+    font-family: inherit;
+  }
+  .mood-opt .mood-emoji { font-size: 24px; display: block; }
+  .mood-opt.selected {
+    background: #C4A8B8; border-color: #C4A8B8;
+    transform: scale(1.08);
+    box-shadow: 0 4px 12px rgba(196,168,184,0.35);
+  }
+
+  /* زر الحفظ */
+  .save-btn {
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(135deg, #C4A8B8, #A88498);
+    color: white; border: none; border-radius: 16px;
+    font-family: inherit; font-size: 16px; font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(196,168,184,0.35);
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    margin-top: 8px;
+  }
+  .save-btn:active { transform: scale(0.97); }
+
+  /* سجل أسبوعي */
+  .week-stats { display: flex; flex-direction: column; gap: 10px; }
+  .week-stat-item {
+    background: rgba(255,255,255,0.85);
+    border-radius: 14px; padding: 14px 16px;
+    display: flex; justify-content: space-between; align-items: center;
+    border: 1px solid rgba(196,168,184,0.12);
+  }
+  .week-stat-date {
+    font-size: 14px; font-weight: 600; color: #A88498;
+  }
+  .week-stat-info {
+    font-size: 12px; color: #6B756F;
+    display: flex; gap: 12px;
+  }
+
+  /* عنايتي */
+  .care-item {
+    background: rgba(255,255,255,0.85);
+    border-radius: 14px; padding: 14px 16px;
+    margin-bottom: 10px;
+    display: flex; align-items: center; gap: 12px;
+    border-right: 4px solid #C4A8B8;
+    box-shadow: 0 2px 8px rgba(196,168,184,0.06);
+  }
+  .care-icon {
+    width: 42px; height: 42px;
+    border-radius: 12px;
+    background: rgba(196,168,184,0.15);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; flex-shrink: 0;
+  }
+  .care-info { flex: 1; }
+  .care-title {
+    font-size: 15px; font-weight: 600; color: #4A554E;
+    margin-bottom: 4px;
+  }
+  .care-meta {
+    font-size: 12px; color: #8B918D;
+  }
+  .care-delete {
+    background: none; border: none; font-size: 16px;
+    color: #C4A8B8; cursor: pointer; padding: 4px;
+    opacity: 0.5; font-family: inherit;
+  }
+
+  .empty-state {
+    text-align: center; padding: 40px 20px;
+    color: #A8AEA9; font-size: 14px; line-height: 1.8;
+  }
+  .empty-state-icon { font-size: 48px; margin-bottom: 12px; display: block; opacity: 0.6; }
+
+  .add-btn {
+    position: fixed; bottom: 25px; left: 50%;
+    transform: translateX(-50%);
+    background: #C4A8B8; color: white; border: none;
+    border-radius: 50px; padding: 16px 28px;
+    font-family: inherit; font-size: 16px; font-weight: 600;
+    cursor: pointer; box-shadow: 0 6px 20px rgba(196,168,184,0.4);
+    display: flex; align-items: center; gap: 8px; z-index: 100;
+  }
+
+  .modal-overlay {
+    position: fixed; inset: 0;
+    background: rgba(58,63,60,0.5);
+    display: none; align-items: flex-end; justify-content: center;
+    z-index: 200; backdrop-filter: blur(4px);
+  }
+  .modal-overlay.show { display: flex; }
+  .modal {
+    background: #F5F0E8; width: 100%; max-width: 500px;
+    border-radius: 24px 24px 0 0; padding: 24px 20px 30px;
+    max-height: 85vh; overflow-y: auto;
+  }
+  .modal-title {
+    font-size: 18px; font-weight: 700; color: #A88498;
+    margin-bottom: 16px; text-align: center;
+  }
+  .modal-input {
+    width: 100%; padding: 13px 15px;
+    border: 1px solid rgba(196,168,184,0.25);
+    border-radius: 12px; background: white;
+    font-family: inherit; font-size: 15px; color: #3A3F3C;
+    margin-bottom: 12px; outline: none;
+  }
+  .modal-input:focus { border-color: #C4A8B8; }
+  .modal-label { font-size: 13px; color: #6B756F; margin-bottom: 6px; display: block; font-weight: 500; }
+  .modal-actions { display: flex; gap: 10px; margin-top: 8px; }
+  .modal-btn {
+    flex: 1; padding: 13px; border: none; border-radius: 12px;
+    font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer;
+  }
+  .modal-btn.primary { background: #C4A8B8; color: white; }
+  .modal-btn.secondary { background: rgba(196,168,184,0.15); color: #A88498; }
+
+  .toast {
+    position: fixed; bottom: 30px; left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: #6B8E7B; color: white;
+    padding: 14px 24px; border-radius: 50px;
+    font-size: 14px; font-weight: 600;
+    box-shadow: 0 6px 20px rgba(107,142,123,0.4);
+    opacity: 0; transition: all 0.3s ease;
+    z-index: 300;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <a href="index.html" class="back-btn">← رجوع</a>
+    <div class="page-title">🌸 عنايتي بنفسي</div>
+    <div class="spacer"></div>
+  </div>
+
+  <div class="main-tabs">
+    <button class="main-tab active" onclick="switchView('routine')">🌅 روتيني</button>
+    <button class="main-tab" onclick="switchView('track')">💧 تتبعي</button>
+    <button class="main-tab" onclick="switchView('care')">🌷 عنايتي</button>
+  </div>
+
+  <div id="viewContent"></div>
+</div>
+
+<button class="add-btn" id="addBtn" onclick="openMainModal()">➕ إضافة</button>
+
+<!-- نافذة إضافة روتين -->
+<div class="modal-overlay" id="routineModal" onclick="closeRoutineOnBg(event)">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="modal-title" id="routineModalTitle">روتين جديد</div>
+    <label class="modal-label">الاسم</label>
+    <input type="text" class="modal-input" id="routineText" placeholder="مثلاً: غسل الوجه">
+    <label class="modal-label">الوقت</label>
+    <div style="display:flex;gap:10px;margin-bottom:12px;">
+      <button class="modal-btn" id="morningBtn" onclick="selectRoutineTime('morning')">🌅 صباح</button>
+      <button class="modal-btn" id="eveningBtn" onclick="selectRoutineTime('evening')">🌙 مساء</button>
+    </div>
+    <div class="modal-actions">
+      <button class="modal-btn secondary" onclick="closeRoutineModal()">إلغاء</button>
+      <button class="modal-btn primary" onclick="saveRoutine()">إضافة</button>
+    </div>
+  </div>
+</div>
+
+<!-- نافذة إضافة عناية -->
+<div class="modal-overlay" id="careModal" onclick="closeCareOnBg(event)">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="modal-title">عناية جديدة 🌷</div>
+    <label class="modal-label">الاسم</label>
+    <input type="text" class="modal-input" id="careName" placeholder="مثلاً: ماسك للوجه">
+    <label class="modal-label">ملاحظة (اختياري)</label>
+    <input type="text" class="modal-input" id="careNote" placeholder="مثلاً: مرتين بالأسبوع">
+    <div class="modal-actions">
+      <button class="modal-btn secondary" onclick="closeCareModal()">إلغاء</button>
+      <button class="modal-btn primary" onclick="saveCare()">إضافة</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">✓ تم الحفظ</div>
+
+<script>
+  let routines = [];
+  let careItems = [];
+  let dailyData = {};
+  try {
+    routines = JSON.parse(localStorage.getItem('selfcareRoutines') || '[]');
+    careItems = JSON.parse(localStorage.getItem('selfcareItems') || '[]');
+    dailyData = JSON.parse(localStorage.getItem('selfcareDaily') || '{}');
+  } catch(e) {}
+
+  let currentView = 'routine';
+  let currentRoutineTime = 'morning';
+  let selectedMood = null;
+
+  const MOODS = ['😊','🙂','😐','😔','😴'];
+  const arabicDays = ['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+  const arabicMonths = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+
+  function dateKey(d) {
+    return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+  }
+  function save() {
+    try {
+      localStorage.setItem('selfcareRoutines', JSON.stringify(routines));
+      localStorage.setItem('selfcareItems', JSON.stringify(careItems));
+      localStorage.setItem('selfcareDaily', JSON.stringify(dailyData));
+    } catch(e) {}
+  }
+  function escapeHtml(t) {
+    const div = document.createElement('div');
+    div.textContent = t;
+    return div.innerHTML;
+  }
+  function showToast(msg) {
+    const toast = document.getElementById('toast');
+    toast.textContent = msg;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 2000);
+  }
+
+  function switchView(view) {
+    currentView = view;
+    document.querySelectorAll('.main-tab').forEach((btn, i) => {
+      const views = ['routine','track','care'];
+      btn.classList.toggle('active', views[i] === view);
+    });
+    document.getElementById('addBtn').style.display = view === 'routine' || view === 'care' ? 'flex' : 'none';
+    render();
+  }
+
+  function render() {
+    const content = document.getElementById('viewContent');
+    if (currentView === 'routine') renderRoutine(content);
+    else if (currentView === 'track') renderTrack(content);
+    else if (currentView === 'care') renderCare(content);
+  }
+
+  // ===== الروتين =====
+  function renderRoutine(container) {
+    const today = dateKey(new Date());
+    const todayData = dailyData[today] || {};
+    const doneRoutines = todayData.routines || [];
+    const todayDate = new Date();
+    const dateStr = `${arabicDays[todayDate.getDay()]}، ${todayDate.getDate()} ${arabicMonths[todayDate.getMonth()]} ${todayDate.getFullYear()}`;
+
+    let html = `
+      <div class="date-display">
+        <div class="date-display-text">${dateStr}</div>
+      </div>
+    `;
+
+    ['morning','evening'].forEach(time => {
+      const items = routines.filter(r => r.time === time);
+      html += `
+        <div class="routine-card ${time}">
+          <div class="routine-title">${time === 'morning' ? '🌅 روتين الصباح' : '🌙 روتين المساء'}</div>
+      `;
+      if (items.length === 0) {
+        html += `<div style="text-align:center;padding:14px;color:#A8AEA9;font-size:13px;">لا يوجد روتين بعد</div>`;
+      } else {
+        items.forEach(r => {
+          const isDone = doneRoutines.includes(r.id);
+          html += `
+            <div class="routine-item ${isDone ? 'done' : ''}">
+              <button class="routine-check" onclick="toggleRoutine('${r.id}')">✓</button>
+              <span class="routine-text">${escapeHtml(r.text)}</span>
+              <button class="routine-delete" onclick="deleteRoutine('${r.id}')">🗑️</button>
+            </div>
+          `;
+        });
+      }
+      html += `<button class="add-routine-btn" onclick="openRoutineModal('${time}')">➕ إضافة</button></div>`;
+    });
+
+    container.innerHTML = html;
+  }
+
+  function toggleRoutine(id) {
+    const today = dateKey(new Date());
+    if (!dailyData[today]) dailyData[today] = {};
+    if (!dailyData[today].routines) dailyData[today].routines = [];
+    const idx = dailyData[today].routines.indexOf(id);
+    if (idx > -1) dailyData[today].routines.splice(idx, 1);
+    else dailyData[today].routines.push(id);
+    save();
+    render();
+  }
+
+  function deleteRoutine(id) {
+    if (!confirm('تأكيد الحذف؟')) return;
+    routines = routines.filter(r => r.id !== id);
+    save();
+    render();
+  }
+
+  function openRoutineModal(time) {
+    currentRoutineTime = time || 'morning';
+    document.getElementById('routineText').value = '';
+    document.getElementById('routineModalTitle').textContent = currentRoutineTime === 'morning' ? 'روتين صباحي 🌅' : 'روتين مسائي 🌙';
+    updateRoutineTimeButtons();
+    document.getElementById('routineModal').classList.add('show');
+  }
+  function updateRoutineTimeButtons() {
+    document.getElementById('morningBtn').style.background = currentRoutineTime === 'morning' ? '#C9A96E' : 'rgba(196,168,184,0.15)';
+    document.getElementById('morningBtn').style.color = currentRoutineTime === 'morning' ? 'white' : '#A88498';
+    document.getElementById('eveningBtn').style.background = currentRoutineTime === 'evening' ? '#8BA3B8' : 'rgba(196,168,184,0.15)';
+    document.getElementById('eveningBtn').style.color = currentRoutineTime === 'evening' ? 'white' : '#A88498';
+  }
+  function selectRoutineTime(time) {
+    currentRoutineTime = time;
+    updateRoutineTimeButtons();
+  }
+  function closeRoutineModal() { document.getElementById('routineModal').classList.remove('show'); }
+  function closeRoutineOnBg(e) { if (e.target.id === 'routineModal') closeRoutineModal(); }
+
+  function saveRoutine() {
+    const text = document.getElementById('routineText').value.trim();
+    if (!text) { showToast('اكتبي اسم الروتين'); return; }
+    routines.push({
+      id: 'r_' + Date.now() + '_' + Math.random().toString(36).substr(2,4),
+      text, time: currentRoutineTime
+    });
+    save();
+    closeRoutineModal();
+    render();
+    showToast('✓ تمت الإضافة');
+  }
+
+  // ===== التتبع =====
+  function renderTrack(container) {
+    const today = dateKey(new Date());
+    const todayData = dailyData[today] || {};
+    const water = todayData.water || 0;
+    const sleep = todayData.sleep || '';
+    const energy = todayData.energy || '';
+
+    let html = `
+      <div class="water-card">
+        <div class="water-title">💧 شرب الماء</div>
+        <div class="water-count">${water} / 8 كاسات</div>
+        <div class="water-glasses">
+    `;
+    for (let i = 0; i < 8; i++) {
+      html += `<div class="glass ${i < water ? 'filled' : ''}" onclick="setWater(${i + 1})"></div>`;
+    }
+    html += `</div>
+        <div class="water-hint">اضغطي على الكاسة لتسجيلها</div>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="stat-label">😴 ساعات النوم</div>
+          <input type="number" class="stat-input" id="sleepInput" placeholder="8" step="0.5" min="0" max="24" value="${sleep}" onchange="saveSleep(this.value)">
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">⚡ مستوى الطاقة (1-10)</div>
+          <input type="number" class="stat-input" id="energyInput" placeholder="7" min="1" max="10" value="${energy}" onchange="saveEnergy(this.value)">
+        </div>
+      </div>
+
+      <div class="mood-card">
+        <div class="mood-title">😊 كيف مزاجك اليوم؟</div>
+        <div class="mood-selector">
+    `;
+    MOODS.forEach((m, i) => {
+      const selected = todayData.mood === m;
+      html += `<button class="mood-opt ${selected ? 'selected' : ''}" onclick="selectMood('${m}')">
+        <span class="mood-emoji">${m}</span>
+      </button>`;
+    });
+    html += `</div></div>
+      <button class="save-btn" onclick="saveDaily()">💾 حفظ بيانات اليوم</button>
+    `;
+    container.innerHTML = html;
+  }
+
+  function setWater(count) {
+    const today = dateKey(new Date());
+    if (!dailyData[today]) dailyData[today] = {};
+    dailyData[today].water = dailyData[today].water === count ? count - 1 : count;
+    save();
+    render();
+  }
+
+  function saveSleep(val) {
+    const today = dateKey(new Date());
+    if (!dailyData[today]) dailyData[today] = {};
+    dailyData[today].sleep = parseFloat(val) || '';
+    save();
+  }
+
+  function saveEnergy(val) {
+    const today = dateKey(new Date());
+    if (!dailyData[today]) dailyData[today] = {};
+    dailyData[today].energy = parseInt(val) || '';
+    save();
+  }
+
+  function selectMood(mood) {
+    const today = dateKey(new Date());
+    if (!dailyData[today]) dailyData[today] = {};
+    dailyData[today].mood = mood;
+    save();
+    render();
+  }
+
+  function saveDaily() {
+    const sleepInput = document.getElementById('sleepInput');
+    const energyInput = document.getElementById('energyInput');
+    const today = dateKey(new Date());
+    if (!dailyData[today]) dailyData[today] = {};
+    if (sleepInput) dailyData[today].sleep = parseFloat(sleepInput.value) || '';
+    if (energyInput) dailyData[today].energy = parseInt(energyInput.value) || '';
+    save();
+    showToast('✓ تم حفظ بيانات اليوم');
+  }
+
+  // ===== عنايتي =====
+  function renderCare(container) {
+    let html = '';
+    if (careItems.length === 0) {
+      html = `<div class="empty-state">
+        <span class="empty-state-icon">🌷</span>
+        ما فيه عنايات بعد<br>
+        اضغط "➕ إضافة" لتبدأين
+      </div>`;
+    } else {
+      careItems.forEach(item => {
+        html += `
+          <div class="care-item">
+            <div class="care-icon">🌷</div>
+            <div class="care-info">
+              <div class="care-title">${escapeHtml(item.name)}</div>
+              ${item.note ? `<div class="care-meta">${escapeHtml(item.note)}</div>` : ''}
+            </div>
+            <button class="care-delete" onclick="deleteCare('${item.id}')">🗑️</button>
+          </div>
+        `;
+      });
+    }
+    container.innerHTML = html;
+  }
+
+  function openMainModal() {
+    if (currentView === 'routine') openRoutineModal('morning');
+    else if (currentView === 'care') openCareModal();
+  }
+
+  function openCareModal() {
+    document.getElementById('careName').value = '';
+    document.getElementById('careNote').value = '';
+    document.getElementById('careModal').classList.add('show');
+  }
+  function closeCareModal() { document.getElementById('careModal').classList.remove('show'); }
+  function closeCareOnBg(e) { if (e.target.id === 'careModal') closeCareModal(); }
+
+  function saveCare() {
+    const name = document.getElementById('careName').value.trim();
+    const note = document.getElementById('careNote').value.trim();
+    if (!name) { showToast('اكتبي اسم العناية'); return; }
+    careItems.push({
+      id: 'c_' + Date.now() + '_' + Math.random().toString(36).substr(2,4),
+      name, note
+    });
+    save();
+    closeCareModal();
+    render();
+    showToast('✓ تمت الإضافة');
+  }
+
+  function deleteCare(id) {
+    if (!confirm('تأكيد الحذف؟')) return;
+    careItems = careItems.filter(c => c.id !== id);
+    save();
+    render();
+    showToast('✓ تم الحذف');
+  }
+
+  render();
+</script>
+</body>
+</html>
