@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#F5F0E8">
+<title>يومياتي 📖</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  body {
+    font-family: 'Tajawal', sans-serif;
+    background: #F5F0E8;
+    color: #3A3F3C;
+    min-height: 100vh;
+    padding: 20px;
+    padding-bottom: 100px;
+  }
+  .container { max-width: 750px; margin: 0 auto; }
+  .header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 20px; padding: 10px 0;
+  }
+  .back-btn {
+    background: rgba(255,255,255,0.75); border: none;
+    border-radius: 12px; padding: 10px 16px;
+    font-family: inherit; font-size: 15px;
+    color: #6B8E7B; cursor: pointer;
+    text-decoration: none; font-weight: 500;
+  }
+  .page-title { font-size: 22px; font-weight: 700; color: #6B8E7B; text-align: center; flex: 1; }
+  .spacer { width: 70px; }
+
+  .main-tabs {
+    display: flex; gap: 6px;
+    background: rgba(255,255,255,0.5);
+    padding: 6px; border-radius: 16px; margin-bottom: 20px;
+  }
+  .main-tab {
+    flex: 1; padding: 10px 8px; border: none;
+    background: transparent; border-radius: 12px;
+    font-family: inherit; font-size: 13px; font-weight: 500;
+    color: #6B756F; cursor: pointer; transition: all 0.2s;
+  }
+  .main-tab.active {
+    background: #C9A96E; color: white;
+    box-shadow: 0 2px 8px rgba(201,169,110,0.3);
+  }
+
+  .date-display {
+    text-align: center; margin-bottom: 20px;
+    padding: 14px 18px;
+    background: linear-gradient(135deg, rgba(201,169,110,0.15), rgba(139,163,184,0.12));
+    border-radius: 16px;
+    border: 1px solid rgba(201,169,110,0.2);
+  }
+  .date-display-text {
+    font-size: 16px; font-weight: 600; color: #B8935A;
+  }
+  .date-display-sub {
+    font-size: 12px; color: #8B918D; margin-top: 4px;
+  }
+
+  .section-title {
+    font-size: 16px; font-weight: 700; color: #6B756F;
+    margin-bottom: 12px; padding-right: 4px;
+    display: flex; align-items: center; gap: 8px;
+  }
+
+  /* اختيار المزاج */
+  .mood-selector {
+    display: flex; gap: 8px; margin-bottom: 20px;
+  }
+  .mood-opt {
+    flex: 1; padding: 14px 8px;
+    border: 2px solid rgba(201,169,110,0.2);
+    border-radius: 14px; background: rgba(255,255,255,0.7);
+    cursor: pointer; text-align: center;
+    transition: all 0.2s;
+    font-family: inherit;
+  }
+  .mood-opt .mood-emoji { font-size: 26px; display: block; margin-bottom: 4px; }
+  .mood-opt .mood-label { font-size: 11px; color: #6B756F; font-weight: 500; }
+  .mood-opt.selected {
+    background: #C9A96E; border-color: #C9A96E;
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(201,169,110,0.35);
+  }
+  .mood-opt.selected .mood-label { color: white; }
+
+  /* محرر اليوميات */
+  .journal-input {
+    width: 100%;
+    min-height: 180px;
+    padding: 18px;
+    border: 1px solid rgba(201,169,110,0.2);
+    border-radius: 16px;
+    background: rgba(255,255,255,0.8);
+    font-family: inherit;
+    font-size: 15px;
+    color: #3A3F3C;
+    line-height: 1.8;
+    resize: vertical;
+    outline: none;
+    margin-bottom: 20px;
+  }
+  .journal-input:focus { border-color: #C9A96E; background: white; }
+
+  /* الامتنان */
+  .gratitude-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
+  .gratitude-item {
+    display: flex; align-items: center; gap: 10px;
+  }
+  .gratitude-num {
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    background: rgba(201,169,110,0.2);
+    color: #B8935A;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 13px;
+    flex-shrink: 0;
+  }
+  .gratitude-input {
+    flex: 1;
+    padding: 12px 14px;
+    border: 1px solid rgba(201,169,110,0.2);
+    border-radius: 12px;
+    background: rgba(255,255,255,0.8);
+    font-family: inherit; font-size: 14px;
+    color: #3A3F3C; outline: none;
+  }
+  .gratitude-input:focus { border-color: #C9A96E; background: white; }
+
+  /* زر الحفظ */
+  .save-btn {
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(135deg, #C9A96E, #B8935A);
+    color: white; border: none; border-radius: 16px;
+    font-family: inherit; font-size: 16px; font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(201,169,110,0.35);
+    transition: transform 0.2s;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+  }
+  .save-btn:active { transform: scale(0.97); }
+
+  /* سجل اليوميات */
+  .search-input {
+    width: 100%;
+    padding: 13px 16px;
+    border: 1px solid rgba(201,169,110,0.2);
+    border-radius: 14px;
+    background: rgba(255,255,255,0.8);
+    font-family: inherit; font-size: 14px;
+    color: #3A3F3C; outline: none;
+    margin-bottom: 16px;
+  }
+  .search-input:focus { border-color: #C9A96E; }
+
+  .entries-list { display: flex; flex-direction: column; gap: 14px; }
+  .entry-card {
+    background: rgba(255,255,255,0.85);
+    border-radius: 18px;
+    padding: 18px;
+    border-right: 4px solid #C9A96E;
+    box-shadow: 0 2px 10px rgba(201,169,110,0.08);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .entry-card:active { transform: scale(0.98); }
+  .entry-header {
+    display: flex; justify-content: space-between;
+    align-items: center; margin-bottom: 10px;
+  }
+  .entry-date {
+    font-size: 13px; font-weight: 600; color: #B8935A;
+  }
+  .entry-mood {
+    font-size: 22px;
+  }
+  .entry-preview {
+    font-size: 14px; color: #6B756F; line-height: 1.7;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .entry-gratitude-count {
+    margin-top: 10px;
+    font-size: 12px;
+    color: #A8AEA9;
+    display: flex; align-items: center; gap: 6px;
+  }
+
+  /* حالة فارغة */
+  .empty-state {
+    text-align: center; padding: 40px 20px;
+    color: #A8AEA9; font-size: 14px; line-height: 1.8;
+  }
+  .empty-state-icon { font-size: 48px; margin-bottom: 12px; display: block; opacity: 0.6; }
+
+  /* نافذة تفاصيل اليومية */
+  .modal-overlay {
+    position: fixed; inset: 0;
+    background: rgba(58,63,60,0.5);
+    display: none; align-items: flex-end; justify-content: center;
+    z-index: 200; backdrop-filter: blur(4px);
+  }
+  .modal-overlay.show { display: flex; }
+  .modal {
+    background: #F5F0E8; width: 100%; max-width: 500px;
+    border-radius: 24px 24px 0 0; padding: 24px 20px 30px;
+    max-height: 85vh; overflow-y: auto;
+  }
+  .modal-title {
+    font-size: 18px; font-weight: 700; color: #B8935A;
+    margin-bottom: 16px; text-align: center;
+  }
+  .modal-content {
+    font-size: 15px; line-height: 1.9; color: #3A3F3C;
+    white-space: pre-wrap;
+    padding: 16px;
+    background: white;
+    border-radius: 14px;
+    margin-bottom: 14px;
+  }
+  .modal-gratitude-title {
+    font-size: 14px; font-weight: 600; color: #B8935A;
+    margin-bottom: 8px; margin-top: 16px;
+  }
+  .modal-gratitude-item {
+    padding: 10px 14px;
+    background: rgba(201,169,110,0.1);
+    border-radius: 10px;
+    margin-bottom: 6px;
+    font-size: 14px;
+    color: #4A554E;
+  }
+  .modal-actions { display: flex; gap: 10px; margin-top: 20px; }
+  .modal-btn {
+    flex: 1; padding: 13px; border: none; border-radius: 12px;
+    font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer;
+  }
+  .modal-btn.delete { background: rgba(201,123,123,0.15); color: #C97B7B; }
+  .modal-btn.close { background: #C9A96E; color: white; }
+
+  .toast {
+    position: fixed; bottom: 30px; left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: #6B8E7B; color: white;
+    padding: 14px 24px; border-radius: 50px;
+    font-size: 14px; font-weight: 600;
+    box-shadow: 0 6px 20px rgba(107,142,123,0.4);
+    opacity: 0; transition: all 0.3s ease;
+    z-index: 300;
+  }
+  .toast.show {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <a href="index.html" class="back-btn">← رجوع</a>
+    <div class="page-title">📖 يومياتي</div>
+    <div class="spacer"></div>
+  </div>
+
+  <div class="main-tabs">
+    <button class="main-tab active" onclick="switchView('write')">✍️ اكتبي</button>
+    <button class="main-tab" onclick="switchView('history')">📚 سجلّي</button>
+    <button class="main-tab" onclick="switchView('gratitude')">✨ امتنان</button>
+  </div>
+
+  <div id="viewContent"></div>
+</div>
+
+<!-- نافذة تفاصيل اليومية -->
+<div class="modal-overlay" id="detailModal" onclick="closeDetailOnBg(event)">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="modal-title" id="detailTitle"></div>
+    <div class="modal-content" id="detailContent"></div>
+    <div id="detailGratitude"></div>
+    <div class="modal-actions">
+      <button class="modal-btn delete" onclick="deleteCurrentEntry()">🗑️ حذف</button>
+      <button class="modal-btn close" onclick="closeDetail()">إغلاق</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">✓ تم الحفظ</div>
+
+<script>
+  let entries = [];
+  try { entries = JSON.parse(localStorage.getItem('journalEntries') || '[]'); } catch(e) { entries = []; }
+
+  let currentView = 'write';
+  let currentMood = null;
+  let currentEntryId = null;
+
+  const MOODS = [
+    { id: 'happy', emoji: '😊', label: 'ممتاز' },
+    { id: 'good', emoji: '🙂', label: 'جيد' },
+    { id: 'okay', emoji: '😐', label: 'عادي' },
+    { id: 'sad', emoji: '😔', label: 'حزين' },
+    { id: 'tired', emoji: '😴', label: 'متعب' }
+  ];
+
+  const arabicDays = ['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+  const arabicMonths = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+
+  function dateKey(d) {
+    return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+  }
+  function formatDate(key) {
+    const [y,m,d] = key.split('-').map(Number);
+    const date = new Date(y, m-1, d);
+    return `${arabicDays[date.getDay()]}، ${d} ${arabicMonths[m-1]} ${y}`;
+  }
+  function save() {
+    try { localStorage.setItem('journalEntries', JSON.stringify(entries)); } catch(e) {}
+  }
+  function escapeHtml(t) {
+    const div = document.createElement('div');
+    div.textContent = t;
+    return div.innerHTML;
+  }
+  function showToast(msg) {
+    const toast = document.getElementById('toast');
+    toast.textContent = msg;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 2000);
+  }
+
+  function switchView(view) {
+    currentView = view;
+    document.querySelectorAll('.main-tab').forEach((btn, i) => {
+      const views = ['write','history','gratitude'];
+      btn.classList.toggle('active', views[i] === view);
+    });
+    render();
+  }
+
+  function render() {
+    const content = document.getElementById('viewContent');
+    if (currentView === 'write') renderWrite(content);
+    else if (currentView === 'history') renderHistory(content);
+    else if (currentView === 'gratitude') renderGratitudeView(content);
+  }
+
+  // ===== كتابة اليومية =====
+  function renderWrite(container) {
+    const today = dateKey(new Date());
+    const existing = entries.find(e => e.date === today);
+    const todayDate = new Date();
+    const dateStr = `${arabicDays[todayDate.getDay()]}، ${todayDate.getDate()} ${arabicMonths[todayDate.getMonth()]} ${todayDate.getFullYear()}`;
+
+    let html = `
+      <div class="date-display">
+        <div class="date-display-text">${dateStr}</div>
+        <div class="date-display-sub">${existing ? '✏️ تعديل يومية اليوم' : '✨ يومية جديدة'}</div>
+      </div>
+
+      <div class="section-title">😊 كيف حالك اليوم؟</div>
+      <div class="mood-selector" id="moodSelector">
+    `;
+
+    MOODS.forEach(m => {
+      const selected = existing ? existing.mood === m.id : currentMood === m.id;
+      html += `
+        <button class="mood-opt ${selected ? 'selected' : ''}" data-mood="${m.id}" onclick="selectMood('${m.id}')">
+          <span class="mood-emoji">${m.emoji}</span>
+          <span class="mood-label">${m.label}</span>
+        </button>
+      `;
+    });
+
+    html += `</div>
+      <div class="section-title">📝 يومياتك</div>
+      <textarea class="journal-input" id="journalText" placeholder="اكتبي أفكارك، مشاعرك، أحداث اليوم، أي شي في خاطرك...">${existing ? escapeHtml(existing.text) : ''}</textarea>
+    `;
+
+    container.innerHTML = html;
+  }
+
+  function selectMood(moodId) {
+    currentMood = moodId;
+    document.querySelectorAll('.mood-opt').forEach(btn => {
+      btn.classList.toggle('selected', btn.dataset.mood === moodId);
+    });
+  }
+
+  // ===== سجل اليوميات =====
+  function renderHistory(container) {
+    let html = `
+      <input type="text" class="search-input" id="searchInput" placeholder="🔍 ابحثي في يومياتك..." oninput="filterEntries(this.value)">
+      <div class="entries-list" id="entriesList">
+    `;
+
+    if (entries.length === 0) {
+      html += `<div class="empty-state">
+        <span class="empty-state-icon">📖</span>
+        ما فيه يوميات بعد<br>
+        اضغطي "✍️ اكتبي" لتبدأين رحلتك
+      </div>`;
+    } else {
+      const sorted = [...entries].sort((a,b) => b.date.localeCompare(a.date));
+      sorted.forEach(e => {
+        const mood = MOODS.find(m => m.id === e.mood);
+        const gratCount = (e.gratitude || []).filter(g => g.trim()).length;
+        html += `
+          <div class="entry-card" onclick="openDetail('${e.id}')">
+            <div class="entry-header">
+              <div class="entry-date">📅 ${formatDate(e.date)}</div>
+              <div class="entry-mood">${mood ? mood.emoji : '📝'}</div>
+            </div>
+            ${e.text ? `<div class="entry-preview">${escapeHtml(e.text)}</div>` : '<div class="entry-preview" style="color:#C9C9C9;">لا يوجد نص</div>'}
+            ${gratCount > 0 ? `<div class="entry-gratitude-count">🙏 ${gratCount} امتنان</div>` : ''}
+          </div>
+        `;
+      });
+    }
+    html += '</div>';
+    container.innerHTML = html;
+  }
+
+  function filterEntries(query) {
+    const list = document.getElementById('entriesList');
+    if (!list) return;
+    const q = query.trim().toLowerCase();
+    const filtered = entries.filter(e => 
+      (e.text || '').toLowerCase().includes(q) ||
+      (e.date || '').includes(q) ||
+      (e.gratitude || []).some(g => g.toLowerCase().includes(q))
+    ).sort((a,b) => b.date.localeCompare(a.date));
+
+    if (filtered.length === 0) {
+      list.innerHTML = `<div class="empty-state">
+        <span class="empty-state-icon">🔍</span>
+        لا توجد نتائج
+      </div>`;
+      return;
+    }
+
+    list.innerHTML = '';
+    filtered.forEach(e => {
+      const mood = MOODS.find(m => m.id === e.mood);
+      const gratCount = (e.gratitude || []).filter(g => g.trim()).length;
+      const card = document.createElement('div');
+      card.className = 'entry-card';
+      card.onclick = () => openDetail(e.id);
+      card.innerHTML = `
+        <div class="entry-header">
+          <div class="entry-date">📅 ${formatDate(e.date)}</div>
+          <div class="entry-mood">${mood ? mood.emoji : '📝'}</div>
+        </div>
+        ${e.text ? `<div class="entry-preview">${escapeHtml(e.text)}</div>` : '<div class="entry-preview" style="color:#C9C9C9;">لا يوجد نص</div>'}
+        ${gratCount > 0 ? `<div class="entry-gratitude-count">🙏 ${gratCount} امتنان</div>` : ''}
+      `;
+      list.appendChild(card);
+    });
+  }
+
+  // ===== الامتنان =====
+  function renderGratitudeView(container) {
+    const today = dateKey(new Date());
+    const existing = entries.find(e => e.date === today);
+    const todayDate = new Date();
+    const dateStr = `${arabicDays[todayDate.getDay()]}، ${todayDate.getDate()} ${arabicMonths[todayDate.getMonth()]} ${todayDate.getFullYear()}`;
+
+    let html = `
+      <div class="date-display">
+        <div class="date-display-text">${dateStr}</div>
+        <div class="date-display-sub">✨ 3 أشياء تشكرين الله عليها</div>
+      </div>
+      <div class="gratitude-list" id="gratitudeList">
+    `;
+
+    for (let i = 0; i < 3; i++) {
+      const val = existing && existing.gratitude && existing.gratitude[i] ? escapeHtml(existing.gratitude[i]) : '';
+      html += `
+        <div class="gratitude-item">
+          <div class="gratitude-num">${i+1}</div>
+          <input type="text" class="gratitude-input" id="gratitude${i}" placeholder="أشكر الله على..." value="${val}">
+        </div>
+      `;
+    }
+
+    html += `</div>
+      <button class="save-btn" onclick="saveEntry()">💾 حفظ اليومية</button>
+    `;
+
+    container.innerHTML = html;
+  }
+
+  // ===== حفظ اليومية =====
+  function saveEntry() {
+    const today = dateKey(new Date());
+    const journalTextEl = document.getElementById('journalText');
+    const text = journalTextEl ? journalTextEl.value.trim() : '';
+
+    const gratitude = [];
+    for (let i = 0; i < 3; i++) {
+      const el = document.getElementById('gratitude' + i);
+      if (el) gratitude.push(el.value.trim());
+    }
+
+    // إذا ما عنده مزاج، خذي من الموجود
+    let mood = currentMood;
+    if (!mood) {
+      const existing = entries.find(e => e.date === today);
+      if (existing && existing.mood) mood = existing.mood;
+    }
+
+    if (!text && gratitude.every(g => !g)) {
+      showToast('اكتبي شي قبل الحفظ');
+      return;
+    }
+
+    const existing = entries.find(e => e.date === today);
+    if (existing) {
+      existing.text = text;
+      existing.mood = mood;
+      existing.gratitude = gratitude;
+    } else {
+      entries.push({
+        id: 'j_' + Date.now() + '_' + Math.random().toString(36).substr(2,4),
+        date: today,
+        text,
+        mood,
+        gratitude
+      });
+    }
+    save();
+    showToast('✓ تم حفظ يوميتك');
+    render();
+  }
+
+  // ===== التفاصيل =====
+  function openDetail(id) {
+    const entry = entries.find(e => e.id === id);
+    if (!entry) return;
+    currentEntryId = id;
+    const mood = MOODS.find(m => m.id === entry.mood);
+
+    document.getElementById('detailTitle').innerHTML = `📅 ${formatDate(entry.date)} ${mood ? mood.emoji : ''}`;
+    document.getElementById('detailContent').textContent = entry.text || 'لا يوجد نص';
+
+    let gratHtml = '';
+    const grat = (entry.gratitude || []).filter(g => g.trim());
+    if (grat.length > 0) {
+      gratHtml = '<div class="modal-gratitude-title">🙏 امتنان:</div>';
+      grat.forEach(g => {
+        gratHtml += `<div class="modal-gratitude-item">${escapeHtml(g)}</div>`;
+      });
+    }
+    document.getElementById('detailGratitude').innerHTML = gratHtml;
+
+    document.getElementById('detailModal').classList.add('show');
+  }
+
+  function closeDetail() {
+    document.getElementById('detailModal').classList.remove('show');
+    currentEntryId = null;
+  }
+  function closeDetailOnBg(e) {
+    if (e.target.id === 'detailModal') closeDetail();
+  }
+  function deleteCurrentEntry() {
+    if (!currentEntryId) return;
+    if (!confirm('تأكيد حذف اليومية؟')) return;
+    entries = entries.filter(e => e.id !== currentEntryId);
+    save();
+    closeDetail();
+    render();
+    showToast('✓ تم الحذف');
+  }
+
+  // ===== ربط زر الحفظ =====
+  document.addEventListener('click', (e) => {
+    if (e.target.id === 'saveBtnWrite') {
+      saveEntry();
+    }
+  });
+
+  // ===== CSS زر الحفظ في وضع الكتابة =====
+  const styleEl = document.createElement('style');
+  styleEl.textContent = `
+    #saveBtnWrite {
+      width: 100%;
+      padding: 16px;
+      background: linear-gradient(135deg, #C9A96E, #B8935A);
+      color: white; border: none; border-radius: 16px;
+      font-family: inherit; font-size: 16px; font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(201,169,110,0.35);
+      transition: transform 0.2s;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+  `;
+  document.head.appendChild(styleEl);
+
+  // إضافة زر الحفظ في وضع الكتابة
+  const originalRenderWrite = renderWrite;
+  renderWrite = function(container) {
+    originalRenderWrite(container);
+    const btn = document.createElement('button');
+    btn.id = 'saveBtnWrite';
+    btn.textContent = '💾 حفظ اليومية';
+    btn.onclick = saveEntry;
+    container.appendChild(btn);
+  };
+
+  render();
+</script>
+</body>
+</html>
