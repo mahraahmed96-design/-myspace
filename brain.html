@@ -1,0 +1,762 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#F5F0E8">
+<title>علاج التعفن الدماغي 🧠</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  body {
+    font-family: 'Tajawal', sans-serif;
+    background: #F5F0E8;
+    color: #3A3F3C;
+    min-height: 100vh;
+    padding: 20px;
+    padding-bottom: 100px;
+  }
+  .container { max-width: 800px; margin: 0 auto; }
+  .header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 20px; padding: 10px 0;
+  }
+  .back-btn {
+    background: rgba(255,255,255,0.75); border: none;
+    border-radius: 12px; padding: 10px 16px;
+    font-family: inherit; font-size: 15px;
+    color: #B8A3C9; cursor: pointer;
+    text-decoration: none; font-weight: 500;
+  }
+  .page-title { font-size: 19px; font-weight: 700; color: #B8A3C9; text-align: center; flex: 1; }
+  .spacer { width: 70px; }
+
+  .main-tabs {
+    display: flex; gap: 4px;
+    background: rgba(255,255,255,0.5);
+    padding: 6px; border-radius: 16px; margin-bottom: 20px;
+    overflow-x: auto; scrollbar-width: none;
+  }
+  .main-tabs::-webkit-scrollbar { display: none; }
+  .main-tab {
+    flex: 1; min-width: 70px; padding: 10px 6px; border: none;
+    background: transparent; border-radius: 12px;
+    font-family: inherit; font-size: 11px; font-weight: 500;
+    color: #6B756F; cursor: pointer; transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .main-tab.active {
+    background: #B8A3C9; color: white;
+    box-shadow: 0 2px 8px rgba(184,163,201,0.3);
+  }
+
+  .game-board {
+    background: rgba(255,255,255,0.85);
+    border-radius: 20px; padding: 18px;
+    margin-bottom: 16px;
+    border: 1px solid rgba(184,163,201,0.15);
+  }
+  .game-status {
+    display: flex; justify-content: space-between; gap: 8px;
+    margin-bottom: 16px; padding: 10px 14px;
+    background: rgba(184,163,201,0.1);
+    border-radius: 12px;
+    font-size: 13px; font-weight: 600; color: #6B5A7B;
+    flex-wrap: wrap;
+  }
+
+  /* اختيار الصعوبة */
+  .difficulty-row {
+    display: flex; gap: 8px; margin-bottom: 14px;
+  }
+  .diff-btn {
+    flex: 1; padding: 10px;
+    border: 2px solid rgba(184,163,201,0.2);
+    background: white; border-radius: 12px;
+    font-family: inherit; font-size: 13px;
+    color: #6B5A7B; cursor: pointer; font-weight: 600;
+    transition: all 0.2s;
+  }
+  .diff-btn.active {
+    background: #B8A3C9; color: white; border-color: #B8A3C9;
+  }
+
+  /* لعبة الذاكرة */
+  .memory-grid {
+    display: grid;
+    gap: 8px;
+  }
+  .memory-grid.size-4 { grid-template-columns: repeat(4, 1fr); }
+  .memory-grid.size-5 { grid-template-columns: repeat(5, 1fr); }
+  .memory-grid.size-6 { grid-template-columns: repeat(6, 1fr); }
+  .memory-card {
+    aspect-ratio: 1;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #B8A3C9, #9A85B5);
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(184,163,201,0.25);
+    user-select: none;
+  }
+  .memory-grid.size-6 .memory-card { font-size: 18px; border-radius: 8px; }
+  .memory-card.flipped {
+    background: white; border: 2px solid #B8A3C9;
+  }
+  .memory-card.matched {
+    background: linear-gradient(135deg, #A8B5A0, #8BA88B);
+    cursor: default;
+    box-shadow: 0 2px 8px rgba(139,168,139,0.3);
+  }
+  .memory-card:not(.flipped):not(.matched) { color: transparent; }
+  .memory-card:not(.flipped):not(.matched)::after {
+    content: '?'; color: white; font-size: 22px; font-weight: 700;
+  }
+
+  /* لعبة الحساب */
+  .math-question {
+    font-size: 40px; font-weight: 700;
+    color: #6B5A7B; text-align: center;
+    margin: 20px 0; direction: ltr;
+  }
+  .math-input {
+    width: 100%; padding: 16px;
+    border: 2px solid rgba(184,163,201,0.3);
+    border-radius: 14px; background: white;
+    font-family: inherit; font-size: 24px; font-weight: 700;
+    color: #6B5A7B; text-align: center;
+    outline: none; margin-bottom: 12px; direction: ltr;
+  }
+  .math-input:focus { border-color: #B8A3C9; }
+  .primary-btn {
+    width: 100%; padding: 14px;
+    background: #B8A3C9; color: white;
+    border: none; border-radius: 14px;
+    font-family: inherit; font-size: 16px; font-weight: 700;
+    cursor: pointer;
+  }
+  .primary-btn:active { transform: scale(0.97); }
+
+  /* الأرقام المتسلسلة */
+  .numbers-grid {
+    display: grid; gap: 8px; margin-bottom: 14px;
+  }
+  .numbers-grid.size-4 { grid-template-columns: repeat(4, 1fr); }
+  .numbers-grid.size-5 { grid-template-columns: repeat(5, 1fr); }
+  .num-btn {
+    aspect-ratio: 1;
+    border-radius: 12px;
+    border: 2px solid rgba(184,163,201,0.25);
+    background: white;
+    font-family: inherit;
+    font-size: 20px; font-weight: 700;
+    color: #6B5A7B; cursor: pointer;
+    transition: all 0.2s;
+  }
+  .num-btn:active { transform: scale(0.93); }
+  .num-btn.done {
+    background: linear-gradient(135deg, #A8B5A0, #8BA88B);
+    color: white; border-color: #8BA88B;
+    cursor: default; opacity: 0.7;
+  }
+  .num-btn.next {
+    border-color: #B8A3C9;
+    box-shadow: 0 0 0 3px rgba(184,163,201,0.2);
+  }
+
+  /* الأنماط */
+  .pattern-display {
+    display: flex; justify-content: center; align-items: center;
+    gap: 10px; margin: 24px 0; flex-wrap: wrap;
+  }
+  .pattern-item {
+    width: 60px; height: 60px;
+    border-radius: 14px;
+    background: rgba(184,163,201,0.15);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 32px; font-weight: 700;
+    border: 2px solid rgba(184,163,201,0.25);
+  }
+  .pattern-item.question {
+    background: #B8A3C9; color: white;
+    border-color: #B8A3C9;
+    animation: pulse 1.5s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+  }
+  .pattern-options {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 8px; margin-bottom: 14px;
+  }
+  .pattern-opt {
+    padding: 16px; border-radius: 12px;
+    border: 2px solid rgba(184,163,201,0.2);
+    background: white; font-family: inherit;
+    font-size: 20px; font-weight: 700;
+    color: #6B5A7B; cursor: pointer;
+    transition: all 0.2s;
+  }
+  .pattern-opt:active { transform: scale(0.95); }
+  .pattern-opt.correct {
+    background: #8BA88B; color: white; border-color: #8BA88B;
+  }
+  .pattern-opt.wrong {
+    background: #C97B7B; color: white; border-color: #C97B7B;
+  }
+
+  /* الرسم */
+  .drawing-tools-row {
+    margin-bottom: 10px;
+  }
+  .tools-label {
+    font-size: 12px; color: #8B918D; margin-bottom: 6px; font-weight: 500;
+  }
+  .color-row {
+    display: flex; gap: 6px; flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .tool-btn {
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    border: 2px solid rgba(184,163,201,0.3);
+    cursor: pointer;
+    transition: all 0.2s;
+    flex-shrink: 0;
+  }
+  .tool-btn.selected {
+    border-color: #6B5A7B;
+    transform: scale(1.15);
+    box-shadow: 0 2px 8px rgba(107,90,123,0.4);
+  }
+  .brush-row {
+    display: flex; gap: 6px;
+    margin-bottom: 10px;
+  }
+  .brush-btn {
+    flex: 1; padding: 8px;
+    border: 2px solid rgba(184,163,201,0.25);
+    border-radius: 10px;
+    background: white; cursor: pointer;
+    font-family: inherit; font-size: 12px;
+    color: #6B5A7B; font-weight: 600;
+  }
+  .brush-btn.active {
+    background: #B8A3C9; color: white; border-color: #B8A3C9;
+  }
+  .size-row {
+    display: flex; gap: 6px;
+    margin-bottom: 12px;
+    align-items: center;
+  }
+  .size-btn {
+    flex: 1; padding: 6px;
+    border: 2px solid rgba(184,163,201,0.25);
+    border-radius: 10px;
+    background: white; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    height: 40px;
+  }
+  .size-btn.active {
+    background: rgba(184,163,201,0.2); border-color: #B8A3C9;
+  }
+  .size-dot {
+    background: #6B5A7B;
+    border-radius: 50%;
+  }
+
+  .drawing-board {
+    background: white;
+    border-radius: 16px;
+    width: 100%;
+    touch-action: none;
+    cursor: crosshair;
+    border: 1px solid rgba(184,163,201,0.2);
+    display: block;
+  }
+  .drawing-actions {
+    display: flex; gap: 8px; margin-top: 12px;
+    flex-wrap: wrap;
+  }
+  .drawing-action {
+    flex: 1; min-width: 100px; padding: 12px;
+    border: none; border-radius: 12px;
+    font-family: inherit; font-size: 13px; font-weight: 600;
+    cursor: pointer;
+  }
+  .drawing-action.clear {
+    background: rgba(201,123,123,0.15); color: #C97B7B;
+  }
+  .drawing-action.undo {
+    background: rgba(139,163,184,0.15); color: #6B8EA3;
+  }
+  .drawing-action.save {
+    background: #B8A3C9; color: white;
+  }
+
+  /* التمارين */
+  .exercise-card {
+    background: rgba(255,255,255,0.85);
+    border-radius: 18px; padding: 18px;
+    margin-bottom: 14px;
+    border-right: 4px solid #B8A3C9;
+    box-shadow: 0 2px 10px rgba(184,163,201,0.08);
+  }
+  .exercise-title {
+    font-size: 15px; font-weight: 700;
+    color: #6B5A7B; margin-bottom: 8px;
+  }
+  .exercise-desc {
+    font-size: 13px; color: #6B756F; line-height: 1.7;
+    margin-bottom: 12px;
+  }
+  .exercise-btn {
+    padding: 10px 18px;
+    background: rgba(184,163,201,0.15);
+    border: none; border-radius: 12px;
+    font-family: inherit; font-size: 13px;
+    color: #6B5A7B; cursor: pointer;
+    font-weight: 600;
+  }
+
+  /* الإحصائيات */
+  .stats-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr);
+    gap: 10px; margin-bottom: 18px;
+  }
+  .stat-box {
+    background: rgba(255,255,255,0.85);
+    border-radius: 14px; padding: 14px 12px;
+    text-align: center;
+    border: 1px solid rgba(184,163,201,0.15);
+  }
+  .stat-box-icon { font-size: 24px; margin-bottom: 4px; display: block; }
+  .stat-box-label { font-size: 11px; color: #8B918D; margin-bottom: 2px; }
+  .stat-box-value { font-size: 18px; font-weight: 700; color: #6B5A7B; }
+
+  /* Timer Circle */
+  .timer-circle {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 60px; height: 60px;
+    border-radius: 50%;
+    background: rgba(184,163,201,0.15);
+    border: 3px solid #B8A3C9;
+    font-weight: 700; font-size: 16px; color: #6B5A7B;
+  }
+
+  .toast {
+    position: fixed; bottom: 30px; left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: #6B8E7B; color: white;
+    padding: 14px 24px; border-radius: 50px;
+    font-size: 14px; font-weight: 600;
+    box-shadow: 0 6px 20px rgba(107,142,123,0.4);
+    opacity: 0; transition: all 0.3s ease;
+    z-index: 300;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+  .result-panel {
+    text-align: center;
+    padding: 20px 10px;
+  }
+  .result-emoji { font-size: 54px; margin-bottom: 12px; }
+  .result-title {
+    font-size: 20px; font-weight: 700;
+    color: #6B5A7B; margin-bottom: 8px;
+  }
+  .result-subtitle {
+    font-size: 14px; color: #8B918D; margin-bottom: 18px;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <a href="index.html" class="back-btn">← رجوع</a>
+    <div class="page-title">🧠 علاج التعفن الدماغي</div>
+    <div class="spacer"></div>
+  </div>
+
+  <div class="main-tabs">
+    <button class="main-tab active" onclick="switchView('memory')">🃏 ذاكرة</button>
+    <button class="main-tab" onclick="switchView('math')">🔢 حساب</button>
+    <button class="main-tab" onclick="switchView('numbers')">⚡ أرقام</button>
+    <button class="main-tab" onclick="switchView('patterns')">🧩 أنماط</button>
+    <button class="main-tab" onclick="switchView('draw')">🎨 رسم</button>
+    <button class="main-tab" onclick="switchView('exercises')">🧘 تمارين</button>
+  </div>
+
+  <div id="viewContent"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  // ===== الإحصائيات =====
+  let stats = {};
+  try { stats = JSON.parse(localStorage.getItem('brainStats') || '{}'); } catch(e) { stats = {}; }
+  stats.games = stats.games || 0;
+  stats.memoryBest = stats.memoryBest || { easy: 0, medium: 0, hard: 0 };
+  stats.mathBest = stats.mathBest || 0;
+  stats.numbersBest = stats.numbersBest || { easy: 0, medium: 0, hard: 0 };
+  stats.patternsBest = stats.patternsBest || 0;
+  stats.drawings = stats.drawings || 0;
+
+  let currentView = 'memory';
+
+  // حالة الذاكرة
+  let memoryState = {
+    cards: [], flipped: [], matched: [], moves: 0,
+    locked: false, difficulty: 'easy',
+    sizes: { easy: 4, medium: 5, hard: 6 }
+  };
+
+  // حالة الحساب
+  let mathState = {
+    question: null, score: 0, timeLeft: 60,
+    timer: null, playing: false, finished: false
+  };
+
+  // حالة الأرقام
+  let numbersState = {
+    numbers: [], nextNum: 1, startTime: null,
+    timer: null, elapsed: 0, difficulty: 'easy',
+    sizes: { easy: 12, medium: 16, hard: 20 },
+    playing: false, finished: false
+  };
+
+  // حالة الأنماط
+  let patternState = {
+    question: null, score: 0, round: 0,
+    totalRounds: 10, locked: false, finished: false,
+    selectedAnswer: null, showResult: false
+  };
+
+  // حالة الرسم
+  let drawState = {
+    color: '#B8A3C9',
+    brush: 'normal',
+    size: 4,
+    undoStack: [],
+    maxUndo: 15
+  };
+
+  function save() {
+    try { localStorage.setItem('brainStats', JSON.stringify(stats)); } catch(e) {}
+  }
+  function showToast(msg) {
+    const toast = document.getElementById('toast');
+    toast.textContent = msg;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 2000);
+  }
+
+  function switchView(view) {
+    if (currentView === 'math' && mathState.playing) stopMathGame(false);
+    if (currentView === 'numbers' && numbersState.playing) stopNumbersGame(false);
+    currentView = view;
+    document.querySelectorAll('.main-tab').forEach((btn, i) => {
+      const views = ['memory','math','numbers','patterns','draw','exercises'];
+      btn.classList.toggle('active', views[i] === view);
+    });
+    render();
+  }
+
+  function render() {
+    const content = document.getElementById('viewContent');
+    if (currentView === 'memory') renderMemory(content);
+    else if (currentView === 'math') renderMath(content);
+    else if (currentView === 'numbers') renderNumbers(content);
+    else if (currentView === 'patterns') renderPatterns(content);
+    else if (currentView === 'draw') renderDraw(content);
+    else if (currentView === 'exercises') renderExercises(content);
+  }
+
+  // ===== 🃏 لعبة الذاكرة =====
+  const MEMORY_EMOJIS = ['🌟','🌸','🦋','🌙','🍀','🔮','🎨','💎','🌺','🦋','🌿','⭐','🔥','💧','🍁','🌊','🎭','🎯'];
+
+  function initMemory(difficulty) {
+    memoryState.difficulty = difficulty;
+    const size = memoryState.sizes[difficulty];
+    const pairs = (size * size) / 2;
+    const emojis = MEMORY_EMOJIS.slice(0, pairs);
+    const deck = [...emojis, ...emojis];
+    for (let i = deck.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [deck[i], deck[j]] = [deck[j], deck[i]];
+    }
+    memoryState.cards = deck;
+    memoryState.flipped = [];
+    memoryState.matched = [];
+    memoryState.moves = 0;
+    memoryState.locked = false;
+    render();
+  }
+
+  function renderMemory(container) {
+    if (memoryState.cards.length === 0) {
+      initMemory(memoryState.difficulty);
+      return;
+    }
+    const size = memoryState.sizes[memoryState.difficulty];
+    const allMatched = memoryState.matched.length === memoryState.cards.length;
+
+    let html = `
+      <div class="game-board">
+        <div class="difficulty-row">
+          <button class="diff-btn ${memoryState.difficulty === 'easy' ? 'active' : ''}" onclick="changeMemoryDifficulty('easy')">😊 سهل (4×4)</button>
+          <button class="diff-btn ${memoryState.difficulty === 'medium' ? 'active' : ''}" onclick="changeMemoryDifficulty('medium')">🙂 متوسط (5×5)</button>
+          <button class="diff-btn ${memoryState.difficulty === 'hard' ? 'active' : ''}" onclick="changeMemoryDifficulty('hard')">😤 صعب (6×6)</button>
+        </div>
+        <div class="game-status">
+          <span>🎮 الحركات: ${memoryState.moves}</span>
+          <span>✅ متطابق: ${memoryState.matched.length / 2} / ${memoryState.cards.length / 2}</span>
+        </div>
+        <div class="memory-grid size-${size}">
+    `;
+
+    memoryState.cards.forEach((emoji, i) => {
+      const isFlipped = memoryState.flipped.includes(i);
+      const isMatched = memoryState.matched.includes(i);
+      let cls = 'memory-card';
+      if (isFlipped) cls += ' flipped';
+      if (isMatched) cls += ' matched';
+      html += `<div class="${cls}" onclick="flipCard(${i})">${isFlipped || isMatched ? emoji : ''}</div>`;
+    });
+
+    html += `</div>`;
+
+    if (allMatched) {
+      if (memoryState.moves > 0) {
+        const best = stats.memoryBest[memoryState.difficulty];
+        const isBest = best === 0 || memoryState.moves < best;
+        if (isBest) stats.memoryBest[memoryState.difficulty] = memoryState.moves;
+        stats.games++;
+        save();
+        html += `
+          <div class="result-panel">
+            <div class="result-emoji">${isBest ? '🏆' : '🎉'}</div>
+            <div class="result-title">${isBest ? 'نتيجة جديدة!' : 'مبروك!'}</div>
+            <div class="result-subtitle">أكملتي في ${memoryState.moves} حركة</div>
+            <button class="primary-btn" onclick="initMemory('${memoryState.difficulty}')">🔄 العبي مرة ثانية</button>
+          </div>
+        `;
+      }
+    }
+
+    html += `</div>`;
+    container.innerHTML = html;
+  }
+
+  function changeMemoryDifficulty(diff) {
+    initMemory(diff);
+  }
+
+  function flipCard(i) {
+    if (memoryState.locked) return;
+    if (memoryState.matched.includes(i)) return;
+    if (memoryState.flipped.includes(i)) return;
+
+    memoryState.flipped.push(i);
+    render();
+
+    if (memoryState.flipped.length === 2) {
+      memoryState.locked = true;
+      memoryState.moves++;
+      const [a, b] = memoryState.flipped;
+      if (memoryState.cards[a] === memoryState.cards[b]) {
+        memoryState.matched.push(a, b);
+        memoryState.flipped = [];
+        memoryState.locked = false;
+        render();
+      } else {
+        setTimeout(() => {
+          memoryState.flipped = [];
+          memoryState.locked = false;
+          render();
+        }, 900);
+      }
+    }
+  }
+
+  // ===== 🔢 لعبة الحساب =====
+  function renderMath(container) {
+    let html = `<div class="game-board">
+      <div class="game-status">
+        <span>⏱️ الوقت: ${mathState.timeLeft}s</span>
+        <span>🏆 النتيجة: ${mathState.score}</span>
+        <span>🥇 أفضل: ${stats.mathBest}</span>
+      </div>
+    `;
+
+    if (mathState.playing && mathState.question) {
+      html += `
+        <div class="math-question">${mathState.question.a} ${mathState.question.op} ${mathState.question.b} = ?</div>
+        <input type="number" class="math-input" id="mathInput" placeholder="الجواب" autofocus
+          onkeypress="if(event.key==='Enter') submitMath()">
+        <button class="primary-btn" onclick="submitMath()">✓ تحقق</button>
+      `;
+    } else if (mathState.finished) {
+      const isBest = mathState.score > stats.mathBest;
+      if (isBest) { stats.mathBest = mathState.score; save(); }
+      html += `
+        <div class="result-panel">
+          <div class="result-emoji">${isBest ? '🏆' : '🎯'}</div>
+          <div class="result-title">${isBest ? 'نتيجة جديدة!' : 'انتهى الوقت!'}</div>
+          <div class="result-subtitle">نتيجتك: ${mathState.score} إجابة صحيحة</div>
+          <button class="primary-btn" onclick="startMathGame()">🔄 العبي مرة ثانية</button>
+        </div>
+      `;
+    } else {
+      html += `
+        <div class="result-panel">
+          <div class="result-emoji">🔢</div>
+          <div class="result-title">لعبة الحساب السريع</div>
+          <div class="result-subtitle">جاوبي على أكبر عدد من الأسئلة في 60 ثانية</div>
+          <button class="primary-btn" onclick="startMathGame()">▶️ ابدأ</button>
+        </div>
+      `;
+    }
+
+    html += `</div>`;
+    container.innerHTML = html;
+  }
+
+  function startMathGame() {
+    mathState.score = 0;
+    mathState.timeLeft = 60;
+    mathState.playing = true;
+    mathState.finished = false;
+    generateMathQuestion();
+    render();
+    if (mathState.timer) clearInterval(mathState.timer);
+    mathState.timer = setInterval(() => {
+      mathState.timeLeft--;
+      if (mathState.timeLeft <= 0) stopMathGame(true);
+      else if (currentView === 'math') render();
+    }, 1000);
+    setTimeout(() => {
+      const el = document.getElementById('mathInput');
+      if (el) el.focus();
+    }, 100);
+  }
+
+  function generateMathQuestion() {
+    const ops = ['+', '−', '×', '÷'];
+    const op = ops[Math.floor(Math.random() * ops.length)];
+    let a, b, answer;
+    if (op === '+') {
+      a = Math.floor(Math.random() * 50) + 1;
+      b = Math.floor(Math.random() * 50) + 1;
+      answer = a + b;
+    } else if (op === '−') {
+      a = Math.floor(Math.random() * 50) + 20;
+      b = Math.floor(Math.random() * 20) + 1;
+      answer = a - b;
+    } else if (op === '×') {
+      a = Math.floor(Math.random() * 12) + 2;
+      b = Math.floor(Math.random() * 12) + 2;
+      answer = a * b;
+    } else {
+      b = Math.floor(Math.random() * 10) + 2;
+      answer = Math.floor(Math.random() * 10) + 2;
+      a = b * answer;
+    }
+    mathState.question = { a, b, op, answer };
+  }
+
+  function submitMath() {
+    if (!mathState.question) return;
+    const input = document.getElementById('mathInput');
+    const val = parseFloat(input.value);
+    if (isNaN(val)) return;
+    if (val === mathState.question.answer) {
+      mathState.score++;
+      showToast('✓ صحيح');
+    } else {
+      showToast(`✗ الجواب: ${mathState.question.answer}`);
+    }
+    generateMathQuestion();
+    render();
+    setTimeout(() => {
+      const el = document.getElementById('mathInput');
+      if (el) el.focus();
+    }, 100);
+  }
+
+  function stopMathGame(record) {
+    mathState.playing = false;
+    mathState.finished = record;
+    if (mathState.timer) { clearInterval(mathState.timer); mathState.timer = null; }
+    if (record) {
+      stats.games++;
+      save();
+    }
+    if (currentView === 'math') render();
+  }
+
+  // ===== ⚡ الأرقام المتسلسلة =====
+  function initNumbers(difficulty) {
+    numbersState.difficulty = difficulty;
+    const total = numbersState.sizes[difficulty];
+    const nums = [];
+    for (let i = 1; i <= total; i++) nums.push(i);
+    for (let i = nums.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [nums[i], nums[j]] = [nums[j], nums[i]];
+    }
+    numbersState.numbers = nums;
+    numbersState.nextNum = 1;
+    numbersState.startTime = null;
+    numbersState.elapsed = 0;
+    numbersState.playing = false;
+    numbersState.finished = false;
+    render();
+  }
+
+  function renderNumbers(container) {
+    if (numbersState.numbers.length === 0) {
+      initNumbers(numbersState.difficulty);
+      return;
+    }
+    const size = numbersState.sizes[numbersState.difficulty] > 16 ? 5 : 4;
+    const total = numbersState.numbers.length;
+    const cols = numbersState.difficulty === 'easy' ? 4 : 5;
+
+    let html = `<div class="game-board">
+      <div class="difficulty-row">
+        <button class="diff-btn ${numbersState.difficulty === 'easy' ? 'active' : ''}" onclick="changeNumbersDifficulty('easy')">😊 سهل (12)</button>
+        <button class="diff-btn ${numbersState.difficulty === 'medium' ? 'active' : ''}" onclick="changeNumbersDifficulty('medium')">🙂 متوسط (16)</button>
+        <button class="diff-btn ${numbersState.difficulty === 'hard' ? 'active' : ''}" onclick="changeNumbersDifficulty('hard')">😤 صعب (20)</button>
+      </div>
+      <div class="game-status">
+        <span>🎯 التالي: ${numbersState.nextNum}</span>
+        <span>⏱️ ${numbersState.elapsed.toFixed(1)}s</span>
+        <span>🥇 أفضل: ${stats.numbersBest[numbersState.difficulty] ? stats.numbersBest[numbersState.difficulty].toFixed(1) + 's' : '-'}</span>
+      </div>
+    `;
+
+    if (numbersState.finished) {
+      const best = stats.numbersBest[numbersState.difficulty];
+      const isBest = best === 0 || numbersState.elapsed < best;
+      if (isBest) stats.numbersBest[numbersState.difficulty] = numbersState.elapsed;
+      stats.games++;
+      save();
+      html += `
+        <div class="result-panel">
+          <div class="result-emoji">${isBest ? '🏆' : '🎉'}</div>
+          <div class="result-title">${isBest ? 'نتيجة جديدة!' : 'مبروك!'}</div>
+          <div class="result-subtitle">أكملتي في ${numbersState.elapsed.toFixed(1)} ثانية</div>
+          <button class="primary-btn" onclick="initNumbers('${numbersState.difficulty}')">🔄 العبي مرة ثانية</button>
+        </div>
+      `;
+    } else {
+      html += `<div class="numbers-grid size-${cols}">`;
+      numbersState.numbers.forEach((num) => {
+        const done = num < numbersState.nextNum;
+        const isNext = num === numbersState.next
