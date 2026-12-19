@@ -1,704 +1,636 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<meta name="theme-color" content="#1A0E2A">
-<title>مساحتي</title>
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&family=Cairo:wght@400;600;700&family=Amiri:wght@400;700&family=El+Messiri:wght@400;600;700&family=Almarai:wght@400;700&family=Noto+Kufi+Arabic:wght@400;700&family=Noto+Naskh+Arabic:wght@400;700&family=Reem+Kufi:wght@400;700&family=Rakkas&family=Lateef&family=Scheherazade+New:wght@400;700&family=Harmattan:wght@400;700&family=Mada:wght@400;700&family=Changa:wght@400;700&family=Kufam:wght@400;700&family=Markazi+Text:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Lalezar&family=Baloo+Bhaijaan+2:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;700&family=Alexandria:wght@400;700&family=Readex+Pro:wght@400;700&family=Rubik:wght@400;700&family=Blaka&family=Bona+Nova&family=Diwani+Letter&family=Gulzar&family=Jomhuria&family=Katibeh&family=Kavoon&family=Lemonada:wght@400;700&family=Mirza:wght@400;700&family=Qahiri&family=Rabab&family=Vazirmatn:wght@400;700&family=Abhaya+Libre:wght@400;700&family=Nuosu+SIL&family=Oregano&family=Prosto+One&family=Smokum&family=Yatra+One&display=swap" rel="stylesheet">
-<style>
-*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-:root{--bg:#F5F0E8;--bg2:#FFFFFF;--text:#3A3F3C;--text2:#6B756F;--text3:#8B918D;--primary:#6B8E7B;--accent:#C9A96E;--card:rgba(255,255,255,0.75);--border:rgba(107,142,123,0.12);--font:'Tajawal',sans-serif;--radius:20px}
-body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:100vh;padding:20px;padding-bottom:60px;transition:background 0.5s ease,color 0.4s ease;position:relative;overflow-x:hidden}
-#themeBg{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity 0.6s ease}
-#themeBg.active{opacity:1}
-#themeBg canvas{width:100%;height:100%;display:block;position:absolute;inset:0}
-.container{position:relative;z-index:1;max-width:900px;margin:0 auto}
-header{text-align:center;padding:30px 20px 20px;margin-bottom:20px}
-.greeting{font-size:28px;font-weight:700;color:var(--primary);margin-bottom:8px}
-.date-time{font-size:15px;color:var(--text3);font-weight:300}
-.quote{margin-top:20px;padding:18px 22px;background:var(--card);border-radius:16px;border-right:3px solid var(--accent);font-size:15px;color:var(--text2);font-style:italic;line-height:1.8;cursor:pointer;transition:all 0.3s ease;user-select:none}
-.quote:active{transform:scale(0.98)}
-.quote-hint{display:block;margin-top:8px;font-size:11px;color:var(--text3);font-style:normal;text-align:left}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:25px}
-.card{background:var(--card);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:var(--radius);padding:24px 18px;text-align:center;cursor:pointer;transition:all 0.3s ease;border:1px solid var(--border);box-shadow:0 2px 12px rgba(0,0,0,0.04);text-decoration:none;color:inherit;display:block}
-.card:active{transform:scale(0.96)}
-.card-icon{font-size:36px;margin-bottom:10px;display:block}
-.card-title{font-size:16px;font-weight:600;color:var(--text);margin-bottom:4px}
-.card-desc{font-size:12px;color:var(--text3);font-weight:300}
-footer{text-align:center;margin-top:40px;font-size:12px;color:var(--text3);font-weight:300}
-@media(min-width:600px){.grid{grid-template-columns:repeat(3,1fr)}}
-.settings-btn{position:fixed;bottom:25px;left:25px;width:54px;height:54px;border-radius:50%;background:var(--primary);color:white;border:none;font-size:24px;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,0.2);z-index:100;display:flex;align-items:center;justify-content:center;transition:transform 0.2s}
-.settings-btn:active{transform:scale(0.92)}
-.settings-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.5);display:none;z-index:200;backdrop-filter:blur(4px)}
-.settings-overlay.show{display:block}
-.settings-panel{position:fixed;top:0;left:0;bottom:0;width:360px;max-width:88%;background:var(--bg2);padding:20px;overflow-y:auto;transform:translateX(-100%);transition:transform 0.3s ease;z-index:201}
-.settings-overlay.show .settings-panel{transform:translateX(0)}
-.settings-title{font-size:20px;font-weight:700;color:var(--primary);margin-bottom:20px;display:flex;justify-content:space-between;align-items:center}
-.settings-close{background:none;border:none;font-size:22px;color:var(--text2);cursor:pointer;font-family:inherit}
-.settings-section{margin-bottom:24px}
-.settings-section-title{font-size:14px;font-weight:700;color:var(--text2);margin-bottom:10px}
-.theme-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.theme-btn{padding:12px 6px;border-radius:12px;border:2px solid transparent;cursor:pointer;font-family:inherit;font-size:11px;font-weight:600;text-align:center;color:white;transition:all 0.2s;position:relative;min-height:70px;display:flex;flex-direction:column;justify-content:center;align-items:center}
-.theme-btn.active{border-color:var(--primary);transform:scale(1.05);box-shadow:0 4px 12px rgba(0,0,0,0.25)}
-.theme-btn .emoji{display:block;font-size:22px;margin-bottom:4px}
-.font-select{width:100%;padding:14px 16px;border:2px solid var(--border);border-radius:12px;background:var(--bg);color:var(--text);font-family:inherit;font-size:15px;cursor:pointer;outline:none}
-.font-preview{margin-top:10px;padding:14px;background:var(--card);border-radius:12px;text-align:center;font-size:18px;color:var(--text);border:1px solid var(--border)}
-.color-btn-open{width:100%;padding:14px;border:2px solid var(--border);border-radius:12px;background:var(--card);cursor:pointer;font-family:inherit;font-size:14px;color:var(--text);display:flex;align-items:center;justify-content:space-between}
-.color-preview{width:28px;height:28px;border-radius:8px;border:2px solid var(--border)}
-.settings-input{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:10px;font-family:inherit;font-size:14px;color:var(--text);background:var(--bg);outline:none;margin-bottom:10px}
-.reset-btn{width:100%;padding:12px;border:none;border-radius:12px;background:rgba(201,123,123,0.15);color:#C97B7B;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer}
-.color-picker-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.6);display:none;align-items:center;justify-content:center;z-index:300;backdrop-filter:blur(4px)}
-.color-picker-overlay.show{display:flex}
-.color-picker-panel{background:#fff;border-radius:16px;padding:20px;width:320px;max-width:90%;color:#333}
-.cp-saturation{position:relative;width:100%;aspect-ratio:1.4;border-radius:8px;margin-bottom:14px;cursor:crosshair;overflow:hidden}
-.cp-saturation-canvas{width:100%;height:100%;display:block}
-.cp-sat-dot{position:absolute;width:16px;height:16px;border:3px solid white;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 1px rgba(0,0,0,0.3);pointer-events:none}
-.cp-hue{position:relative;width:100%;height:20px;border-radius:10px;margin-bottom:14px;cursor:pointer;background:linear-gradient(90deg,#ff0000,#ffff00,#00ff00,#00ffff,#0000ff,#ff00ff,#ff0000)}
-.cp-hue-dot{position:absolute;top:50%;width:16px;height:16px;border:3px solid white;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 1px rgba(0,0,0,0.3);pointer-events:none}
-.cp-preview{display:flex;align-items:center;gap:10px;margin-bottom:14px;padding:10px;background:#f5f5f5;border-radius:10px}
-.cp-preview-swatch{width:40px;height:40px;border-radius:10px;border:2px solid #ddd}
-.cp-preview-text{font-size:13px;font-family:monospace;color:#333}
-.cp-inputs{display:flex;gap:6px;margin-bottom:12px}
-.cp-input-wrap{flex:1}
-.cp-input-label{font-size:10px;color:#888;text-align:center;display:block;margin-bottom:2px}
-.cp-input{width:100%;padding:8px 4px;border:2px solid #e0e0e0;border-radius:6px;font-family:inherit;font-size:13px;font-weight:600;text-align:center;color:#333;outline:none}
-.cp-actions{display:flex;gap:8px}
-.cp-action{flex:1;padding:11px;border:none;border-radius:10px;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer}
-.cp-cancel{background:#f0f0f0;color:#666}
-.cp-ok{background:#4A90E2;color:white}
-</style>
-</head>
-<body>
-<div id="themeBg"></div>
-<div class="container">
-<header>
-<div class="greeting" id="greeting">مرحباً بك 🌿</div>
-<div class="date-time" id="dateTime"></div>
-<div class="quote" id="quote" onclick="randomQuote()"><span id="quoteText"></span><span class="quote-hint">اضغط للاقتباس التالي ✨</span></div>
-</header>
-<div class="grid">
-<a href="habits.html" class="card"><span class="card-icon">🌱</span><div class="card-title">عاداتي</div><div class="card-desc">دينية · صحية · شخصية</div></a>
-<a href="planner.html" class="card"><span class="card-icon">📅</span><div class="card-title">منظمي</div><div class="card-desc">يوم · أسبوع · شهر · سنة</div></a>
-<a href="journal.html" class="card"><span class="card-icon">📖</span><div class="card-title">يومياتي</div><div class="card-desc">جورنالينج ومشاعر</div></a>
-<a href="assistant.html" class="card"><span class="card-icon">🤖</span><div class="card-title">مساعدي الذكي</div><div class="card-desc">رتّب أفكارك ومهامك</div></a>
-<a href="goals.html" class="card"><span class="card-icon">🎯</span><div class="card-title">أهدافي</div><div class="card-desc">أحلامي وخطواتي</div></a>
-<a href="finance.html" class="card"><span class="card-icon">💰</span><div class="card-title">ماليتي</div><div class="card-desc">مصاريف · دخل · أهداف</div></a>
-<a href="selfcare.html" class="card"><span class="card-icon">🌸</span><div class="card-title">عنايتي بنفسي</div><div class="card-desc">روتين · مزاج · طاقة</div></a>
-</div>
-<footer>مساحتي · مساحة هادئة لنموك 🌿</footer>
-</div>
-<button class="settings-btn" onclick="openSettings()">🎨</button>
-<div class="settings-overlay" id="settingsOverlay" onclick="closeSettingsOnBg(event)">
-<div class="settings-panel" onclick="event.stopPropagation()">
-<div class="settings-title"><span>🎨 تخصيص</span><button class="settings-close" onclick="closeSettings()">✕</button></div>
-<div class="settings-section"><div class="settings-section-title">🎨 الثيم</div><div class="theme-grid" id="themeGrid"></div></div>
-<div class="settings-section"><div class="settings-section-title">✍️ الخط</div><select class="font-select" id="fontSelect" onchange="changeFont(this.value)"></select><div class="font-preview" id="fontPreview">مساحتي · تجربة الخط</div></div>
-<div class="settings-section"><div class="settings-section-title">🎨 لون الأساسي</div><button class="color-btn-open" onclick="openColorPicker('primary')"><span>اختر لون الأساسي</span><span class="color-preview" id="primaryPreview"></span></button></div>
-<div class="settings-section"><div class="settings-section-title">🎨 لون الإضاءة</div><button class="color-btn-open" onclick="openColorPicker('accent')"><span>اختر لون الإضاءة</span><span class="color-preview" id="accentPreview"></span></button></div>
-<div class="settings-section"><div class="settings-section-title">📏 حجم الحواف</div><input type="range" min="0" max="30" value="20" class="settings-input" id="radiusRange" oninput="applyRadius(this.value)"><div style="font-size:12px;color:var(--text3);text-align:center" id="radiusLabel">20px</div></div>
-<div class="settings-section"><button class="reset-btn" onclick="resetSettings()">🔄 إعادة الافتراضي</button></div>
-</div>
-</div>
-<div class="color-picker-overlay" id="colorPickerOverlay">
-<div class="color-picker-panel">
-<div class="cp-saturation" id="cpSaturation"><canvas class="cp-saturation-canvas" id="cpSatCanvas" width="280" height="200"></canvas><div class="cp-sat-dot" id="cpSatDot"></div></div>
-<div class="cp-hue" id="cpHue"><div class="cp-hue-dot" id="cpHueDot"></div></div>
-<div class="cp-preview"><div class="cp-preview-swatch" id="cpPreviewSwatch"></div><div class="cp-preview-text" id="cpPreviewText">#6B8E7B</div></div>
-<div class="cp-inputs">
-<div class="cp-input-wrap"><span class="cp-input-label">Hex</span><input class="cp-input" id="cpHex" maxlength="7"></div>
-<div class="cp-input-wrap"><span class="cp-input-label">R</span><input class="cp-input" id="cpR" type="number" min="0" max="255"></div>
-<div class="cp-input-wrap"><span class="cp-input-label">G</span><input class="cp-input" id="cpG" type="number" min="0" max="255"></div>
-<div class="cp-input-wrap"><span class="cp-input-label">B</span><input class="cp-input" id="cpB" type="number" min="0" max="255"></div>
-</div>
-<div class="cp-actions"><button class="cp-action cp-cancel" onclick="closeColorPicker()">إلغاء</button><button class="cp-action cp-ok" onclick="applyPickedColor()">موافقة</button></div>
-</div>
-</div>
 
-<script>
-const THEMES=[
-{name:'الافتراضي',emoji:'🌿',bg:'#F5F0E8',bg2:'#FFFFFF',text:'#3A3F3C',text2:'#6B756F',text3:'#8B918D',primary:'#6B8E7B',accent:'#C9A96E',bgEffect:null},
-{name:'قلعة السحر',emoji:'🏰',bg:'#0F1A2A',bg2:'#1A2840',text:'#F5E6C8',text2:'#C9B896',text3:'#8A7A5C',primary:'#D4AF37',accent:'#B8860B',bgEffect:'castle'},
-{name:'الفضاء',emoji:'🚀',bg:'#0A0E2A',bg2:'#1A1F3D',text:'#E8F0FF',text2:'#A8B8D8',text3:'#6B7A9A',primary:'#8BA3E8',accent:'#E8A0C0',bgEffect:'space'},
-{name:'الشاطئ',emoji:'🏖️',bg:'#E8F4F8',bg2:'#FFFFFF',text:'#2A4A5A',text2:'#5A7A8A',text3:'#8A9AA8',primary:'#5AA8D0',accent:'#F4C430',bgEffect:'beach'},
-{name:'ليلي',emoji:'🌙',bg:'#1A1A1A',bg2:'#2A2A2A',text:'#F0F0F0',text2:'#B0B0B0',text3:'#808080',primary:'#8BA3B8',accent:'#C9A96E',bgEffect:null},
-{name:'وردي',emoji:'🌸',bg:'#FCE8F0',bg2:'#FFF0F8',text:'#5A3A4A',text2:'#8B6A7A',text3:'#A88A98',primary:'#E8A0C0',accent:'#C9A96E',bgEffect:'petals'},
-{name:'أزرق',emoji:'🌊',bg:'#E8F0F6',bg2:'#F5FAFF',text:'#3A4A5A',text2:'#6B7A8A',text3:'#8B9AA8',primary:'#6B8EA3',accent:'#C9A96E',bgEffect:null},
-{name:'أخضر',emoji:'🍃',bg:'#E8F0E8',bg2:'#F0F8F0',text:'#3A4A3A',text2:'#6B7A6B',text3:'#8B9A8B',primary:'#6B8E7B',accent:'#C9A96E',bgEffect:'leaves'},
-{name:'فكتوري',emoji:'🔮',bg:'#F5E8F0',bg2:'#FFFFFF',text:'#4A3A5A',text2:'#7A6A8A',text3:'#9A8AA8',primary:'#B8A3C9',accent:'#E8A0C0',bgEffect:null},
-{name:'خريفي',emoji:'🍂',bg:'#F5E8D8',bg2:'#FFF5EA',text:'#4A3A2A',text2:'#8B6A4A',text3:'#A88A5A',primary:'#C9A96E',accent:'#B8935A',bgEffect:'leaves'},
-{name:'ذهبي',emoji:'✨',bg:'#F5F0E0',bg2:'#FFFFFF',text:'#3A3A2A',text2:'#6B6A4A',text3:'#8B8A6A',primary:'#C9A96E',accent:'#B8935A',bgEffect:null}
-];
-const FONTS=[
-{name:'Tajawal',font:"'Tajawal',sans-serif",label:'تجوال'},
-{name:'Cairo',font:"'Cairo',sans-serif",label:'القاهرة'},
-{name:'Amiri',font:"'Amiri',serif",label:'أميري'},
-{name:'El Messiri',font:"'El Messiri',sans-serif",label:'المسيري'},
-{name:'Almarai',font:"'Almarai',sans-serif",label:'المراعي'},
-{name:'Noto Kufi Arabic',font:"'Noto Kufi Arabic',sans-serif",label:'كوفي'},
-{name:'Noto Naskh Arabic',font:"'Noto Naskh Arabic',serif",label:'نسخ'},
-{name:'Reem Kufi',font:"'Reem Kufi',sans-serif",label:'ريم كوفي'},
-{name:'Rakkas',font:"'Rakkas',cursive",label:'رقاص'},
-{name:'Lateef',font:"'Lateef',serif",label:'لطيف'},
-{name:'Scheherazade New',font:"'Scheherazade New',serif",label:'شهرزاد'},
-{name:'Harmattan',font:"'Harmattan',sans-serif",label:'هرمتان'},
-{name:'Mada',font:"'Mada',sans-serif",label:'مدى'},
-{name:'Changa',font:"'Changa',sans-serif",label:'شنغا'},
-{name:'Kufam',font:"'Kufam',sans-serif",label:'كوفم'},
-{name:'Markazi Text',font:"'Markazi Text',serif",label:'مركزي'},
-{name:'Aref Ruqaa',font:"'Aref Ruqaa',cursive",label:'عارف رقعة'},
-{name:'Lalezar',font:"'Lalezar',cursive",label:'لاله زار'},
-{name:'Baloo Bhaijaan 2',font:"'Baloo Bhaijaan 2',cursive",label:'بالو'},
-{name:'IBM Plex Sans Arabic',font:"'IBM Plex Sans Arabic',sans-serif",label:'IBM بلكس'},
-{name:'Alexandria',font:"'Alexandria',sans-serif",label:'الإسكندرية'},
-{name:'Readex Pro',font:"'Readex Pro',sans-serif",label:'ريادكس'},
-{name:'Rubik',font:"'Rubik',sans-serif",label:'روبيك'},
-{name:'Blaka',font:"'Blaka',cursive",label:'بلكا'},
-{name:'Bona Nova',font:"'Bona Nova',serif",label:'بونا نوفا'},
-{name:'Diwani Letter',font:"'Diwani Letter',cursive",label:'ديواني'},
-{name:'Gulzar',font:"'Gulzar',serif",label:'جولزار'},
-{name:'Jomhuria',font:"'Jomhuria',serif",label:'جمهورية'},
-{name:'Katibeh',font:"'Katibeh',cursive",label:'كاتبة'},
-{name:'Kavoon',font:"'Kavoon',cursive",label:'كافون'},
-{name:'Lemonada',font:"'Lemonada',cursive",label:'ليموندا'},
-{name:'Mirza',font:"'Mirza',serif",label:'ميرزا'},
-{name:'Qahiri',font:"'Qahiri',cursive",label:'قاهري'},
-{name:'Rabab',font:"'Rabab',serif",label:'رباب'},
-{name:'Vazirmatn',font:"'Vazirmatn',sans-serif",label:'فازير'},
-{name:'Abhaya Libre',font:"'Abhaya Libre',serif",label:'أبايا'},
-{name:'Nuosu SIL',font:"'Nuosu SIL',serif",label:'نوسو'},
-{name:'Oregano',font:"'Oregano',cursive",label:'أوريغانو'},
-{name:'Prosto One',font:"'Prosto One',cursive",label:'بروستو'},
-{name:'Smokum',font:"'Smokum',serif",label:'سموكم'},
-{name:'Yatra One',font:"'Yatra One',cursive",label:'ياترا'}
-];
-let settings={};try{settings=JSON.parse(localStorage.getItem('appSettings')||'{}')}catch(e){settings={}}
-let currentColorKey=null;
-let cpColor={h:140,s:30,v:50};
-let bgAnimId;
+function animateCastle3D(){
+const cv=document.getElementById('castleCanvas');
+if(!cv)return;
+const ctx=cv.getContext('2d');
 
-function saveSettings(){localStorage.setItem('appSettings',JSON.stringify(settings))}
-function applySettings(){
-const root=document.documentElement;
-if(settings.theme!==undefined&&THEMES[settings.theme]){
-const t=THEMES[settings.theme];
-root.style.setProperty('--bg',t.bg);root.style.setProperty('--bg2',t.bg2);
-root.style.setProperty('--text',t.text);root.style.setProperty('--text2',t.text2);
-root.style.setProperty('--text3',t.text3);root.style.setProperty('--primary',t.primary);
-root.style.setProperty('--accent',t.accent);
-document.querySelector('meta[name="theme-color"]').setAttribute('content',t.bg);
-startBgEffect(t.bgEffect);
-} else startBgEffect(null);
-if(settings.primary)root.style.setProperty('--primary',settings.primary);
-if(settings.accent)root.style.setProperty('--accent',settings.accent);
-if(settings.font!==undefined&&FONTS[settings.font])root.style.setProperty('--font',FONTS[settings.font].font);
-if(settings.radius!==undefined)root.style.setProperty('--radius',settings.radius+'px');
-updateColorPreviews();
+function resize(){
+cv.width=window.innerWidth;
+cv.height=window.innerHeight;
 }
-function updateColorPreviews(){
-const root=getComputedStyle(document.documentElement);
-const p=document.getElementById('primaryPreview');const a=document.getElementById('accentPreview');
-if(p)p.style.background=settings.primary||root.getPropertyValue('--primary').trim();
-if(a)a.style.background=settings.accent||root.getPropertyValue('--accent').trim();
-}
-function buildThemeGrid(){
-const g=document.getElementById('themeGrid');g.innerHTML='';
-THEMES.forEach((t,i)=>{
-const btn=document.createElement('button');
-btn.className='theme-btn'+(settings.theme===i?' active':'');
-btn.style.background='linear-gradient(135deg,'+t.bg+','+t.primary+')';
-btn.innerHTML='<span class="emoji">'+t.emoji+'</span><span>'+t.name+'</span>';
-btn.onclick=()=>{settings.theme=i;settings.primary=null;settings.accent=null;saveSettings();applySettings();buildThemeGrid()};
-g.appendChild(btn);
+resize();
+window.addEventListener('resize',resize);
+
+const stars=[];
+const clouds=[];
+const birds=[];
+const sparkles=[];
+
+for(let i=0;i<130;i++){
+stars.push({
+x:Math.random()*cv.width,
+y:Math.random()*cv.height*0.67,
+r:Math.random()*1.5+0.35,
+phase:Math.random()*Math.PI*2,
+speed:0.5+Math.random()*1.5
 });
 }
-function buildFontSelect(){
-const sel=document.getElementById('fontSelect');sel.innerHTML='';
-FONTS.forEach((f,i)=>{const o=document.createElement('option');o.value=i;o.textContent=f.label+' — '+f.name;sel.appendChild(o)});
-if(settings.font!==undefined&&FONTS[settings.font]){sel.value=settings.font;document.getElementById('fontPreview').style.fontFamily=FONTS[settings.font].font}
-else{sel.value=0;document.getElementById('fontPreview').style.fontFamily=FONTS[0].font}
-}
-function changeFont(v){const i=parseInt(v);settings.font=i;document.getElementById('fontPreview').style.fontFamily=FONTS[i].font;saveSettings();applySettings()}
-function applyRadius(v){settings.radius=parseInt(v);document.getElementById('radiusLabel').textContent=v+'px';saveSettings();applySettings()}
-function resetSettings(){if(!confirm('تأكيد إعادة الإعدادات الافتراضية؟'))return;settings={};saveSettings();location.reload()}
-function openSettings(){buildThemeGrid();buildFontSelect();document.getElementById('radiusRange').value=settings.radius||20;document.getElementById('radiusLabel').textContent=(settings.radius||20)+'px';updateColorPreviews();document.getElementById('settingsOverlay').classList.add('show')}
-function closeSettings(){document.getElementById('settingsOverlay').classList.remove('show')}
-function closeSettingsOnBg(e){if(e.target.id==='settingsOverlay')closeSettings()}
 
-function hsvToRgb(h,s,v){s/=100;v/=100;const c=v*s;const x=c*(1-Math.abs((h/60)%2-1));const m=v-c;let r,g,b;if(h<60){r=c;g=x;b=0}else if(h<120){r=x;g=c;b=0}else if(h<180){r=0;g=c;b=x}else if(h<240){r=0;g=x;b=c}else if(h<300){r=x;g=0;b=c}else{r=c;g=0;b=x}return{r:Math.round((r+m)*255),g:Math.round((g+m)*255),b:Math.round((b+m)*255)}}
-function rgbToHex(r,g,b){return '#'+[r,g,b].map(x=>Math.round(x).toString(16).padStart(2,'0')).join('').toUpperCase()}
-function hexToRgb(hex){hex=hex.replace('#','');if(hex.length===3)hex=hex.split('').map(c=>c+c).join('');return{r:parseInt(hex.substr(0,2),16),g:parseInt(hex.substr(2,2),16),b:parseInt(hex.substr(4,2),16)}}
-function rgbToHsv(r,g,b){r/=255;g/=255;b/=255;const max=Math.max(r,g,b),min=Math.min(r,g,b);const d=max-min;let h;if(d===0)h=0;else if(max===r)h=((g-b)/d)%6;else if(max===g)h=((b-r)/d)+2;else h=((r-g)/d)+4;h=h*60;if(h<0)h+=360;const s=max===0?0:(d/max)*100;const v=max*100;return{h:h,s:s,v:v}}
-function drawColorCanvas(){
-const canvas=document.getElementById('cpSatCanvas');const ctx=canvas.getContext('2d');
-const W=canvas.width,H=canvas.height;
-const c=hsvToRgb(cpColor.h,100,100);
-ctx.fillStyle='rgb('+c.r+','+c.g+','+c.b+')';ctx.fillRect(0,0,W,H);
-const gw=ctx.createLinearGradient(0,0,W,0);gw.addColorStop(0,'rgba(255,255,255,1)');gw.addColorStop(1,'rgba(255,255,255,0)');ctx.fillStyle=gw;ctx.fillRect(0,0,W,H);
-const gb=ctx.createLinearGradient(0,0,0,H);gb.addColorStop(0,'rgba(0,0,0,0)');gb.addColorStop(1,'rgba(0,0,0,1)');ctx.fillStyle=gb;ctx.fillRect(0,0,W,H);
-document.getElementById('cpSatDot').style.left=(cpColor.s/100)*W+'px';
-document.getElementById('cpSatDot').style.top=(1-cpColor.v/100)*H+'px';
-document.getElementById('cpHueDot').style.left=(cpColor.h/360*100)+'%';
-const rgb=hsvToRgb(cpColor.h,cpColor.s,cpColor.v);const hex=rgbToHex(rgb.r,rgb.g,rgb.b);
-document.getElementById('cpPreviewSwatch').style.background=hex;
-document.getElementById('cpPreviewText').textContent=hex;
-document.getElementById('cpHex').value=hex;
-document.getElementById('cpR').value=rgb.r;document.getElementById('cpG').value=rgb.g;document.getElementById('cpB').value=rgb.b;
-}
-function openColorPicker(key){
-currentColorKey=key;
-const root=getComputedStyle(document.documentElement);
-let currentHex=settings[key]||root.getPropertyValue('--'+key).trim()||'#6B8E7B';
-const rgb=hexToRgb(currentHex);
-cpColor=rgbToHsv(rgb.r,rgb.g,rgb.b);
-drawColorCanvas();
-document.getElementById('colorPickerOverlay').classList.add('show');
-}
-function closeColorPicker(){document.getElementById('colorPickerOverlay').classList.remove('show');currentColorKey=null}
-function applyPickedColor(){
-if(!currentColorKey)return;
-const hex=document.getElementById('cpHex').value.trim();
-if(!/^#?[0-9a-fA-F]{6}$/.test(hex)){alert('اكتبي كود لون صحيح');return}
-const finalHex=hex.startsWith('#')?hex:'#'+hex;
-settings[currentColorKey]=finalHex.toUpperCase();
-saveSettings();applySettings();closeColorPicker();
-}
-function setupColorPickerEvents(){
-const satEl=document.getElementById('cpSaturation');const hueEl=document.getElementById('cpHue');
-function handleSat(e){e.preventDefault();const rect=satEl.getBoundingClientRect();const t=e.touches?e.touches[0]:e;let x=(t.clientX-rect.left)/rect.width;let y=(t.clientY-rect.top)/rect.height;x=Math.max(0,Math.min(1,x));y=Math.max(0,Math.min(1,y));cpColor.s=x*100;cpColor.v=(1-y)*100;drawColorCanvas()}
-function handleHue(e){e.preventDefault();const rect=hueEl.getBoundingClientRect();const t=e.touches?e.touches[0]:e;let x=(t.clientX-rect.left)/rect.width;x=Math.max(0,Math.min(1,x));cpColor.h=x*360;drawColorCanvas()}
-let satDragging=false;
-satEl.addEventListener('mousedown',function(e){satDragging=true;handleSat(e)});
-document.addEventListener('mousemove',function(e){if(satDragging)handleSat(e)});
-document.addEventListener('mouseup',function(){satDragging=false});
-satEl.addEventListener('touchstart',function(e){satDragging=true;handleSat(e)},{passive:false});
-document.addEventListener('touchmove',function(e){if(satDragging)handleSat(e)},{passive:false});
-document.addEventListener('touchend',function(){satDragging=false});
-let hueDragging=false;
-hueEl.addEventListener('mousedown',function(e){hueDragging=true;handleHue(e)});
-document.addEventListener('mousemove',function(e){if(hueDragging)handleHue(e)});
-document.addEventListener('mouseup',function(){hueDragging=false});
-hueEl.addEventListener('touchstart',function(e){hueDragging=true;handleHue(e)},{passive:false});
-document.addEventListener('touchmove',function(e){if(hueDragging)handleHue(e)},{passive:false});
-document.addEventListener('touchend',function(){hueDragging=false});
-document.getElementById('cpHex').addEventListener('input',function(e){let hex=e.target.value.trim();if(/^#[0-9a-fA-F]{6}$/.test(hex)){const rgb=hexToRgb(hex);cpColor=rgbToHsv(rgb.r,rgb.g,rgb.b);drawColorCanvas()}});
-['cpR','cpG','cpB'].forEach(function(id){document.getElementById(id).addEventListener('input',function(){const r=parseInt(document.getElementById('cpR').value)||0;const g=parseInt(document.getElementById('cpG').value)||0;const b=parseInt(document.getElementById('cpB').value)||0;cpColor=rgbToHsv(r,g,b);drawColorCanvas()})});
-document.getElementById('colorPickerOverlay').addEventListener('click',function(e){if(e.target===this)closeColorPicker()});
+for(let i=0;i<5;i++){
+clouds.push({
+x:Math.random()*cv.width,
+y:cv.height*(0.09+i*0.075),
+scale:0.7+Math.random()*0.8,
+speed:0.12+Math.random()*0.18
+});
 }
 
-function startBgEffect(effect){
-const el=document.getElementById('themeBg');
-if(bgAnimId)cancelAnimationFrame(bgAnimId);bgAnimId=null;
-if(!effect){el.classList.remove('active');el.innerHTML='';return}
-el.classList.add('active');el.innerHTML='';
-if(effect==='castle'){el.innerHTML='<canvas id="castleCanvas" style="position:fixed;inset:0;width:100%;height:100%"></canvas>';setTimeout(()=>animateCastle3D(),100)}
-else if(effect==='beach'){el.innerHTML='<canvas id="beachCanvas" style="position:fixed;inset:0;width:100%;height:100%"></canvas>';setTimeout(()=>animateBeach(),100)}
-else if(effect==='space'){el.innerHTML='<canvas id="spaceCanvas" style="position:fixed;inset:0;width:100%;height:100%"></canvas>';setTimeout(()=>animateSpace(),100)}
-else if(effect==='petals'){el.innerHTML='<canvas id="petalCanvas" style="position:fixed;inset:0;width:100%;height:100%"></canvas>';setTimeout(()=>animatePetals(),100)}
-else if(effect==='leaves'){el.innerHTML='<canvas id="leafCanvas" style="position:fixed;inset:0;width:100%;height:100%"></canvas>';setTimeout(()=>animateLeaves(),100)}
+for(let i=0;i<8;i++){
+birds.push({
+x:Math.random()*cv.width,
+y:cv.height*(0.13+Math.random()*0.3),
+speed:0.25+Math.random()*0.35,
+phase:Math.random()*6.28,
+scale:0.5+Math.random()*0.6
+});
 }
 
-// ===== 🏰 قلعة السحر =====
-function animateCastle3D(){
-const cv=document.getElementById('castleCanvas');if(!cv)return;
-const ctx=cv.getContext('2d');
-function resize(){cv.width=window.innerWidth;cv.height=window.innerHeight}
-resize();window.addEventListener('resize',resize);
-const clouds=[],boats=[],birds=[];
-for(let i=0;i<6;i++)clouds.push({x:Math.random()*cv.width,y:cv.height*(0.08+i*0.07),w:120+Math.random()*80,sp:0.2+Math.random()*0.3,ph:Math.random()*Math.PI*2});
-for(let i=0;i<4;i++)boats.push({x:Math.random()*cv.width,y:cv.height*(0.78+i*0.03),sp:0.2+Math.random()*0.2,ph:Math.random()*Math.PI*2,sc:0.7+Math.random()*0.5});
-for(let i=0;i<8;i++)birds.push({x:Math.random()*cv.width,y:cv.height*(0.15+Math.random()*0.25),sp:0.4+Math.random()*0.3,ph:Math.random()*Math.PI*2,sc:0.6+Math.random()*0.5});
-
-function drawTower(x,y,w,h,roofH,color){
-const g=ctx.createLinearGradient(x,y,x+w,y+h);
-g.addColorStop(0,'#5A5A6A');g.addColorStop(0.5,color||'#4A4A5A');g.addColorStop(1,'#2A2A3A');
-ctx.fillStyle=g;ctx.fillRect(x,y,w,h);
-const sg=ctx.createLinearGradient(x,y,x+w*0.3,y);
-sg.addColorStop(0,'rgba(0,0,0,0.3)');sg.addColorStop(1,'rgba(0,0,0,0)');
-ctx.fillStyle=sg;ctx.fillRect(x,y,w*0.3,h);
-ctx.fillStyle='#1A1A2A';
-ctx.beginPath();ctx.moveTo(x-w*0.15,y);ctx.lineTo(x+w/2,y-roofH);ctx.lineTo(x+w*1.15,y);ctx.closePath();ctx.fill();
-ctx.fillStyle='rgba(255,255,255,0.1)';
-ctx.beginPath();ctx.moveTo(x-w*0.15,y);ctx.lineTo(x+w/2,y-roofH);ctx.lineTo(x+w/2,y);ctx.closePath();ctx.fill();
-ctx.fillStyle='#3A3A4A';ctx.fillRect(x-w*0.15,y-3,w*1.3,4);
+for(let i=0;i<40;i++){
+sparkles.push({
+x:Math.random()*cv.width,
+y:Math.random()*cv.height,
+phase:Math.random()*6.28,
+speed:0.3+Math.random()*0.8,
+size:1+Math.random()*2
+});
 }
+
+function roundedRect(x,y,w,h,r){
+ctx.beginPath();
+ctx.moveTo(x+r,y);
+ctx.lineTo(x+w-r,y);
+ctx.quadraticCurveTo(x+w,y,x+w,y+r);
+ctx.lineTo(x+w,y+h-r);
+ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
+ctx.lineTo(x+r,y+h);
+ctx.quadraticCurveTo(x,y+h,x,y+h-r);
+ctx.lineTo(x,y+r);
+ctx.quadraticCurveTo(x,y,x+r,y);
+ctx.closePath();
+}
+
+function drawStar(x,y,r,alpha){
+ctx.save();
+ctx.globalAlpha=alpha;
+ctx.fillStyle='#FFF1C7';
+ctx.shadowColor='#FFE5A0';
+ctx.shadowBlur=13;
+ctx.beginPath();
+ctx.arc(x,y,r,0,Math.PI*2);
+ctx.fill();
+ctx.restore();
+}
+
+function drawCloud(c,t){
+c.x+=c.speed;
+if(c.x>cv.width+180)c.x=-180;
+
+const y=c.y+Math.sin(t*0.3+c.x*0.005)*5;
+
+ctx.save();
+ctx.translate(c.x,y);
+ctx.scale(c.scale,c.scale);
+
+const g=ctx.createLinearGradient(0,-20,0,35);
+g.addColorStop(0,'rgba(180,195,220,0.22)');
+g.addColorStop(1,'rgba(65,83,119,0.025)');
+ctx.fillStyle=g;
+
+ctx.beginPath();
+ctx.ellipse(0,8,65,17,0,0,Math.PI*2);
+ctx.ellipse(-35,3,32,18,0,0,Math.PI*2);
+ctx.ellipse(8,-8,39,28,0,0,Math.PI*2);
+ctx.ellipse(42,4,35,19,0,0,Math.PI*2);
+ctx.fill();
+ctx.restore();
+}
+
+function drawMoon(W,H){
+const x=W*0.19;
+const y=H*0.17;
+const r=Math.min(W,H)*0.045;
+
+const halo=ctx.createRadialGradient(x,y,r*0.3,x,y,r*4);
+halo.addColorStop(0,'rgba(255,225,170,0.27)');
+halo.addColorStop(0.35,'rgba(255,220,170,0.09)');
+halo.addColorStop(1,'rgba(255,220,170,0)');
+
+ctx.fillStyle=halo;
+ctx.beginPath();
+ctx.arc(x,y,r*4,0,Math.PI*2);
+ctx.fill();
+
+const moon=ctx.createRadialGradient(x-r*0.35,y-r*0.4,2,x,y,r);
+moon.addColorStop(0,'#FFFBE9');
+moon.addColorStop(0.65,'#F5DDAA');
+moon.addColorStop(1,'#D9B986');
+
+ctx.fillStyle=moon;
+ctx.beginPath();
+ctx.arc(x,y,r,0,Math.PI*2);
+ctx.fill();
+
+ctx.fillStyle='rgba(180,145,105,0.17)';
+ctx.beginPath();
+ctx.arc(x-r*0.3,y-r*0.15,r*0.16,0,Math.PI*2);
+ctx.arc(x+r*0.25,y+r*0.25,r*0.12,0,Math.PI*2);
+ctx.arc(x-r*0.1,y+r*0.42,r*0.09,0,Math.PI*2);
+ctx.fill();
+
+return{x,y,r};
+}
+
 function drawWindow(x,y,w,h,t){
-const fl=0.7+0.3*Math.sin(t*3+x*0.1);
-const g=ctx.createRadialGradient(x+w/2,y+h/2,0,x+w/2,y+h/2,30);
-g.addColorStop(0,'rgba(255,200,80,'+(0.4*fl)+')');g.addColorStop(1,'rgba(255,200,80,0)');
-ctx.fillStyle=g;ctx.beginPath();ctx.arc(x+w/2,y+h/2,30,0,Math.PI*2);ctx.fill();
-ctx.fillStyle='rgba(255,210,110,'+fl+')';ctx.fillRect(x,y,w,h);
-ctx.fillStyle='rgba(255,240,180,'+(fl*0.5)+')';ctx.fillRect(x+1,y+1,w-2,h*0.4);
+const glow=0.75+Math.sin(t*1.8+x*0.02)*0.15;
+
+const halo=ctx.createRadialGradient(x,y,0,x,y,25);
+halo.addColorStop(0,'rgba(255,205,112,'+(0.4*glow)+')');
+halo.addColorStop(1,'rgba(255,190,90,0)');
+
+ctx.fillStyle=halo;
+ctx.beginPath();
+ctx.arc(x,y,25,0,Math.PI*2);
+ctx.fill();
+
+ctx.fillStyle='#292337';
+roundedRect(x-w/2-2,y-h/2-2,w+4,h+4,5);
+ctx.fill();
+
+const glass=ctx.createLinearGradient(x-w/2,y,x+w/2,y);
+glass.addColorStop(0,'#E9A84E');
+glass.addColorStop(0.5,'#FFF0AE');
+glass.addColorStop(1,'#D58A43');
+
+ctx.fillStyle=glass;
+ctx.beginPath();
+ctx.moveTo(x-w/2,y+h/2);
+ctx.lineTo(x-w/2,y);
+ctx.quadraticCurveTo(x-w/2,y-h/2,x,y-h/2);
+ctx.quadraticCurveTo(x+w/2,y-h/2,x+w/2,y);
+ctx.lineTo(x+w/2,y+h/2);
+ctx.closePath();
+ctx.fill();
+
+ctx.strokeStyle='rgba(54,39,43,0.8)';
+ctx.lineWidth=1.5;
+ctx.beginPath();
+ctx.moveTo(x,y-h/2);
+ctx.lineTo(x,y+h/2);
+ctx.moveTo(x-w/2,y);
+ctx.lineTo(x+w/2,y);
+ctx.stroke();
+}
+
+function drawTower(x,baseY,w,h,roofH,t){
+const y=baseY-h;
+
+const wall=ctx.createLinearGradient(x-w/2,y,x+w/2,y+h);
+wall.addColorStop(0,'#B8AA9A');
+wall.addColorStop(0.25,'#82777A');
+wall.addColorStop(0.65,'#575164');
+wall.addColorStop(1,'#343247');
+
+ctx.fillStyle=wall;
+roundedRect(x-w/2,y,w,h,4);
+ctx.fill();
+
+ctx.fillStyle='rgba(255,230,190,0.13)';
+ctx.fillRect(x-w/2+5,y+5,4,h-10);
+
+ctx.fillStyle='rgba(0,0,0,0.25)';
+ctx.fillRect(x+w/2-9,y+4,9,h-4);
+
+ctx.fillStyle='#393448';
+ctx.fillRect(x-w/2-4,y-4,w+8,7);
+
+const roof=ctx.createLinearGradient(x-w/2,y-roofH,x+w/2,y);
+roof.addColorStop(0,'#A47779');
+roof.addColorStop(0.5,'#634A63');
+roof.addColorStop(1,'#352D48');
+
+ctx.fillStyle=roof;
+ctx.beginPath();
+ctx.moveTo(x-w/2-9,y+1);
+ctx.lineTo(x,y-roofH);
+ctx.lineTo(x+w/2+9,y+1);
+ctx.closePath();
+ctx.fill();
+
+ctx.strokeStyle='rgba(255,218,168,0.45)';
+ctx.lineWidth=1.3;
+ctx.beginPath();
+ctx.moveTo(x,y-roofH+5);
+ctx.lineTo(x,y-3);
+ctx.stroke();
+
+ctx.fillStyle='#D5B36B';
+ctx.fillRect(x-2,y-roofH-7,4,9);
+ctx.beginPath();
+ctx.arc(x,y-roofH-8,3,0,Math.PI*2);
+ctx.fill();
+
+ctx.fillStyle='rgba(255,225,180,0.12)';
+ctx.fillRect(x-w/2-3,y+8,w+6,3);
+}
+
+function drawCastle(W,H,t){
+const center=W*0.53;
+const scale=Math.min(W/950,H/650,1.15);
+const base=H*0.705;
+
+const castleWidth=Math.min(W*0.66,650*scale);
+const mainW=150*scale;
+const mainH=190*scale;
+const mainX=center-mainW/2;
+const mainY=base-mainH;
+
+// ظل القلعة
+ctx.fillStyle='rgba(4,7,17,0.35)';
+ctx.beginPath();
+ctx.ellipse(center,base+10,castleWidth*0.52,18*scale,0,0,Math.PI*2);
+ctx.fill();
+
+// جسم القلعة الرئيسي
+const body=ctx.createLinearGradient(mainX,mainY,mainX+mainW,base);
+body.addColorStop(0,'#C2B4A3');
+body.addColorStop(0.2,'#98878A');
+body.addColorStop(0.55,'#665C6E');
+body.addColorStop(1,'#39364B');
+
+ctx.fillStyle=body;
+roundedRect(mainX,mainY,mainW,mainH,5);
+ctx.fill();
+
+// تفاصيل الحجر
+for(let i=0;i<6;i++){
+const yy=mainY+(i+1)*mainH/7;
+ctx.strokeStyle='rgba(245,220,185,0.14)';
+ctx.lineWidth=1;
+ctx.beginPath();
+ctx.moveTo(mainX+7*scale,yy);
+ctx.lineTo(mainX+mainW-7*scale,yy);
+ctx.stroke();
+}
+
+ctx.fillStyle='rgba(255,230,190,0.13)';
+ctx.fillRect(mainX+12*scale,mainY+8*scale,5*scale,mainH-18*scale);
+
+// المدخل الرئيسي
+const doorW=38*scale;
+const doorH=65*scale;
+const doorX=center-doorW/2;
+const doorY=base-doorH;
+
+ctx.fillStyle='#211F32';
+ctx.beginPath();
+ctx.moveTo(doorX,base);
+ctx.lineTo(doorX,doorY+doorW/2);
+ctx.quadraticCurveTo(doorX,doorY,center,doorY);
+ctx.quadraticCurveTo(doorX+doorW,doorY,doorX+doorW,doorY+doorW/2);
+ctx.lineTo(doorX+doorW,base);
+ctx.closePath();
+ctx.fill();
+
+const doorGlow=ctx.createRadialGradient(center,doorY+doorW/2,0,center,doorY+doorW/2,65*scale);
+doorGlow.addColorStop(0,'rgba(255,192,95,0.34)');
+doorGlow.addColorStop(1,'rgba(255,192,95,0)');
+
+ctx.fillStyle=doorGlow;
+ctx.fillRect(center-65*scale,doorY-10*scale,130*scale,doorH+20*scale);
+
+ctx.strokeStyle='#C59A59';
+ctx.lineWidth=2*scale;
+ctx.beginPath();
+ctx.moveTo(doorX,base);
+ctx.lineTo(doorX,doorY+doorW/2);
+ctx.quadraticCurveTo(doorX,doorY,center,doorY);
+ctx.quadraticCurveTo(doorX+doorW,doorY,doorX+doorW,doorY+doorW/2);
+ctx.lineTo(doorX+doorW,base);
+ctx.stroke();
+
+// البرج المركزي
+const centralBase=mainY+20*scale;
+const centralH=300*scale;
+drawTower(center,centralBase,75*scale,centralH,100*scale,t);
+
+for(let i=0;i<4;i++){
+drawWindow(
+center,
+centralBase-centralH+48*scale+i*57*scale,
+14*scale,
+24*scale,
+t
+);
+}
+
+// الأبراج الجانبية
+const towerData=[
+{x:center-170*scale,base:base-5*scale,w:64*scale,h:220*scale,r:76*scale},
+{x:center+170*scale,base:base-5*scale,w:64*scale,h:220*scale,r:76*scale},
+{x:center-270*scale,base:base+2*scale,w:53*scale,h:150*scale,r:60*scale},
+{x:center+270*scale,base:base+2*scale,w:53*scale,h:150*scale,r:60*scale},
+{x:center-90*scale,base:mainY+10*scale,w:43*scale,h:145*scale,r:55*scale},
+{x:center+90*scale,base:mainY+10*scale,w:43*scale,h:145*scale,r:55*scale}
+];
+
+towerData.forEach((d,i)=>{
+drawTower(d.x,d.base,d.w,d.h,d.r,t);
+drawWindow(d.x,d.base-d.h+45*scale,12*scale,20*scale,t);
+
+if(i<4){
+drawWindow(d.x,d.base-d.h+88*scale,10*scale,16*scale,t);
+}
+});
+
+// الشرفات
+ctx.fillStyle='#51465A';
+ctx.fillRect(center-125*scale,base-100*scale,250*scale,9*scale);
+ctx.fillStyle='#B69A70';
+ctx.fillRect(center-125*scale,base-103*scale,250*scale,3*scale);
+
+for(let i=0;i<13;i++){
+const bx=center-120*scale+i*20*scale;
+ctx.fillStyle='#776579';
+ctx.fillRect(bx,base-125*scale,7*scale,23*scale);
+}
+
+// الرايات المتحركة
+function flag(x,y){
+ctx.strokeStyle='#D2B16B';
+ctx.lineWidth=2*scale;
+ctx.beginPath();
+ctx.moveTo(x,y);
+ctx.lineTo(x,y-48*scale);
+ctx.stroke();
+
+const wave=Math.sin(t*2+x*0.02)*5*scale;
+ctx.fillStyle='#9C536D';
+ctx.beginPath();
+ctx.moveTo(x,y-46*scale);
+ctx.quadraticCurveTo(x+20*scale+wave,y-42*scale,x+34*scale+wave,y-35*scale);
+ctx.lineTo(x+18*scale+wave,y-25*scale);
+ctx.lineTo(x,y-28*scale);
+ctx.closePath();
+ctx.fill();
+}
+
+flag(center,centralBase-centralH-5*scale);
+flag(center-170*scale,base-225*scale);
+flag(center+170*scale,base-225*scale);
+
+// الزخرفة الذهبية
+ctx.fillStyle='#D5B36B';
+ctx.shadowColor='#F6D78D';
+ctx.shadowBlur=12;
+ctx.beginPath();
+ctx.arc(center,centralBase-centralH-108*scale,5*scale,0,Math.PI*2);
+ctx.fill();
+ctx.shadowBlur=0;
+
+// قاعدة القلعة الحجرية
+const floor=ctx.createLinearGradient(0,base-5*scale,0,base+20*scale);
+floor.addColorStop(0,'#81716A');
+floor.addColorStop(1,'#393448');
+
+ctx.fillStyle=floor;
+ctx.beginPath();
+ctx.ellipse(center,base+5*scale,castleWidth*0.49,22*scale,0,0,Math.PI*2);
+ctx.fill();
+}
+
+function drawCliff(W,H,t){
+const center=W*0.53;
+const top=H*0.70;
+const width=Math.min(W*0.84,880);
+const bottom=H*0.94;
+
+// الجرف الطبيعي
+const rock=ctx.createLinearGradient(0,top-15,0,bottom);
+rock.addColorStop(0,'#71666B');
+rock.addColorStop(0.16,'#514B59');
+rock.addColorStop(0.48,'#343448');
+rock.addColorStop(0.78,'#1B2639');
+rock.addColorStop(1,'#101B2D');
+
+ctx.fillStyle=rock;
+ctx.beginPath();
+ctx.moveTo(center-width/2,top+12);
+ctx.quadraticCurveTo(center-width*0.43,top-20,center-width*0.27,top-17);
+ctx.quadraticCurveTo(center-width*0.12,top-27,center+width*0.08,top-17);
+ctx.quadraticCurveTo(center+width*0.32,top-26,center+width*0.5,top+10);
+ctx.lineTo(center+width*0.46,bottom-30);
+ctx.quadraticCurveTo(center+width*0.24,bottom,center,bottom-8);
+ctx.quadraticCurveTo(center-width*0.25,bottom,center-width*0.46,bottom-35);
+ctx.closePath();
+ctx.fill();
+
+// حافة الجرف
+ctx.strokeStyle='rgba(221,190,150,0.42)';
+ctx.lineWidth=3;
+ctx.beginPath();
+ctx.moveTo(center-width/2,top+12);
+ctx.quadraticCurveTo(center-width*0.43,top-20,center-width*0.27,top-17);
+ctx.quadraticCurveTo(center-width*0.12,top-27,center+width*0.08,top-17);
+ctx.quadraticCurveTo(center+width*0.32,top-26,center+width*0.5,top+10);
+ctx.stroke();
+
+// طبقات الصخور
+for(let i=0;i<12;i++){
+const x=center-width*0.43+i*width*0.078;
+const y=top+35+(i%4)*22;
+
+ctx.fillStyle=i%2?'rgba(9,15,31,0.32)':'rgba(190,153,123,0.12)';
+ctx.beginPath();
+ctx.moveTo(x,y);
+ctx.lineTo(x+width*0.09,y+8);
+ctx.lineTo(x+width*0.065,y+29);
+ctx.lineTo(x-12,y+22);
+ctx.closePath();
+ctx.fill();
+}
+
+// نباتات صغيرة على الحواف
+for(let i=0;i<22;i++){
+const x=center-width*0.43+i*width*0.041;
+const y=top-12+Math.sin(i*2)*5;
+
+ctx.strokeStyle='rgba(115,145,117,0.7)';
+ctx.lineWidth=2;
+ctx.beginPath();
+ctx.moveTo(x,y+8);
+ctx.quadraticCurveTo(x-7,y-4,x-8,y-10);
+ctx.moveTo(x,y+8);
+ctx.quadraticCurveTo(x+7,y-5,x+9,y-12);
+ctx.stroke();
+}
+}
+
+function drawSea(W,H,t,moon){
+const sea=ctx.createLinearGradient(0,H*0.59,0,H);
+sea.addColorStop(0,'#1A3551');
+sea.addColorStop(0.35,'#102942');
+sea.addColorStop(1,'#071322');
+
+ctx.fillStyle=sea;
+ctx.fillRect(0,H*0.59,W,H*0.41);
+
+// انعكاس القمر على الماء
+for(let i=0;i<30;i++){
+const y=H*0.61+i*H*0.013;
+const spread=15+i*4;
+const x=moon.x+Math.sin(t*0.8+i*0.5)*spread*0.5;
+const alpha=0.19-i*0.004;
+const len=(28+Math.sin(t*2+i)*14)*(1+i*0.025);
+
+ctx.strokeStyle='rgba(248,218,165,'+alpha+')';
+ctx.lineWidth=1+Math.sin(i)*0.5;
+ctx.beginPath();
+ctx.moveTo(x-len,y);
+ctx.quadraticCurveTo(x,y+Math.sin(t+i)*2,x+len,y);
+ctx.stroke();
+}
+
+// تموجات هادئة
+for(let row=0;row<16;row++){
+const y=H*0.65+row*H*0.024;
+
+ctx.strokeStyle='rgba(125,173,195,'+(0.08+row*0.003)+')';
+ctx.lineWidth=1;
+ctx.beginPath();
+
+for(let x=0;x<=W;x+=12){
+const yy=y+
+Math.sin(x*0.018+t*1.1+row)*2+
+Math.sin(x*0.009-t*0.5)*1.3;
+
+if(x===0)ctx.moveTo(x,yy);
+else ctx.lineTo(x,yy);
+}
+ctx.stroke();
+}
+}
+
+function drawBird(b,t){
+b.x+=b.speed;
+if(b.x>cv.width+40)b.x=-40;
+
+const y=b.y+Math.sin(t*2+b.phase)*7;
+const wing=Math.sin(t*7+b.phase)*5;
+
+ctx.strokeStyle='rgba(218,218,224,0.8)';
+ctx.lineWidth=1.7;
+ctx.beginPath();
+ctx.moveTo(b.x-10*b.scale,y+wing);
+ctx.quadraticCurveTo(b.x,y-6*b.scale,b.x+10*b.scale,y+wing);
+ctx.stroke();
+}
+
+function drawSparkles(t,W,H){
+sparkles.forEach(s=>{
+const alpha=0.25+0.65*(0.5+0.5*Math.sin(t*s.speed+s.phase));
+const y=(s.y+Math.sin(t*0.3+s.phase)*8+H)%H;
+
+ctx.save();
+ctx.globalAlpha=alpha;
+ctx.fillStyle='#F8DFA5';
+ctx.shadowColor='#F4D18C';
+ctx.shadowBlur=10;
+
+ctx.beginPath();
+ctx.arc(s.x,y,s.size,0,Math.PI*2);
+ctx.fill();
+
+if(s.size>2){
+ctx.strokeStyle='rgba(255,230,180,0.65)';
+ctx.lineWidth=0.7;
+ctx.beginPath();
+ctx.moveTo(s.x-4,y);
+ctx.lineTo(s.x+4,y);
+ctx.moveTo(s.x,y-4);
+ctx.lineTo(s.x,y+4);
+ctx.stroke();
+}
+ctx.restore();
+});
 }
 
 function anim(){
 const t=Date.now()/1000;
-const W=cv.width,H=cv.height;
-const skyGrad=ctx.createLinearGradient(0,0,0,H*0.6);
-skyGrad.addColorStop(0,'#0A1420');skyGrad.addColorStop(0.5,'#1A2840');skyGrad.addColorStop(1,'#2A3A5A');
-ctx.fillStyle=skyGrad;ctx.fillRect(0,0,W,H*0.6);
-const moonX=W*0.18,moonY=H*0.16,moonR=45;
-const mg=ctx.createRadialGradient(moonX,moonY,0,moonX,moonY,moonR*3);
-mg.addColorStop(0,'rgba(245,230,200,0.4)');mg.addColorStop(1,'rgba(245,230,200,0)');
-ctx.fillStyle=mg;ctx.beginPath();ctx.arc(moonX,moonY,moonR*3,0,Math.PI*2);ctx.fill();
-ctx.fillStyle='#F5E6C8';ctx.beginPath();ctx.arc(moonX,moonY,moonR,0,Math.PI*2);ctx.fill();
-ctx.fillStyle='rgba(200,180,150,0.3)';
-ctx.beginPath();ctx.arc(moonX-12,moonY-8,10,0,Math.PI*2);ctx.fill();
-ctx.beginPath();ctx.arc(moonX+10,moonY+5,7,0,Math.PI*2);ctx.fill();
-ctx.beginPath();ctx.arc(moonX-5,moonY+15,5,0,Math.PI*2);ctx.fill();
-for(let si=0;si<40;si++){
-const sx=(si*137.5)%W,sy=(si*73.3)%(H*0.5);
-const sa=0.4+0.6*Math.sin(t+si);
-ctx.fillStyle='rgba(245,230,200,'+sa+')';
-ctx.beginPath();ctx.arc(sx,sy,1.2,0,Math.PI*2);ctx.fill();
-}
-clouds.forEach(c=>{
-c.x+=c.sp;if(c.x>W+200)c.x=-200;
-const cy=c.y+Math.sin(t+c.ph)*5;
-ctx.fillStyle='rgba(100,120,150,0.4)';
-ctx.beginPath();
-ctx.arc(c.x,cy,c.w*0.4,0,Math.PI*2);
-ctx.arc(c.x+c.w*0.3,cy+8,c.w*0.35,0,Math.PI*2);
-ctx.arc(c.x-c.w*0.3,cy+12,c.w*0.3,0,Math.PI*2);
-ctx.fill();
-});
-ctx.fillStyle='#1A2A40';
-ctx.beginPath();ctx.moveTo(0,H*0.6);
-ctx.lineTo(W*0.12,H*0.42);ctx.lineTo(W*0.2,H*0.52);ctx.lineTo(W*0.35,H*0.38);ctx.lineTo(W*0.5,H*0.48);ctx.lineTo(W*0.65,H*0.4);ctx.lineTo(W*0.8,H*0.52);ctx.lineTo(W*0.9,H*0.46);ctx.lineTo(W,H*0.58);
-ctx.lineTo(W,H*0.65);ctx.lineTo(0,H*0.65);ctx.closePath();ctx.fill();
-const seaGrad=ctx.createLinearGradient(0,H*0.6,0,H);
-seaGrad.addColorStop(0,'#0A1A2A');seaGrad.addColorStop(1,'#050F1A');
-ctx.fillStyle=seaGrad;ctx.fillRect(0,H*0.6,W,H*0.4);
-for(let ri=0;ri<15;ri++){
-const ry=H*0.62+ri*H*0.02;
-const rx=moonX+Math.sin(t*2+ri)*25;
-const rw=70-ri*4;
-ctx.fillStyle='rgba(245,230,200,'+(0.35-ri*0.02)+')';
-ctx.beginPath();ctx.ellipse(rx,ry,Math.max(0,rw),3,0,0,Math.PI*2);ctx.fill();
-}
-ctx.strokeStyle='rgba(100,150,180,0.2)';ctx.lineWidth=1;
-for(let w=0;w<8;w++){
-ctx.beginPath();
-for(let x=0;x<=W;x+=20){
-const y=H*0.65+w*H*0.04+Math.sin(x/60+t*1.5+w)*3;
-if(x===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
-}
-ctx.stroke();
-}
-// الجزيرة الصخرية
-const isX=W*0.5,isY=H*0.72,isW=W*0.7,isH=H*0.16;
-const rockGrad=ctx.createLinearGradient(0,isY-isH,0,isY+isH);
-rockGrad.addColorStop(0,'#5A4A3A');rockGrad.addColorStop(0.4,'#3A2A1A');rockGrad.addColorStop(1,'#1A1208');
-ctx.fillStyle=rockGrad;
-ctx.beginPath();
-ctx.moveTo(isX-isW/2,isY+isH*0.5);
-ctx.quadraticCurveTo(isX-isW/2,isY-isH*0.3,isX-isW*0.35,isY-isH*0.7);
-ctx.quadraticCurveTo(isX-isW*0.1,isY-isH*1.1,isX+isW*0.1,isY-isH*1.0);
-ctx.quadraticCurveTo(isX+isW*0.35,isY-isH*0.6,isX+isW/2,isY-isH*0.2);
-ctx.quadraticCurveTo(isX+isW/2,isY+isH*0.5,isX+isW*0.4,isY+isH*0.7);
-ctx.lineTo(isX-isW*0.4,isY+isH*0.7);
-ctx.closePath();ctx.fill();
-// تفاصيل الصخرة
-ctx.fillStyle='rgba(0,0,0,0.3)';
-for(let i=0;i<10;i++){
-const px=isX-isW*0.4+Math.random()*isW*0.8;
-const py=isY-isH*0.5+Math.random()*isH*0.8;
-ctx.beginPath();ctx.ellipse(px,py,8+Math.random()*15,4+Math.random()*8,Math.random()*Math.PI,0,Math.PI*2);ctx.fill();
-}
-// ===== القلعة على التل مباشرة =====
-const cX=isX,cY=isY-isH*0.95;
-const sc=Math.min(W/1200,1.2);
-// البرج الرئيسي
-drawTower(cX-45*sc,cY-320*sc,90*sc,320*sc,100*sc);
-drawWindow(cX-25*sc,cY-280*sc,14*sc,20*sc,t);
-drawWindow(cX+11*sc,cY-280*sc,14*sc,20*sc,t);
-drawWindow(cX-25*sc,cY-230*sc,14*sc,20*sc,t);
-drawWindow(cX+11*sc,cY-230*sc,14*sc,20*sc,t);
-drawWindow(cX-25*sc,cY-180*sc,14*sc,20*sc,t);
-drawWindow(cX+11*sc,cY-180*sc,14*sc,20*sc,t);
-drawWindow(cX-25*sc,cY-130*sc,14*sc,20*sc,t);
-drawWindow(cX+11*sc,cY-130*sc,14*sc,20*sc,t);
-ctx.fillStyle='#D4AF37';ctx.fillRect(cX-2*sc,cY-425*sc,4*sc,25*sc);
-ctx.beginPath();ctx.moveTo(cX+2*sc,cY-420*sc);ctx.lineTo(cX+35*sc,cY-410*sc);ctx.lineTo(cX+2*sc,cY-400*sc);ctx.closePath();ctx.fill();
-// أبراج جانبية
-const towers=[
-[-230,240,55,50],[-310,190,40,40],[-100,270,45,55],
-[110,260,50,55],[210,220,55,50],[290,170,40,40],
-[40,220,40,45],[-40,230,40,45]
-];
-towers.forEach(tr=>{
-const tx=cX+tr[0]*sc,ty=cY,th=tr[1]*sc,tw=tr[2]*sc;
-drawTower(tx-tw/2,ty-th,tw,th,tr[3]*sc);
-for(let w=0;w<3;w++){
-drawWindow(tx-6*sc,ty-th+30*sc+w*45*sc,12*sc,16*sc,t);
-}
-});
-// الجسر
-const bridgeY=isY-isH*0.2;
-const brStart=cX+90*sc;
-const brEnd=isX+isW*0.55;
-ctx.fillStyle='#3A3A4A';ctx.fillRect(brStart,bridgeY,brEnd-brStart,14*sc);
-ctx.fillStyle='#5A5A6A';ctx.fillRect(brStart,bridgeY,brEnd-brStart,4*sc);
-for(let bi=0;bi<8;bi++){
-const bx=brStart+bi*(brEnd-brStart)/8;
-const bw=(brEnd-brStart)/8;
-ctx.fillStyle='#2A2A3A';
-ctx.beginPath();ctx.arc(bx+bw/2,bridgeY+14*sc,bw*0.4,Math.PI,0,true);ctx.fill();
-ctx.fillRect(bx+bw/2-3*sc,bridgeY+14*sc,6*sc,70*sc);
-}
-// القوارب
-boats.forEach(b=>{
-b.x+=b.sp;if(b.x>W+60)b.x=-60;
-const by=b.y+Math.sin(t*2+b.ph)*4;
-ctx.save();ctx.translate(b.x,by);ctx.scale(b.sc,b.sc);
-ctx.fillStyle='#2A1A0A';
-ctx.beginPath();ctx.moveTo(-20,0);ctx.lineTo(20,0);ctx.lineTo(15,8);ctx.lineTo(-15,8);ctx.closePath();ctx.fill();
-ctx.fillStyle='#5A3A1A';ctx.fillRect(-3,-6,6,6);
-const lg=ctx.createRadialGradient(0,-10,0,0,-10,30);
-lg.addColorStop(0,'rgba(255,200,80,0.7)');lg.addColorStop(1,'rgba(255,200,80,0)');
-ctx.fillStyle=lg;ctx.beginPath();ctx.arc(0,-10,30,0,Math.PI*2);ctx.fill();
-ctx.fillStyle='#FFE080';ctx.beginPath();ctx.arc(0,-10,3,0,Math.PI*2);ctx.fill();
-ctx.restore();
-});
-// طيور
-birds.forEach(b=>{
-b.x+=b.sp;if(b.x>W+30)b.x=-30;
-const by=b.y+Math.sin(t*3+b.ph)*8;
-const wing=Math.sin(t*8+b.ph)*6;
-ctx.strokeStyle='rgba(200,200,220,0.6)';ctx.lineWidth=2;
-ctx.beginPath();
-ctx.moveTo(b.x-10*b.sc,by+wing);ctx.quadraticCurveTo(b.x,by-5,b.x+10*b.sc,by+wing);
-ctx.stroke();
-});
-bgAnimId=requestAnimationFrame(anim);
-}
-anim();
-}
+const W=cv.width;
+const H=cv.height;
 
-// ===== 🏖️ الشاطئ =====
-function animateBeach(){
-const cv=document.getElementById('beachCanvas');if(!cv)return;
-const ctx=cv.getContext('2d');
-function resize(){cv.width=window.innerWidth;cv.height=window.innerHeight}
-resize();window.addEventListener('resize',resize);
-const clouds=[],birds=[];
-for(let i=0;i<4;i++)clouds.push({x:Math.random()*cv.width,y:cv.height*(0.08+i*0.08),w:100+Math.random()*80,sp:0.15+Math.random()*0.2,ph:Math.random()*Math.PI*2});
-for(let i=0;i<10;i++)birds.push({x:Math.random()*cv.width,y:cv.height*(0.1+Math.random()*0.35),sp:0.5+Math.random()*0.6,ph:Math.random()*Math.PI*2,sc:0.7+Math.random()*0.6});
-function anim(){
-const t=Date.now()/1000;const W=cv.width,H=cv.height;
-const skyGrad=ctx.createLinearGradient(0,0,0,H*0.55);
-skyGrad.addColorStop(0,'#4A90D0');skyGrad.addColorStop(0.4,'#87CEEB');skyGrad.addColorStop(1,'#FFE4B5');
-ctx.fillStyle=skyGrad;ctx.fillRect(0,0,W,H*0.55);
-const sunX=W*0.78,sunY=H*0.2,sunR=50;
-const sg=ctx.createRadialGradient(sunX,sunY,0,sunX,sunY,sunR*2.5);
-sg.addColorStop(0,'rgba(255,220,100,0.6)');sg.addColorStop(1,'rgba(255,220,100,0)');
-ctx.fillStyle=sg;ctx.beginPath();ctx.arc(sunX,sunY,sunR*2.5,0,Math.PI*2);ctx.fill();
-const sunG=ctx.createRadialGradient(sunX,sunY,0,sunX,sunY,sunR*0.7);
-sunG.addColorStop(0,'#FFF5C0');sunG.addColorStop(1,'#FFD700');
-ctx.fillStyle=sunG;ctx.beginPath();ctx.arc(sunX,sunY,sunR*0.7,0,Math.PI*2);ctx.fill();
-clouds.forEach(c=>{
-c.x+=c.sp;if(c.x>W+150)c.x=-150;
-ctx.fillStyle='rgba(255,255,255,0.85)';
-ctx.beginPath();
-ctx.arc(c.x,c.y,c.w*0.4,0,Math.PI*2);
-ctx.arc(c.x+c.w*0.3,c.y+8,c.w*0.32,0,Math.PI*2);
-ctx.arc(c.x-c.w*0.3,c.y+10,c.w*0.28,0,Math.PI*2);
-ctx.arc(c.x+c.w*0.1,c.y-c.w*0.15,c.w*0.25,0,Math.PI*2);
-ctx.fill();
-});
-birds.forEach(b=>{
-b.x+=b.sp;if(b.x>W+40)b.x=-40;
-const by=b.y+Math.sin(t*2+b.ph)*10;
-const wing=Math.sin(t*10+b.ph)*8;
-ctx.strokeStyle='rgba(60,60,80,0.8)';ctx.lineWidth=2.5;ctx.lineCap='round';
-ctx.beginPath();
-ctx.moveTo(b.x-12*b.sc,by+wing*b.sc);
-ctx.quadraticCurveTo(b.x,by-6,b.x+12*b.sc,by+wing*b.sc);
-ctx.stroke();
-});
-const seaGrad=ctx.createLinearGradient(0,H*0.5,0,H*0.9);
-seaGrad.addColorStop(0,'#00B4D8');seaGrad.addColorStop(0.3,'#0096C7');seaGrad.addColorStop(0.6,'#48CAE4');seaGrad.addColorStop(1,'#90E0EF');
-ctx.fillStyle=seaGrad;ctx.fillRect(0,H*0.5,W,H*0.45);
-for(let ri=0;ri<15;ri++){
-const ry=H*0.52+ri*H*0.02;
-const rx=sunX+Math.sin(t*2+ri)*25;
-const rw=sunR*0.4-ri*1.5;
-ctx.fillStyle='rgba(255,240,150,'+(0.4-ri*0.02)+')';
-ctx.beginPath();ctx.ellipse(rx,ry,Math.max(0,rw),3,0,0,Math.PI*2);ctx.fill();
-}
-for(let wi=0;wi<6;wi++){
-const waveY=H*(0.58+wi*0.05);
-const waveAmp=8+wi*3;
-const waveColor=wi<3?'rgba(255,255,255,'+(0.3+wi*0.15)+')':'rgba(255,255,255,'+(0.5+(wi-3)*0.15)+')';
-ctx.fillStyle=waveColor;
-ctx.beginPath();
-ctx.moveTo(0,waveY+80);
-ctx.lineTo(0,waveY);
-for(let x=0;x<=W;x+=4){
-const y=waveY+Math.sin(x/45+t*1.8+wi*0.5)*waveAmp+Math.sin(x/20+t*0.9)*2;
-ctx.lineTo(x,y);
-}
-ctx.lineTo(W,waveY+80);
-ctx.closePath();ctx.fill();
-}
-const sandGrad=ctx.createLinearGradient(0,H*0.82,0,H);
-sandGrad.addColorStop(0,'#F5E8D0');sandGrad.addColorStop(1,'#E4D0A8');
-ctx.fillStyle=sandGrad;
-ctx.beginPath();ctx.moveTo(0,H);ctx.lineTo(0,H*0.82);
-for(let x=0;x<=W;x+=20){const y=H*0.82+Math.sin(x/60)*12;ctx.lineTo(x,y)}
-ctx.lineTo(W,H);ctx.closePath();ctx.fill();
-for(let fi=0;fi<3;fi++){
-ctx.fillStyle='rgba(255,255,255,'+(0.5-fi*0.15)+')';
-ctx.beginPath();
-for(let x=0;x<=W;x+=10){
-const y=H*0.82+Math.sin(x/50+t*2+fi)*8+fi*6;
-if(x===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
-}
-ctx.lineTo(W,H*0.82+20);ctx.lineTo(0,H*0.82+20);ctx.closePath();ctx.fill();
-}
-bgAnimId=requestAnimationFrame(anim);
-}
-anim();
-}
+// السماء
+const sky=ctx.createLinearGradient(0,0,0,H*0.7);
+sky.addColorStop(0,'#080F20');
+sky.addColorStop(0.35,'#17243D');
+sky.addColorStop(0.7,'#35415A');
+sky.addColorStop(1,'#4A4555');
 
-// ===== 🚀 الفضاء =====
-function animateSpace(){
-const cv=document.getElementById('spaceCanvas');if(!cv)return;
-const ctx=cv.getContext('2d');
-function resize(){cv.width=window.innerWidth;cv.height=window.innerHeight}
-resize();window.addEventListener('resize',resize);
-const stars=[],planets=[];
-for(let i=0;i<300;i++)stars.push({x:Math.random()*cv.width,y:Math.random()*cv.height,r:Math.random()*1.5+0.3,a:Math.random()*0.8+0.2,tw:Math.random()*Math.PI*2,sp:Math.random()*0.03+0.01});
-planets.push({x:cv.width*0.82,y:cv.height*0.22,r:50,color:'#8BA3E8',ring:true});
-planets.push({x:cv.width*0.15,y:cv.height*0.65,r:35,color:'#E8A0C0',ring:false});
-planets.push({x:cv.width*0.5,y:cv.height*0.15,r:18,color:'#F4C430',ring:false});
-planets.push({x:cv.width*0.7,y:cv.height*0.75,r:25,color:'#A88498',ring:false});
-function anim(){
-const t=Date.now()/1000;const W=cv.width,H=cv.height;
-ctx.fillStyle='#0A0E2A';ctx.fillRect(0,0,W,H);
-const gg=ctx.createRadialGradient(W*0.3,H*0.4,0,W*0.3,H*0.4,W*0.7);
-gg.addColorStop(0,'rgba(139,163,232,0.25)');gg.addColorStop(0.5,'rgba(232,160,192,0.15)');gg.addColorStop(1,'rgba(10,14,42,0)');
-ctx.fillStyle=gg;ctx.fillRect(0,0,W,H);
+ctx.fillStyle=sky;
+ctx.fillRect(0,0,W,H);
+
+// وهج الأفق
+const horizon=ctx.createRadialGradient(W*0.53,H*0.62,0,W*0.53,H*0.62,W*0.65);
+horizon.addColorStop(0,'rgba(190,139,105,0.16)');
+horizon.addColorStop(1,'rgba(190,139,105,0)');
+
+ctx.fillStyle=horizon;
+ctx.fillRect(0,0,W,H);
+
+// النجوم المتلألئة
 stars.forEach(s=>{
-s.tw+=s.sp;
-const a=s.a*(0.5+0.5*Math.sin(s.tw));
-ctx.fillStyle='rgba(232,240,255,'+a+')';
-ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill();
-if(s.r>1.1){
-ctx.strokeStyle='rgba(232,240,255,'+(a*0.5)+')';ctx.lineWidth=0.8;
-ctx.beginPath();ctx.moveTo(s.x-4,s.y);ctx.lineTo(s.x+4,s.y);ctx.moveTo(s.x,s.y-4);ctx.lineTo(s.x,s.y+4);ctx.stroke();
-}
+const a=0.25+0.75*(0.5+0.5*Math.sin(t*s.speed+s.phase));
+drawStar(s.x,s.y,s.r,a);
 });
-planets.forEach(p=>{
-const gr=ctx.createRadialGradient(p.x-p.r*0.4,p.y-p.r*0.4,0,p.x,p.y,p.r*1.2);
-gr.addColorStop(0,p.color);gr.addColorStop(0.7,p.color);gr.addColorStop(1,'rgba(10,14,42,0.9)');
-ctx.fillStyle=gr;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();
-ctx.fillStyle='rgba(255,255,255,0.15)';ctx.beginPath();ctx.arc(p.x-p.r*0.4,p.y-p.r*0.4,p.r*0.5,0,Math.PI*2);ctx.fill();
-if(p.ring){
-ctx.save();ctx.translate(p.x,p.y);ctx.rotate(-0.3);
-ctx.strokeStyle='rgba(232,200,160,0.6)';ctx.lineWidth=3;
-ctx.beginPath();ctx.ellipse(0,0,p.r*1.8,p.r*0.4,0,0,Math.PI*2);ctx.stroke();
-ctx.strokeStyle='rgba(232,200,160,0.3)';ctx.lineWidth=5;
-ctx.beginPath();ctx.ellipse(0,0,p.r*2.2,p.r*0.5,0,0,Math.PI*2);ctx.stroke();
-ctx.restore();
-}
-});
+
+// القمر
+const moon=drawMoon(W,H);
+
+// الغيوم
+clouds.forEach(c=>drawCloud(c,t));
+
+// الجبال البعيدة
+ctx.fillStyle='#1A2941';
+ctx.beginPath();
+ctx.moveTo(0,H*0.60);
+ctx.lineTo(W*0.12,H*0.43);
+ctx.lineTo(W*0.21,H*0.53);
+ctx.lineTo(W*0.34,H*0.39);
+ctx.lineTo(W*0.44,H*0.51);
+ctx.lineTo(W*0.58,H*0.40);
+ctx.lineTo(W*0.71,H*0.52);
+ctx.lineTo(W*0.84,H*0.42);
+ctx.lineTo(W,H*0.55);
+ctx.lineTo(W,H*0.68);
+ctx.lineTo(0,H*0.68);
+ctx.closePath();
+ctx.fill();
+
+// البحر الهادئ
+drawSea(W,H,t,moon);
+
+// الطيور
+birds.forEach(b=>drawBird(b,t));
+
+// الجرف خلف القلعة
+drawCliff(W,H,t);
+
+// القلعة
+drawCastle(W,H,t);
+
+// اللمعات السحرية
+drawSparkles(t,W,H);
+
+// ضباب خفيف قرب الجرف
+const mist=ctx.createLinearGradient(0,H*0.68,0,H*0.84);
+mist.addColorStop(0,'rgba(195,177,165,0.10)');
+mist.addColorStop(1,'rgba(195,177,165,0)');
+
+ctx.fillStyle=mist;
+ctx.fillRect(0,H*0.68,W,H*0.16);
+
 bgAnimId=requestAnimationFrame(anim);
 }
+
 anim();
 }
-
-// ===== 🌸 وردي =====
-function animatePetals(){
-const cv=document.getElementById('petalCanvas');if(!cv)return;
-const ctx=cv.getContext('2d');
-function resize(){cv.width=window.innerWidth;cv.height=window.innerHeight}
-resize();window.addEventListener('resize',resize);
-const roses=[],petals=[];
-for(let i=0;i<20;i++)roses.push({x:Math.random()*cv.width,y:Math.random()*cv.height,s:12+Math.random()*10,v:Math.floor(Math.random()*5),rot:Math.random()*Math.PI*2,vx:(Math.random()-0.5)*0.4,vy:0.2+Math.random()*0.4});
-for(let i=0;i<30;i++)petals.push({x:Math.random()*cv.width,y:Math.random()*cv.height,s:6+Math.random()*4,vx:(Math.random()-0.5)*1,vy:Math.random()*0.8+0.3,rot:Math.random()*Math.PI*2,rs:(Math.random()-0.5)*0.05,color:['#FFB6D9','#FF8FB8','#FFC8DD','#FFA6C9'][Math.floor(Math.random()*4)]});
-function drawRose(cx,cy,s,v,rot){
-ctx.save();ctx.translate(cx,cy);ctx.rotate(rot);
-if(v===0){
-for(let i=0;i<5;i++){ctx.save();ctx.rotate(i*72*Math.PI/180);const g=ctx.createRadialGradient(0,-s*0.5,0,0,-s*0.5,s);g.addColorStop(0,'#FFB6D9');g.addColorStop(1,'#E878A8');ctx.fillStyle=g;ctx.beginPath();ctx.ellipse(0,-s*0.55,s*0.5,s*0.85,0,0,Math.PI*2);ctx.fill();ctx.restore()}
-ctx.fillStyle='#F4C430';ctx.beginPath();ctx.arc(0,0,s*0.3,0,Math.PI*2);ctx.fill();
-ctx.fillStyle='#E878A8';ctx.beginPath();ctx.arc(0,0,s*0.12,0,Math.PI*2);ctx.fill();
-} else if(v===1){
-for(let l=2;l>=0;l--){const r=s*0.3*(l+1);for(let i=0;i<5;i++){ctx.save();ctx.rotate((i*72+l*17)*Math.PI/180);const g=ctx.createRadialGradient(0,-r*0.6,0,0,-r*0.6,r);g.addColorStop(0,'#FF9AC0');g.addColorStop(1,'#C85A88');ctx.fillStyle=g;ctx.beginPath();ctx.ellipse(0,-r*0.6,r*0.5,r*0.85,0,0,Math.PI*2);ctx.fill();ctx.restore()}}
-ctx.fillStyle='#FFE4EE';ctx.beginPath();ctx.arc(0,0,s*0.25,0,Math.PI*2);ctx.fill();
-ctx.fillStyle='#E878A8';ctx.beginPath();ctx.arc(0,0,s*0.1,0,Math.PI*2);ctx.fill();
-} else if(v===2){
-for(let i=0;i<6;i++){ctx.save();ctx.rotate(i*60*Math.PI/180);const g=ctx.createLinearGradient(0,0,0,-s);g.addColorStop(0,'#FFD4E0');g.addColorStop(0.5,'#FF8FB8');g.addColorStop(1,'#E878A8');ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(0,0);ctx.quadraticCurveTo(-s*0.3,-s*0.5,0,-s);ctx.quadraticCurveTo(s*0.3,-s*0.5,0,0);ctx.fill();ctx.restore()}
-ctx.fillStyle='#F4C430';ctx.beginPath();ctx.arc(0,0,s*0.2,0,Math.PI*2);ctx.fill();
-} else if(v===3){
-for(let i=0;i<5;i++){ctx.save();ctx.rotate(i*72*Math.PI/180);const g=ctx.createRadialGradient(0,-s*0.5,0,0,-s*0.5,s);g.addColorStop(0,'#FFF');g.addColorStop(1,'#FFE4EE');ctx.fillStyle=g;ctx.beginPath();ctx.ellipse(0,-s*0.55,s*0.45,s*0.75,0,0,Math.PI*2);ctx.fill();ctx.restore()}
-ctx.fillStyle='#F4C430';ctx.beginPath();ctx.arc(0,0,s*0.28,0,Math.PI*2);ctx.fill();
-} else {
-for(let i=0;i<7;i++){ctx.save();ctx.rotate(i*51*Math.PI/180);const g=ctx.createRadialGradient(0,-s*0.5,0,0,-s*0.5,s);g.addColorStop(0,'#FFC8DD');g.addColorStop(1,'#FF6B9D');ctx.fillStyle=g;ctx.beginPath();ctx.ellipse(0,-s*0.55,s*0.4,s*0.7,0,0,Math.PI*2);ctx.fill();ctx.restore()}
-ctx.fillStyle='#FFF5E0';ctx.beginPath();ctx.arc(0,0,s*0.2,0,Math.PI*2);ctx.fill();
-}
-ctx.restore();
-}
-function anim(){
-const t=Date.now()/1000;const W=cv.width,H=cv.height;
-ctx.fillStyle='#FCE8F0';ctx.fillRect(0,0,W,H);
-petals.forEach(p=>{
-p.x+=p.vx+Math.sin(t+p.y/100)*0.5;p.y+=p.vy;p.rot+=p.rs;
-if(p.y>H+20){p.y=-20;p.x=Math.random()*W}
-if(p.x<-20)p.x=W+20;if(p.x>W+20)p.x=-20;
-ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);ctx.fillStyle=p.color;
-ctx.beginPath();ctx.ellipse(0,0,p.s,p.s*0.5,0,0,Math.PI*2);ctx.fill();ctx.restore();
-});
-roses.forEach(r=>{
-r.x+=r.vx+Math.sin(t+r.y/100)*0.3;r.y+=r.vy;r.rot+=0.01;
-if(r.y>H+30){r.y=-30;r.x=Math.random()*W}
-if(r.x<-30)r.x=W+30;if(r.x>W+30)r.x=-30;
-drawRose(r.x,r.y,r.s,r.v,r.rot);
-});
-bgAnimId=requestAnimationFrame(anim);
-}
-anim();
-}
-
-// ===== 🍃 أوراق =====
-function animateLeaves(){
-const cv=document.getElementById('leafCanvas');if(!cv)return;
-const ctx=cv.getContext('2d');
-function resize(){cv.width=window.innerWidth;cv.height=window.innerHeight}
-resize();window.addEventListener('resize',resize);
-const items=[];
-for(let i=0;i<30;i++)items.push({x:Math.random()*cv.width,y:Math.random()*cv.height,s:12+Math.random()*8,vx:(Math.random()-0.5)*1,vy:Math.random()*1+0.5,rot:Math.random()*Math.PI*2,rs:(Math.random()-0.5)*0.06,color:['#C97B7B','#B8935A','#A8B5A0','#8B6F47'][Math.floor(Math.random()*4)]});
-function anim(){
-const t=Date.now()/1000;const W=cv.width,H=cv.height;
-ctx.fillStyle='#F5E8D8';ctx.fillRect(0,0,W,H);
-items.forEach(it=>{
-it.x+=it.vx+Math.sin(t+it.y/100)*0.5;it.y+=it.vy;it.rot+=it.rs;
-if(it.y>H+20){it.y=-20;it.x=Math.random()*W}
-if(it.x<-20)it.x=W+20;if(it.x>W+20)it.x=-20;
-ctx.save();ctx.translate(it.x,it.y);ctx.rotate(it.rot);
-ctx.fillStyle=it.color;
-ctx.beginPath();ctx.ellipse(0,0,it.s,it.s*0.4,0,0,Math.PI*2);ctx.fill();
-ctx.strokeStyle='rgba(0,0,0,0.2)';ctx.lineWidth=1;
-ctx.beginPath();ctx.moveTo(-it.s,0);ctx.lineTo(it.s,0);ctx.stroke();
-ctx.restore();
-});
-bgAnimId=requestAnimationFrame(anim);
-}
-anim();
-}
-
-setupColorPickerEvents();
-
-function updateGreeting(){const h=new Date().getHours();document.getElementById('greeting').textContent=h<12?'صباح الخير 🌿':h<17?'مساء النور ☀️':'مساء الخير 🌙'}
-const arabicDays=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
-const arabicMonths=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
-function updateDateTime(){const now=new Date();const day=arabicDays[now.getDay()];const date=now.getDate();const month=arabicMonths[now.getMonth()];const year=now.getFullYear();let hours=now.getHours();const minutes=String(now.getMinutes()).padStart(2,'0');const period=hours>=12?'م':'ص';hours=hours%12||12;document.getElementById('dateTime').textContent=day+'، '+date+' '+month+' '+year+' · '+hours+':'+minutes+' '+period}
-const quotes=['﴿وَمَن يَتَّقِ اللَّهَ يَجْعَل لَّهُ مَخْرَجًا﴾ 🌿','﴿إِنَّ مَعَ الْعُسْرِ يُسْرًا﴾ ✨','سبحان الله وبحمده 🌿','خطوة صغيرة كل يوم، تصنع طريقاً طويلاً 🌿','أنت تستحق الهدوء 🌙','لا حول ولا قوة إلا بالله 🤍','كل يوم فرصة جديدة ✨','الصبر مفتاح كل خير 🤲'];
-let qi=-1;
-function randomQuote(){let n;do{n=Math.floor(Math.random()*quotes.length)}while(n===qi&&quotes.length>1);qi=n;document.getElementById('quoteText').textContent=quotes[qi]}
-function dailyQuote(){const t=new Date();const d=Math.floor((t-new Date(t.getFullYear(),0,0))/86400000);qi=d%quotes.length;document.getElementById('quoteText').textContent=quotes[qi]}
-
-applySettings();updateGreeting();updateDateTime();dailyQuote();setInterval(updateDateTime,60000);
-</script>
-</body>
-</html>
