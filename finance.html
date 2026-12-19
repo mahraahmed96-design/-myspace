@@ -2,174 +2,403 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ماليتي 💰</title>
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  body{font-family:'Tajawal',sans-serif;background:#F5F0E8;color:#3A3F3C;padding:20px 20px 100px}
-  .container{max-width:750px;margin:0 auto}
-  .header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
-  .back{background:#fff;border:none;border-radius:12px;padding:10px 16px;font:500 15px 'Tajawal';color:#B8935A;text-decoration:none}
-  .title{font-size:22px;font-weight:700;color:#B8935A;text-align:center;flex:1}
-  .tabs{display:flex;gap:4px;background:rgba(255,255,255,0.5);padding:6px;border-radius:16px;margin-bottom:20px;overflow-x:auto}
-  .tab{flex:1;min-width:74px;padding:10px;border:none;background:transparent;border-radius:12px;font:500 11px 'Tajawal';color:#6B756F;cursor:pointer;white-space:nowrap}
-  .tab.active{background:#B8935A;color:#fff}
-  .board{background:rgba(255,255,255,0.85);border-radius:18px;padding:18px;margin-bottom:16px}
-  .status{display:flex;justify-content:space-between;padding:10px 14px;background:rgba(184,147,90,0.1);border-radius:12px;font:600 13px 'Tajawal';color:#6B5A7B;margin-bottom:16px}
-  .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
-  .card{background:rgba(255,255,255,0.85);border-radius:16px;padding:14px;text-align:center;border-top:4px solid #ccc}
-  .card.inc{border-color:#6B8E7B}.card.obl{border-color:#8BA3B8}.card.exp{border-color:#C97B7B}.card.net{border-color:#B8935A}
-  .card small{font-size:12px;color:#8B918D;display:block;margin-bottom:4px}
-  .card b{font-size:18px}
-  .box{background:#fff;border-radius:14px;padding:16px;margin-bottom:16px}
-  .inp{width:100%;padding:12px;border:1px solid rgba(184,147,90,0.3);border-radius:10px;font:700 16px 'Tajawal';color:#6B8E7B;text-align:center;margin-bottom:10px;direction:ltr;outline:none}
-  .btn{width:100%;padding:14px;background:#B8935A;color:#fff;border:none;border-radius:14px;font:700 15px 'Tajawal';cursor:pointer}
-  .item{background:rgba(184,147,90,0.08);border-radius:12px;padding:12px 14px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:10px}
-  .item-info{flex:1}
-  .item-title{font:700 14px 'Tajawal';color:#4A554E;margin-bottom:4px}
-  .item-sub{font-size:12px;color:#8B918D}
-  .item-del{background:none;border:none;font-size:16px;cursor:pointer;opacity:0.6}
-  .bar{height:8px;background:rgba(184,147,90,0.2);border-radius:10px;overflow:hidden;margin-top:6px}
-  .bar div{height:100%;background:#B8935A}
-  .add{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);background:#B8935A;color:#fff;border:none;border-radius:50px;padding:16px 28px;font:700 16px 'Tajawal';cursor:pointer;box-shadow:0 6px 20px rgba(184,147,90,0.4)}
-  .modal{position:fixed;inset:0;background:rgba(0,0,0,0.5);display:none;align-items:flex-end;justify-content:center;z-index:200}
-  .modal.show{display:flex}
-  .modal-content{background:#F5F0E8;width:100%;max-width:500px;border-radius:24px 24px 0 0;padding:24px 20px 30px}
-  .modal-title{font:700 18px 'Tajawal';color:#B8935A;text-align:center;margin-bottom:16px}
-  .modal-input{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;font:400 15px 'Tajawal';margin-bottom:12px}
-  .modal-actions{display:flex;gap:10px;margin-top:10px}
-  .modal-btn{flex:1;padding:12px;border:none;border-radius:10px;font:700 15px 'Tajawal';cursor:pointer}
-  .primary{background:#B8935A;color:#fff}.secondary{background:#eee;color:#666}
-  .toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#6B8E7B;color:#fff;padding:12px 24px;border-radius:30px;font:600 14px 'Tajawal';opacity:0;transition:.3s;z-index:300;pointer-events:none}
-  .toast.show{opacity:1}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:'Tajawal',sans-serif;background:#F5F0E8;padding:20px 20px 40px;color:#3A3F3C}
+.wrap{max-width:750px;margin:0 auto}
+.head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.head a{background:#fff;padding:10px 16px;border-radius:12px;color:#B8935A;text-decoration:none;font-weight:500;font-size:14px}
+.head h1{color:#B8935A;font-size:22px}
+.tabs{display:flex;gap:4px;background:rgba(255,255,255,0.5);padding:6px;border-radius:16px;margin-bottom:20px;overflow-x:auto}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:1;min-width:70px;padding:10px 6px;border:none;background:transparent;border-radius:12px;font-family:inherit;font-size:11px;font-weight:500;color:#6B756F;cursor:pointer;white-space:nowrap}
+.tabs button.on{background:#B8935A;color:#fff}
+.month{display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:14px;padding:12px 16px;margin-bottom:14px}
+.month button{background:rgba(184,147,90,0.1);border:none;border-radius:10px;padding:8px 14px;font-size:16px;color:#B8935A;cursor:pointer;font-family:inherit}
+.month span{font-size:15px;font-weight:600}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.card{background:#fff;border-radius:14px;padding:14px;text-align:center;border-top:4px solid #ccc}
+.card small{font-size:11px;color:#8B918D;display:block;margin-bottom:4px}
+.card b{font-size:18px}
+.inc{border-color:#6B8E7B}.obl{border-color:#8BA3B8}.exp{border-color:#C97B7B}.net{border-color:#B8935A}.deb{border-color:#A88498}
+.box{background:#fff;border-radius:16px;padding:16px;margin-bottom:14px}
+.box h3{color:#B8935A;font-size:15px;margin-bottom:12px}
+.inp{width:100%;padding:13px 15px;border:1px solid #ddd;border-radius:12px;font-family:inherit;font-size:15px;margin-bottom:10px;outline:none;background:#fff}
+.inp:focus{border-color:#B8935A}
+.lbl{font-size:13px;color:#6B756F;margin-bottom:6px;font-weight:500;display:block}
+.cats{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.cat{padding:8px 12px;border-radius:10px;border:1px solid rgba(184,147,90,0.2);background:#fff;font-family:inherit;font-size:12px;color:#6B756F;cursor:pointer;font-weight:500}
+.cat.on{background:#B8935A;color:#fff;border-color:#B8935A}
+.btn{width:100%;padding:14px;background:#B8935A;color:#fff;border:none;border-radius:12px;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.btn:active{transform:scale(0.97)}
+.item{background:#F5F0E8;border-radius:12px;padding:12px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.item strong{display:block;margin-bottom:3px;font-size:14px}
+.item small{color:#8B918D;font-size:12px}
+.del{background:none;border:none;font-size:16px;cursor:pointer;opacity:0.6}
+.bar{height:8px;background:#eee;border-radius:10px;overflow:hidden;margin:8px 0 4px}
+.bar div{height:100%;background:linear-gradient(90deg,#C9A96E,#B8935A);transition:width 0.4s}
+.empty{text-align:center;padding:24px;color:#aaa;font-size:13px}
+.goal-item{background:#F5F0E8;border-radius:12px;padding:14px;margin-bottom:10px}
+.goal-item strong{display:block;margin-bottom:6px;font-size:15px}
+.goal-item small{display:block;color:#8B918D;font-size:12px;margin-bottom:4px}
+.goal-left{color:#B8935A;font-weight:700;font-size:14px;margin-bottom:6px}
+.goal-pct{font-size:12px;color:#B8935A;font-weight:600;margin-top:4px}
+.goal-actions{display:flex;gap:6px;margin-top:10px}
+.goal-actions button{flex:1;padding:8px;border-radius:8px;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer;border:none}
+.add-g{background:#B8935A;color:#fff}
+.del-g{background:#eee;color:#666}
+.cat-group{margin-bottom:14px}
+.cat-header{font-weight:700;color:#B8935A;margin-bottom:8px;padding:8px 12px;background:rgba(184,147,90,0.1);border-radius:8px;display:flex;justify-content:space-between;font-size:13px}
+.toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%);background:#6B8E7B;color:#fff;padding:12px 24px;border-radius:30px;font-family:inherit;font-size:14px;font-weight:600;opacity:0;transition:.3s;pointer-events:none;z-index:300}
+.toast.show{opacity:1}
 </style>
 </head>
 <body>
-<div class="container">
-  <div class="header">
-    <a href="index.html" class="back">← رجوع</a>
-    <div class="title">💰 ماليتي</div>
-    <div style="width:60px"></div>
-  </div>
-  <div class="tabs">
-    <button class="tab active" onclick="go('overview')">📊 نظرة</button>
-    <button class="tab" onclick="go('income')">💵 دخلي</button>
-    <button class="tab" onclick="go('obligations')">📌 التزاماتي</button>
-    <button class="tab" onclick="go('goals')">🎯 أهدافي</button>
-    <button class="tab" onclick="go('expenses')">💸 مصاريفي</button>
-  </div>
-  <div id="view"></div>
+<div class="wrap">
+<div class="head">
+  <a href="index.html">← رجوع</a>
+  <h1>💰 ماليتي</h1>
+  <div style="width:60px"></div>
 </div>
-<button class="add" id="addBtn" onclick="openModal()">➕ إضافة</button>
-
-<div class="modal" id="modal" onclick="if(event.target===this)closeModal()">
-  <div class="modal-content" onclick="event.stopPropagation()">
-    <div class="modal-title" id="modalTitle"></div>
-    <input class="modal-input" id="mAmount" type="number" placeholder="المبلغ">
-    <input class="modal-input" id="mDesc" type="text" placeholder="الوصف / الاسم">
-    <input class="modal-input" id="mCat" type="text" placeholder="التصنيف (اكتبي أي شي)">
-    <div id="dateWrap"><input class="modal-input" id="mDate" type="date"></div>
-    <div class="modal-actions">
-      <button class="modal-btn secondary" onclick="closeModal()">إلغاء</button>
-      <button class="modal-btn primary" onclick="saveModal()">حفظ</button>
-    </div>
-  </div>
+<div class="tabs" id="tabs"></div>
+<div id="view"></div>
 </div>
 <div class="toast" id="toast"></div>
 
 <script>
-let tx = JSON.parse(localStorage.getItem('finTx') || '[]');
-let obl = JSON.parse(localStorage.getItem('finObl') || '[]');
-let goals = JSON.parse(localStorage.getItem('finGoals') || '[]');
-let sal = JSON.parse(localStorage.getItem('finSal') || '{}');
-let cur = 'overview';
-let curMonth = new Date();
-let modalType = '';
+var TABS = ['overview','income','obligations','goals','expenses','debts'];
+var LABELS = ['📊 نظرة','💵 دخلي','📌 التزاماتي','🎯 أهدافي','💸 مصاريفي','💳 ديوني'];
+var CATS = ['🍽️ أكل','🚗 مواصلات','🛍️ تسوق','📄 فواتير','💊 صحة','🎬 ترفيه','📚 تعليم','📦 أخرى'];
+var cur = 'overview';
+var month = new Date();
 
-function save(){ localStorage.setItem('finTx', JSON.stringify(tx)); localStorage.setItem('finObl', JSON.stringify(obl)); localStorage.setItem('finGoals', JSON.stringify(goals)); localStorage.setItem('finSal', JSON.stringify(sal)); }
-function toast(m){ let t = document.getElementById('toast'); t.textContent = m; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'), 2000); }
-function mk(){ return curMonth.getFullYear() + '-' + String(curMonth.getMonth()+1).padStart(2,'0'); }
-function dk(){ return new Date().toISOString().split('T')[0]; }
-function money(n){ return Number(n||0).toLocaleString('en-US'); }
-function salOf(m){ if(sal[m]) return sal[m]; let k = Object.keys(sal).filter(x=>x<m).sort(); return k.length ? sal[k[k.length-1]] : 0; }
-function go(v){ cur = v; document.querySelectorAll('.tab').forEach((b,i)=>b.classList.toggle('active', ['overview','income','obligations','goals','expenses'][i]===v)); document.getElementById('addBtn').style.display = (v==='obligations'||v==='expenses') ? 'block' : 'none'; render(); }
+var tx = [], obl = [], goals = [], sal = {}, debts = [];
+try { tx = JSON.parse(localStorage.getItem('finTx')||'[]'); } catch(e) {}
+try { obl = JSON.parse(localStorage.getItem('finObl')||'[]'); } catch(e) {}
+try { goals = JSON.parse(localStorage.getItem('finGoals')||'[]'); } catch(e) {}
+try { sal = JSON.parse(localStorage.getItem('finSal')||'{}'); } catch(e) {}
+try { debts = JSON.parse(localStorage.getItem('finDebts')||'[]'); } catch(e) {}
+var MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+var selCat = CATS[0];
+var customCat = '';
 
-function render(){
-  let c = document.getElementById('view');
-  let m = mk();
-  let s = salOf(m);
-  let o = obl.reduce((a,b)=>a+Number(b.amount||0),0);
-  let e = tx.filter(x=>x.date.startsWith(m)).reduce((a,b)=>a+Number(b.amount||0),0);
-  let left = s - o - e;
+function saveAll() {
+  localStorage.setItem('finTx', JSON.stringify(tx));
+  localStorage.setItem('finObl', JSON.stringify(obl));
+  localStorage.setItem('finGoals', JSON.stringify(goals));
+  localStorage.setItem('finSal', JSON.stringify(sal));
+  localStorage.setItem('finDebts', JSON.stringify(debts));
+}
+function toast(m) {
+  var t = document.getElementById('toast');
+  t.textContent = m;
+  t.classList.add('show');
+  setTimeout(function(){ t.classList.remove('show'); }, 1800);
+}
+function fmt(n) { return Number(n||0).toLocaleString('en-US'); }
+function mkey() { return month.getFullYear() + '-' + String(month.getMonth()+1).padStart(2,'0'); }
+function salOf(m) {
+  if (sal[m]) return sal[m];
+  var ks = Object.keys(sal).filter(function(k){return k<m;}).sort();
+  return ks.length ? sal[ks[ks.length-1]] : 0;
+}
+function today() { return new Date().toISOString().split('T')[0]; }
 
-  if(cur==='overview'){
-    c.innerHTML = `
-      <div class="board">
-        <div class="status"><button onclick="nav(-1)">›</button><span>${curMonth.getFullYear()} ${curMonth.getMonth()+1}</span><button onclick="nav(1)">‹</button></div>
-        <div class="grid">
-          <div class="card inc"><small>💵 الراتب</small><b>${money(s)}</b></div>
-          <div class="card obl"><small>📌 الالتزامات</small><b>${money(o)}</b></div>
-          <div class="card exp"><small>💸 المصاريف</small><b>${money(e)}</b></div>
-          <div class="card net"><small>💎 الباقي</small><b style="color:${left>=0?'#6B8E7B':'#C97B7B'}">${money(left)}</b></div>
-        </div>
-        ${goals.length ? `<div class="box"><div class="item-title" style="margin-bottom:10px">🎯 كم باقي لكل هدف؟</div>` + goals.map(g=>{
-          let p = g.target ? Math.min(100, Math.round((g.saved/g.target)*100)) : 0;
-          let r = Math.max(0, (g.target||0) - (g.saved||0));
-          return `<div class="item"><div class="item-info"><div class="item-title">${g.name}</div><div class="item-sub">✅ ${money(g.saved)} / 🎯 ${money(g.target)}</div><div class="item-sub" style="color:#B8935A;font-weight:700">باقي: ${money(r)}</div><div class="bar"><div style="width:${p}%"></div></div></div></div>`;
-        }).join('') + `</div>` : ''}
-      </div>`;
+function drawTabs() {
+  var html = '';
+  for (var i=0;i<TABS.length;i++) {
+    html += '<button class="' + (cur===TABS[i]?'on':'') + '" onclick="go(\''+TABS[i]+'\')">' + LABELS[i] + '</button>';
   }
-  else if(cur==='income'){
-    c.innerHTML = `<div class="board"><div class="box"><div class="item-title" style="margin-bottom:10px">💵 راتب الشهر</div><input class="inp" id="salInp" type="number" value="${s||''}"><button class="btn" onclick="saveSal()">💾 حفظ</button></div></div>`;
+  document.getElementById('tabs').innerHTML = html;
+}
+function go(v) { cur = v; drawTabs(); render(); }
+function navM(d) { month.setMonth(month.getMonth()+d); render(); }
+
+function render() {
+  var c = document.getElementById('view');
+  var m = mkey();
+  var s = salOf(m);
+  var ot = 0;
+  for (var i=0;i<obl.length;i++) ot += Number(obl[i].amount||0);
+  var monthTx = tx.filter(function(x){ return x.date.indexOf(m)===0; });
+  var et = 0;
+  for (var i=0;i<monthTx.length;i++) et += Number(monthTx[i].amount||0);
+  var left = s - ot - et;
+
+  var mNav = '<div class="month"><button onclick="navM(-1)">›</button><span>' + MONTHS[month.getMonth()] + ' ' + month.getFullYear() + '</span><button onclick="navM(1)">‹</button></div>';
+
+  if (cur === 'overview') {
+    var h = mNav + '<div class="grid">';
+    h += '<div class="card inc"><small>💵 الراتب</small><b>' + fmt(s) + ' د.إ</b></div>';
+    h += '<div class="card obl"><small>📌 الالتزامات</small><b>' + fmt(ot) + ' د.إ</b></div>';
+    h += '<div class="card exp"><small>💸 المصاريف</small><b>' + fmt(et) + ' د.إ</b></div>';
+    h += '<div class="card net"><small>💎 الباقي لك</small><b style="color:' + (left>=0?'#6B8E7B':'#C97B7B') + '">' + fmt(left) + ' د.إ</b></div>';
+    h += '</div>';
+    if (goals.length > 0) {
+      h += '<div class="box"><h3>🎯 كم باقي لكل هدف؟</h3>';
+      for (var i=0;i<goals.length;i++) {
+        var g = goals[i];
+        var leftG = Math.max(0, (g.target||0) - (g.saved||0));
+        var pctDone = g.target ? Math.min(100, Math.round((g.saved/g.target)*100)) : 0;
+        h += '<div class="goal-item"><strong>' + g.name + '</strong><small>✅ مجمّع: ' + fmt(g.saved) + ' د.إ</small><div class="goal-left">🎯 باقي: ' + fmt(leftG) + ' د.إ</div><div class="bar"><div style="width:' + pctDone + '%"></div></div><div class="goal-pct">' + pctDone + '% مكتمل</div></div>';
+      }
+      h += '</div>';
+    }
+    var totalDebt = 0, paidDebt = 0;
+    for (var i=0;i<debts.length;i++) {
+      totalDebt += Number(debts[i].total||0);
+      paidDebt += Number(debts[i].paid||0);
+    }
+    var leftDebt = totalDebt - paidDebt;
+    if (debts.length > 0) {
+      h += '<div class="box"><h3>💳 ملخص الديون</h3><div class="grid">';
+      h += '<div class="card deb"><small>💳 إجمالي</small><b>' + fmt(totalDebt) + '</b></div>';
+      h += '<div class="card inc"><small>✅ مدفوع</small><b>' + fmt(paidDebt) + '</b></div>';
+      h += '<div class="card net" style="grid-column:span 2"><small>🎯 الباقي عليك</small><b style="color:#C97B7B">' + fmt(leftDebt) + ' د.إ</b></div>';
+      h += '</div></div>';
+    }
+    c.innerHTML = h;
   }
-  else if(cur==='obligations'){
-    c.innerHTML = `<div class="board">${obl.length ? obl.map(x=>`<div class="item"><div class="item-info"><div class="item-title">${x.name}</div><div class="item-sub">${money(x.amount)} د.إ</div></div><button class="item-del" onclick="delObl('${x.id}')">🗑️</button></div>`).join('') : '<div style="text-align:center;padding:20px;color:#aaa">لا التزامات</div>'}</div>`;
+  else if (cur === 'income') {
+    var h = mNav + '<div class="box"><h3>💵 راتب الشهر</h3>';
+    h += '<label class="lbl">المبلغ</label>';
+    h += '<input class="inp" id="salInp" type="number" value="' + (s||'') + '" placeholder="اكتبي الراتب">';
+    h += '<button class="btn" onclick="saveSal()">💾 حفظ</button></div>';
+    c.innerHTML = h;
   }
-  else if(cur==='goals'){
-    c.innerHTML = `<div class="board">${goals.length ? goals.map(g=>{
-      let p = g.target ? Math.min(100, Math.round((g.saved/g.target)*100)) : 0;
-      return `<div class="item"><div class="item-info"><div class="item-title">${g.name}</div><div class="item-sub">${money(g.saved)} / ${money(g.target)}</div><div class="bar"><div style="width:${p}%"></div></div></div><button class="item-del" onclick="delGoal('${g.id}')">🗑️</button></div>`;
-    }).join('') : '<div style="text-align:center;padding:20px;color:#aaa">لا أهداف</div>'}<button class="btn" onclick="openModal('goal')">➕ هدف جديد</button></div>`;
+  else if (cur === 'obligations') {
+    var h = '<div class="box"><h3>📌 التزام جديد</h3>';
+    h += '<label class="lbl">الاسم</label>';
+    h += '<input class="inp" id="oblName" type="text" placeholder="إيجار، فاتورة كهرباء...">';
+    h += '<label class="lbl">المبلغ</label>';
+    h += '<input class="inp" id="oblAmt" type="number" placeholder="المبلغ">';
+    h += '<button class="btn" onclick="addObl()">➕ إضافة التزام</button>';
+    h += '</div>';
+    h += '<div class="box"><h3>📋 قائمة الالتزامات</h3>';
+    if (obl.length === 0) h += '<div class="empty">لا التزامات بعد</div>';
+    for (var i=0;i<obl.length;i++) {
+      h += '<div class="item"><div style="flex:1"><strong>' + obl[i].name + '</strong><small>' + fmt(obl[i].amount) + ' د.إ</small></div><button class="del" onclick="delObl(' + obl[i].id + ')">🗑️</button></div>';
+    }
+    h += '</div>';
+    c.innerHTML = h;
   }
-  else if(cur==='expenses'){
-    let list = tx.filter(x=>x.date.startsWith(m)).sort((a,b)=>b.date.localeCompare(a.date));
-    c.innerHTML = `<div class="board">${list.length ? list.map(x=>`<div class="item"><div class="item-info"><div class="item-title">${x.desc}</div><div class="item-sub">${x.cat} · ${x.date}</div></div><div style="font-weight:700;color:#C97B7B">-${money(x.amount)}</div><button class="item-del" onclick="delTx('${x.id}')">🗑️</button></div>`).join('') : '<div style="text-align:center;padding:20px;color:#aaa">لا مصاريف</div>'}</div>`;
+  else if (cur === 'goals') {
+    var h = '<div class="box"><h3>🎯 هدف جديد</h3>';
+    h += '<label class="lbl">اسم الهدف</label>';
+    h += '<input class="inp" id="goalName" type="text" placeholder="لابتوب جديد">';
+    h += '<label class="lbl">المبلغ المطلوب</label>';
+    h += '<input class="inp" id="goalAmt" type="number" placeholder="5000">';
+    h += '<label class="lbl">المجمّع (اختياري)</label>';
+    h += '<input class="inp" id="goalSaved" type="number" placeholder="0">';
+    h += '<button class="btn" onclick="addGoal()">➕ إضافة هدف</button>';
+    h += '</div>';
+    h += '<div class="box"><h3>🎯 أهدافي</h3>';
+    if (goals.length === 0) h += '<div class="empty">لا أهداف بعد</div>';
+    for (var i=0;i<goals.length;i++) {
+      var g = goals[i];
+      var pctDone = g.target ? Math.min(100, Math.round((g.saved/g.target)*100)) : 0;
+      var leftG = Math.max(0, (g.target||0) - (g.saved||0));
+      h += '<div class="goal-item"><strong>' + g.name + '</strong><small>' + fmt(g.saved) + ' / ' + fmt(g.target) + ' د.إ</small><div class="goal-left">🎯 باقي: ' + fmt(leftG) + ' د.إ</div><div class="bar"><div style="width:' + pctDone + '%"></div></div><div class="goal-pct">' + pctDone + '% مكتمل</div><div class="goal-actions"><button class="add-g" onclick="openAddGoal(' + g.id + ')">+ إضافة مبلغ</button><button class="del-g" onclick="delGoal(' + g.id + ')">🗑️</button></div></div>';
+    }
+    h += '</div>';
+    c.innerHTML = h;
+  }
+  else if (cur === 'expenses') {
+    var h = mNav + '<div class="box"><h3>💸 مصروف جديد</h3>';
+    h += '<label class="lbl">المبلغ</label>';
+    h += '<input class="inp" id="expAmt" type="number" placeholder="50">';
+    h += '<label class="lbl">الوصف</label>';
+    h += '<input class="inp" id="expDesc" type="text" placeholder="قهوة الصباح">';
+    h += '<label class="lbl">التصنيف</label>';
+    h += '<div class="cats" id="catsRow">';
+    for (var i=0;i<CATS.length;i++) {
+      var isSel = selCat === CATS[i];
+      h += '<button class="cat' + (isSel?' on':'') + '" onclick="setCat(' + i + ')">' + CATS[i] + '</button>';
+    }
+    h += '</div>';
+    if (selCat === CATS[CATS.length-1]) {
+      h += '<label class="lbl">اكتبي التصنيف (مثلاً: نعال)</label>';
+      h += '<input class="inp" id="expCustom" type="text" placeholder="اكتبي هنا..." value="' + customCat + '" oninput="customCat=this.value">';
+    }
+    h += '<label class="lbl">التاريخ</label>';
+    h += '<input class="inp" id="expDate" type="date" value="' + today() + '">';
+    h += '<button class="btn" onclick="addExp()">➕ إضافة</button>';
+    h += '</div>';
+    h += '<div class="box"><h3>💸 مصاريف الشهر</h3>';
+    if (monthTx.length === 0) h += '<div class="empty">لا مصاريف بعد</div>';
+    var groups = {};
+    for (var i=0;i<monthTx.length;i++) {
+      var x = monthTx[i];
+      if (!groups[x.cat]) groups[x.cat] = [];
+      groups[x.cat].push(x);
+    }
+    var catKeys = Object.keys(groups).sort();
+    for (var j=0;j<catKeys.length;j++) {
+      var cat = catKeys[j];
+      var arr = groups[cat];
+      var sum = 0;
+      for (var k=0;k<arr.length;k++) sum += Number(arr[k].amount||0);
+      h += '<div class="cat-group"><div class="cat-header"><span>' + cat + '</span><span>' + fmt(sum) + ' د.إ</span></div>';
+      arr.sort(function(a,b){ return b.date.localeCompare(a.date); });
+      for (var k=0;k<arr.length;k++) {
+        var x = arr[k];
+        h += '<div class="item"><div style="flex:1"><strong>' + x.desc + '</strong><small>' + x.date + '</small></div><div style="font-weight:700;color:#C97B7B">-' + fmt(x.amount) + '</div><button class="del" onclick="delTx(' + x.id + ')">🗑️</button></div>';
+      }
+      h += '</div>';
+    }
+    h += '</div>';
+    c.innerHTML = h;
+  }
+  else if (cur === 'debts') {
+    var h = '<div class="box"><h3>💳 دين جديد</h3>';
+    h += '<label class="lbl">اسم الدين</label>';
+    h += '<input class="inp" id="debtName" type="text" placeholder="أحمد، بنك...">';
+    h += '<label class="lbl">المبلغ الكلي</label>';
+    h += '<input class="inp" id="debtTotal" type="number" placeholder="10000">';
+    h += '<label class="lbl">المدفوع (اختياري)</label>';
+    h += '<input class="inp" id="debtPaid" type="number" placeholder="0">';
+    h += '<button class="btn" onclick="addDebt()">➕ إضافة دين</button>';
+    h += '</div>';
+
+    var totalAll = 0, paidAll = 0;
+    for (var i=0;i<debts.length;i++) {
+      totalAll += Number(debts[i].total||0);
+      paidAll += Number(debts[i].paid||0);
+    }
+    var leftAll = totalAll - paidAll;
+
+    if (debts.length > 0) {
+      h += '<div class="box"><h3>📊 ملخص الديون</h3>';
+      h += '<div class="grid">';
+      h += '<div class="card deb"><small>💳 إجمالي</small><b>' + fmt(totalAll) + '</b></div>';
+      h += '<div class="card inc"><small>✅ مدفوع</small><b>' + fmt(paidAll) + '</b></div>';
+      h += '<div class="card net" style="grid-column:span 2"><small>🎯 الباقي عليك</small><b style="color:#C97B7B">' + fmt(leftAll) + ' د.إ</b></div>';
+      h += '</div>';
+      h += '<label class="lbl">💸 كم تدفعين شهرياً؟</label>';
+      h += '<input class="inp" id="monthlyPay" type="number" placeholder="مثلاً: 500" oninput="showMonthsCalc(this.value, ' + leftAll + ')">';
+      h += '<div id="monthsCalc" style="text-align:center;padding:12px;background:rgba(184,147,90,0.1);border-radius:10px;font-size:14px;color:#B8935A;font-weight:600">اكتبي المبلغ الشهري</div>';
+      h += '</div>';
+      h += '<div class="box"><h3>💳 قائمة الديون</h3>';
+      for (var i=0;i<debts.length;i++) {
+        var d = debts[i];
+        var leftD = Math.max(0, (d.total||0) - (d.paid||0));
+        var pctD = d.total ? Math.min(100, Math.round((d.paid/d.total)*100)) : 0;
+        h += '<div class="goal-item"><strong>' + d.name + '</strong><small>💳 الكلي: ' + fmt(d.total) + ' د.إ</small><small>✅ مدفوع: ' + fmt(d.paid) + ' د.إ</small><div class="goal-left">🎯 باقي: ' + fmt(leftD) + ' د.إ</div><div class="bar"><div style="width:' + pctD + '%"></div></div><div class="goal-pct">' + pctD + '% مسدد</div><div class="goal-actions"><button class="add-g" onclick="openPayDebt(' + d.id + ')">+ دفع مبلغ</button><button class="del-g" onclick="delDebt(' + d.id + ')">🗑️</button></div></div>';
+      }
+      h += '</div>';
+    } else {
+      h += '<div class="box"><div class="empty">لا ديون — الحمد لله 🌿</div></div>';
+    }
+    c.innerHTML = h;
   }
 }
-function nav(d){ curMonth.setMonth(curMonth.getMonth()+d); render(); }
-function saveSal(){ sal[mk()] = parseFloat(document.getElementById('salInp').value) || 0; save(); toast('✓ تم الحفظ'); render(); }
-function delObl(id){ if(confirm('تأكيد؟')){ obl = obl.filter(x=>x.id!==id); save(); render(); } }
-function delGoal(id){ if(confirm('تأكيد؟')){ goals = goals.filter(x=>x.id!==id); save(); render(); } }
-function delTx(id){ if(confirm('تأكيد؟')){ tx = tx.filter(x=>x.id!==id); save(); render(); } }
 
-function openModal(type){
-  if(!type) type = cur==='obligations' ? 'obligation' : 'expense';
-  modalType = type;
-  document.getElementById('modalTitle').textContent = type==='expense' ? 'مصروف جديد 💸' : type==='obligation' ? 'التزام جديد 📌' : 'هدف مالي 🎯';
-  document.getElementById('mAmount').value = '';
-  document.getElementById('mDesc').value = '';
-  document.getElementById('mCat').value = '';
-  document.getElementById('mDate').value = dk();
-  document.getElementById('mCat').style.display = type==='expense' ? 'block' : 'none';
-  document.getElementById('dateWrap').style.display = type==='expense' ? 'block' : 'none';
-  document.getElementById('modal').classList.add('show');
+function setCat(i) { selCat = CATS[i]; if (selCat !== CATS[CATS.length-1]) customCat = ''; render(); }
+function showMonthsCalc(val, left) {
+  var v = parseFloat(val);
+  var el = document.getElementById('monthsCalc');
+  if (!v || v <= 0) { el.textContent = 'اكتبي المبلغ الشهري'; return; }
+  if (left <= 0) { el.textContent = '🎉 ما عندك ديون — خلصتي!'; return; }
+  var months = Math.ceil(left / v);
+  el.textContent = '⏳ باقي ' + months + ' شهر (' + months + ' قسط) لسداد كل الديون';
 }
-function closeModal(){ document.getElementById('modal').classList.remove('show'); }
-function saveModal(){
-  let amt = parseFloat(document.getElementById('mAmount').value);
-  let desc = document.getElementById('mDesc').value.trim();
-  if(!amt || amt<=0 || !desc){ toast('أكملي البيانات'); return; }
-  if(modalType==='expense'){
-    tx.push({id:Date.now(), amount:amt, desc, cat:document.getElementById('mCat').value.trim()||'أخرى', date:document.getElementById('mDate').value});
-  } else if(modalType==='obligation'){
-    obl.push({id:Date.now(), amount:amt, name:desc});
-  } else if(modalType==='goal'){
-    goals.push({id:Date.now(), target:amt, saved:0, name:desc});
+
+function saveSal() {
+  var v = parseFloat(document.getElementById('salInp').value);
+  if (isNaN(v) || v < 0) { toast('أدخلي مبلغ صحيح'); return; }
+  sal[mkey()] = v;
+  saveAll();
+  toast('✓ تم حفظ الراتب');
+}
+function addObl() {
+  var name = document.getElementById('oblName').value.trim();
+  var amt = parseFloat(document.getElementById('oblAmt').value);
+  if (!name) { toast('اكتبي الاسم'); return; }
+  if (!amt || amt<=0) { toast('أدخلي مبلغ صحيح'); return; }
+  obl.push({id:Date.now(), amount:amt, name:name});
+  saveAll();
+  document.getElementById('oblName').value = '';
+  document.getElementById('oblAmt').value = '';
+  toast('✓ تمت الإضافة');
+  render();
+}
+function addGoal() {
+  var name = document.getElementById('goalName').value.trim();
+  var amt = parseFloat(document.getElementById('goalAmt').value);
+  var saved = parseFloat(document.getElementById('goalSaved').value) || 0;
+  if (!name) { toast('اكتبي اسم الهدف'); return; }
+  if (!amt || amt<=0) { toast('أدخلي المبلغ'); return; }
+  goals.push({id:Date.now(), target:amt, saved:saved, name:name});
+  saveAll();
+  document.getElementById('goalName').value = '';
+  document.getElementById('goalAmt').value = '';
+  document.getElementById('goalSaved').value = '';
+  toast('✓ تم إنشاء الهدف');
+  render();
+}
+function addExp() {
+  var amt = parseFloat(document.getElementById('expAmt').value);
+  var desc = document.getElementById('expDesc').value.trim();
+  var date = document.getElementById('expDate').value || today();
+  if (!amt || amt<=0) { toast('أدخلي مبلغ صحيح'); return; }
+  if (!desc) { toast('اكتبي الوصف'); return; }
+  var finalCat = selCat;
+  if (selCat === CATS[CATS.length-1] && customCat.trim()) {
+    finalCat = customCat.trim();
   }
-  save(); closeModal(); render(); toast('✓ تم الحفظ');
+  tx.push({id:Date.now(), amount:amt, desc:desc, cat:finalCat, date:date});
+  saveAll();
+  customCat = '';
+  toast('✓ تمت الإضافة');
+  render();
 }
-render();
+function delObl(id) { if (!confirm('تأكيد؟')) return; obl = obl.filter(function(x){return x.id!==id;}); saveAll(); render(); }
+function delGoal(id) { if (!confirm('تأكيد؟')) return; goals = goals.filter(function(x){return x.id!==id;}); saveAll(); render(); }
+function delTx(id) { if (!confirm('تأكيد؟')) return; tx = tx.filter(function(x){return x.id!==id;}); saveAll(); render(); }
+
+function openAddGoal(id) {
+  var amt = prompt('كم تبا تضيفين للهدف؟');
+  if (!amt) return;
+  var v = parseFloat(amt);
+  if (isNaN(v) || v <= 0) { toast('مبلغ غير صحيح'); return; }
+  var g = goals.find(function(x){return x.id===id;});
+  if (g) { g.saved = (g.saved||0) + v; saveAll(); toast('✓ تمت الإضافة'); render(); }
+}
+
+function addDebt() {
+  var name = document.getElementById('debtName').value.trim();
+  var total = parseFloat(document.getElementById('debtTotal').value);
+  var paid = parseFloat(document.getElementById('debtPaid').value) || 0;
+  if (!name) { toast('اكتبي الاسم'); return; }
+  if (!total || total<=0) { toast('أدخلي المبلغ الكلي'); return; }
+  debts.push({id:Date.now(), total:total, paid:paid, name:name});
+  saveAll();
+  document.getElementById('debtName').value = '';
+  document.getElementById('debtTotal').value = '';
+  document.getElementById('debtPaid').value = '';
+  toast('✓ تم إضافة الدين');
+  render();
+}
+function delDebt(id) { if (!confirm('تأكيد حذف الدين؟')) return; debts = debts.filter(function(x){return x.id!==id;}); saveAll(); render(); }
+function openPayDebt(id) {
+  var amt = prompt('كم تبا تدفعين من الدين؟');
+  if (!amt) return;
+  var v = parseFloat(amt);
+  if (isNaN(v) || v <= 0) { toast('مبلغ غير صحيح'); return; }
+  var d = debts.find(function(x){return x.id===id;});
+  if (d) {
+    d.paid = (d.paid||0) + v;
+    tx.push({id:Date.now(), amount:v, desc:'دفعة دين: ' + d.name, cat:'💳 ديون', date:today()});
+    saveAll();
+    toast('✓ تم تسجيل الدفعة · انضافت في مصاريفي');
+    render();
+  }
+}
+
+go('overview');
 </script>
 </body>
 </html>
