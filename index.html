@@ -12,6 +12,7 @@
 body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:100vh;padding:20px 20px 60px;transition:background .5s,color .4s;position:relative;overflow-x:hidden}
 #themeBg{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity .6s}
 #themeBg.active{opacity:1}
+#themeBg .bg-img{position:fixed;inset:0;background-size:cover;background-position:center}
 #themeBg svg,#themeBg canvas{width:100%;height:100%;display:block;position:absolute;inset:0}
 .container{position:relative;z-index:1;max-width:900px;margin:0 auto}
 header{text-align:center;padding:30px 20px 20px;margin-bottom:20px}
@@ -44,8 +45,6 @@ footer{text-align:center;margin-top:40px;font-size:12px;color:var(--text3)}
 .theme-btn .emoji{display:block;font-size:22px;margin-bottom:4px}
 .font-select{width:100%;padding:14px 16px;border:2px solid var(--border);border-radius:12px;background:var(--bg);color:var(--text);font-family:inherit;font-size:15px;cursor:pointer;outline:none}
 .font-preview{margin-top:10px;padding:14px;background:var(--card);border-radius:12px;text-align:center;font-size:18px;color:var(--text);border:1px solid var(--border)}
-.color-btn-open{width:100%;padding:14px;border:2px solid var(--border);border-radius:12px;background:var(--card);cursor:pointer;font-family:inherit;font-size:14px;color:var(--text);display:flex;align-items:center;justify-content:space-between}
-.color-preview{width:28px;height:28px;border-radius:8px;border:2px solid var(--border)}
 .settings-input{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:10px;font-family:inherit;font-size:14px;color:var(--text);background:var(--bg);outline:none;margin-bottom:10px}
 .reset-btn{width:100%;padding:12px;border:none;border-radius:12px;background:rgba(201,123,123,.15);color:#C97B7B;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer}
 </style>
@@ -90,43 +89,38 @@ const THEMES=[
 {name:'وردي',emoji:'🌸',bg:'#FCE8F0',bg2:'#FFF0F8',text:'#5A3A4A',text2:'#8B6A7A',text3:'#A88A98',primary:'#E8A0C0',accent:'#C9A96E',bgEffect:'petals'},
 {name:'أخضر',emoji:'🍃',bg:'#E8F0E8',bg2:'#F0F8F0',text:'#3A4A3A',text2:'#6B7A6B',text3:'#8B9A8B',primary:'#6B8E7B',accent:'#C9A96E',bgEffect:'leaves'}
 ];
-const FONTS=[
-{name:'Tajawal',font:"'Tajawal',sans-serif",label:'تجوال'}
-];
+const FONTS=[{name:'Tajawal',font:"'Tajawal',sans-serif",label:'تجوال'}];
 let settings={};try{settings=JSON.parse(localStorage.getItem('appSettings')||'{}')}catch(e){settings={}}
 let bgAnimId;
 
 function saveSettings(){localStorage.setItem('appSettings',JSON.stringify(settings))}
 function applySettings(){
-  const root=document.documentElement;
-  if(settings.theme!==undefined&&THEMES[settings.theme]){
-    const t=THEMES[settings.theme];
-    root.style.setProperty('--bg',t.bg);
-    root.style.setProperty('--bg2',t.bg2);
-    root.style.setProperty('--text',t.text);
-    root.style.setProperty('--text2',t.text2);
-    root.style.setProperty('--text3',t.text3);
-    root.style.setProperty('--primary',t.primary);
-    root.style.setProperty('--accent',t.accent);
-    startBg(t.bgEffect);
-  } else startBg(null);
-  if(settings.radius!==undefined)root.style.setProperty('--radius',settings.radius+'px');
+const root=document.documentElement;
+if(settings.theme!==undefined&&THEMES[settings.theme]){
+const t=THEMES[settings.theme];
+root.style.setProperty('--bg',t.bg);root.style.setProperty('--bg2',t.bg2);
+root.style.setProperty('--text',t.text);root.style.setProperty('--text2',t.text2);
+root.style.setProperty('--text3',t.text3);root.style.setProperty('--primary',t.primary);
+root.style.setProperty('--accent',t.accent);
+startBg(t.bgEffect);
+} else startBg(null);
+if(settings.radius!==undefined)root.style.setProperty('--radius',settings.radius+'px');
 }
 function buildThemeGrid(){
-  const g=document.getElementById('themeGrid');g.innerHTML='';
-  THEMES.forEach((t,i)=>{
-    const b=document.createElement('button');
-    b.className='theme-btn'+(settings.theme===i?' active':'');
-    b.style.background='linear-gradient(135deg,'+t.bg+','+t.primary+')';
-    b.innerHTML='<span class="emoji">'+t.emoji+'</span><span>'+t.name+'</span>';
-    b.onclick=()=>{settings.theme=i;saveSettings();applySettings();buildThemeGrid()};
-    g.appendChild(b);
-  });
+const g=document.getElementById('themeGrid');g.innerHTML='';
+THEMES.forEach((t,i)=>{
+const b=document.createElement('button');
+b.className='theme-btn'+(settings.theme===i?' active':'');
+b.style.background='linear-gradient(135deg,'+t.bg+','+t.primary+')';
+b.innerHTML='<span class="emoji">'+t.emoji+'</span><span>'+t.name+'</span>';
+b.onclick=()=>{settings.theme=i;saveSettings();applySettings();buildThemeGrid()};
+g.appendChild(b);
+});
 }
 function buildFontSelect(){
-  const s=document.getElementById('fontSelect');s.innerHTML='';
-  FONTS.forEach((f,i)=>{const o=document.createElement('option');o.value=i;o.textContent=f.label;s.appendChild(o)});
-  s.value=settings.font||0;
+const s=document.getElementById('fontSelect');s.innerHTML='';
+FONTS.forEach((f,i)=>{const o=document.createElement('option');o.value=i;o.textContent=f.label;s.appendChild(o)});
+s.value=settings.font||0;
 }
 function changeFont(v){settings.font=parseInt(v);saveSettings();applySettings()}
 function applyRadius(v){settings.radius=parseInt(v);document.getElementById('radiusLabel').textContent=v+'px';saveSettings();applySettings()}
@@ -136,232 +130,191 @@ function closeSettings(){document.getElementById('settingsOverlay').classList.re
 function closeSettingsOnBg(e){if(e.target.id==='settingsOverlay')closeSettings()}
 
 function startBg(effect){
-  const el=document.getElementById('themeBg');
-  if(bgAnimId)cancelAnimationFrame(bgAnimId);
-  bgAnimId=null;
-  if(!effect){el.classList.remove('active');el.innerHTML='';return}
-  el.classList.add('active');
-  el.innerHTML='';
+const el=document.getElementById('themeBg');
+if(bgAnimId)cancelAnimationFrame(bgAnimId);
+bgAnimId=null;
+if(!effect){el.classList.remove('active');el.innerHTML='';return}
+el.classList.add('active');el.innerHTML='';
 
-  if(effect==='castle')el.innerHTML=castleSVG();
-  else if(effect==='beach')el.innerHTML=beachSVG();
-  else if(effect==='space')el.innerHTML=spaceSVG();
-  else if(effect==='petals')el.innerHTML=petalsSVG();
-  else if(effect==='leaves')el.innerHTML=leavesSVG();
-
-  // حركة خفيفة للأمواج/النجوم/الغيوم فقط
-  if(effect==='castle'||effect==='beach'||effect==='space'||effect==='petals'||effect==='leaves'){
-    animateSvg(effect);
-  }
+if(effect==='castle'){
+el.innerHTML='<div class="bg-img" style="background-image:url(castle.jpg)"></div><canvas id="castFx" style="position:fixed;inset:0;width:100%;height:100%"></canvas>';
+setTimeout(()=>animateCastleFx(),100);
 }
+else if(effect==='beach')el.innerHTML=beachSVG();
+else if(effect==='space')el.innerHTML=spaceSVG();
+else if(effect==='petals')el.innerHTML=petalsSVG();
+else if(effect==='leaves')el.innerHTML=leavesSVG();
+
+if(effect!=='castle')animateSvg(effect);
+}
+
+function animateCastleFx(){
+const cv=document.getElementById('castFx');if(!cv)return;
+const ctx=cv.getContext('2d');
+function resize(){cv.width=window.innerWidth;cv.height=window.innerHeight}
+resize();window.addEventListener('resize',resize);
+const particles=[];
+for(let i=0;i<40;i++)particles.push({x:Math.random()*cv.width,y:Math.random()*cv.height,r:Math.random()*1.5+0.5,vx:(Math.random()-0.5)*0.3,vy:-Math.random()*0.3-0.1,a:Math.random()*0.5+0.3,tw:Math.random()*Math.PI*2});
+function anim(){
+const t=Date.now()/1000;
+ctx.clearRect(0,0,cv.width,cv.height);
+particles.forEach(p=>{
+p.x+=p.vx;p.y+=p.vy;p.tw+=0.05;
+if(p.y<-10){p.y=cv.height+10;p.x=Math.random()*cv.width}
+if(p.x<-10)p.x=cv.width+10;if(p.x>cv.width+10)p.x=-10;
+const a=p.a*(0.5+0.5*Math.sin(p.tw));
+ctx.fillStyle='rgba(245,230,200,'+a+')';
+ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();
+});
+bgAnimId=requestAnimationFrame(anim);
+}
+anim();
+}
+
 function animateSvg(effect){
-  const el=document.getElementById('themeBg');
-  if(!el)return;
-  const t=Date.now()/1000;
-  if(effect==='castle'){
-    const clouds=el.querySelectorAll('.cloud');
-    clouds.forEach((c,i)=>{c.setAttribute('transform','translate('+((t*8+i*200)%1400)+','+Math.sin(t+i)*3+')')});
-    const boats=el.querySelectorAll('.boat');
-    boats.forEach((b,i)=>{b.setAttribute('transform','translate('+(Math.sin(t*0.5+i)*8)+','+(Math.sin(t*2+i)*2)+')')});
-    const flames=el.querySelectorAll('.flame');
-    flames.forEach((f,i)=>{const s=0.8+0.2*Math.sin(t*4+i);f.setAttribute('transform','scale('+s+')')});
-  }
-  if(effect==='beach'){
-    const waves=el.querySelectorAll('.wave');
-    waves.forEach((w,i)=>{w.setAttribute('transform','translate('+(Math.sin(t+i)*15)+','+(Math.sin(t*1.5+i)*4)+')')});
-    const clouds=el.querySelectorAll('.cloud');
-    clouds.forEach((c,i)=>{c.setAttribute('transform','translate('+((t*6+i*300)%1400)+',0)')});
-  }
-  if(effect==='space'){
-    const stars=el.querySelectorAll('.twinkle');
-    stars.forEach((s,i)=>{const o=0.4+0.6*Math.abs(Math.sin(t*1.5+i));s.setAttribute('opacity',o)});
-    const sh=el.querySelector('.shooting');
-    if(sh){const p=(t*0.6)%4;if(p<1){sh.setAttribute('opacity',1-p);sh.setAttribute('transform','translate('+(p*300)+','+(p*180)+')')}else sh.setAttribute('opacity',0)}
-  }
-  if(effect==='petals'||effect==='leaves'){
-    const items=el.querySelectorAll('.item');
-    items.forEach((it,i)=>{const x=Math.sin(t*0.5+i)*10;const y=Math.sin(t*0.8+i*2)*8;it.setAttribute('transform','translate('+x+','+y+')')});
-  }
-  bgAnimId=requestAnimationFrame(()=>animateSvg(effect));
+const el=document.getElementById('themeBg');if(!el)return;
+const t=Date.now()/1000;
+if(effect==='beach'){
+const waves=el.querySelectorAll('.wave');
+waves.forEach((w,i)=>{w.setAttribute('transform','translate('+(Math.sin(t+i)*15)+','+(Math.sin(t*1.5+i)*4)+')')});
+const clouds=el.querySelectorAll('.cloud');
+clouds.forEach((c,i)=>{c.setAttribute('transform','translate('+((t*6+i*300)%1400)+',0)')});
 }
-
-function castleSVG(){
-  return `<svg viewBox="0 0 1400 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <radialGradient id="moon"><stop offset="0%" stop-color="#FFF5E0"/><stop offset="100%" stop-color="#D4C9A8"/></radialGradient>
-    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0A1420"/><stop offset="50%" stop-color="#1A2840"/><stop offset="100%" stop-color="#2A3A5A"/></linearGradient>
-    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0A1A2A"/><stop offset="100%" stop-color="#050F1A"/></linearGradient>
-    <linearGradient id="rock" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5A4A3A"/><stop offset="50%" stop-color="#3A2A1A"/><stop offset="100%" stop-color="#1A1208"/></linearGradient>
-    <linearGradient id="tower" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#3A3A4A"/><stop offset="50%" stop-color="#4A4A5A"/><stop offset="100%" stop-color="#2A2A3A"/></linearGradient>
-    <radialGradient id="glow"><stop offset="0%" stop-color="#FFC850" stop-opacity="0.6"/><stop offset="100%" stop-color="#FFC850" stop-opacity="0"/></radialGradient>
-  </defs>
-  <rect width="1400" height="540" fill="url(#sky)"/>
-  <circle cx="280" cy="170" r="60" fill="url(#moon)"/>
-  <circle cx="280" cy="170" r="120" fill="url(#glow)" opacity="0.5"/>
-  <g class="cloud" opacity="0.4" fill="#5A6A8A"><ellipse cx="200" cy="150" rx="120" ry="40"/><ellipse cx="260" cy="130" rx="80" ry="30"/><ellipse cx="150" cy="160" rx="70" ry="25"/></g>
-  <g class="cloud" opacity="0.3" fill="#4A5A7A"><ellipse cx="900" cy="200" rx="140" ry="45"/><ellipse cx="980" cy="180" rx="90" ry="35"/><ellipse cx="820" cy="210" rx="80" ry="30"/></g>
-  <rect y="540" width="1400" height="360" fill="url(#sea)"/>
-  <g opacity="0.3"><ellipse cx="280" cy="580" rx="80" ry="4" fill="#F5E6C8"/><ellipse cx="290" cy="610" rx="60" ry="3" fill="#F5E6C8"/><ellipse cx="270" cy="640" rx="40" ry="2" fill="#F5E6C8"/></g>
-  <path d="M 0 540 L 200 420 L 350 480 L 500 380 L 650 450 L 800 400 L 950 470 L 1100 430 L 1250 490 L 1400 540 Z" fill="#1A2A40"/>
-  <path d="M 500 750 Q 480 620 600 560 Q 700 520 850 530 Q 1000 540 1050 620 Q 1080 750 1000 800 L 550 800 Z" fill="url(#rock)"/>
-  <g fill="url(#tower)">
-    <rect x="650" y="330" width="80" height="220"/>
-    <rect x="730" y="380" width="60" height="170"/>
-    <rect x="560" y="420" width="50" height="130"/>
-    <rect x="820" y="380" width="65" height="170"/>
-    <rect x="890" y="440" width="45" height="110"/>
-    <rect x="700" y="270" width="30" height="60"/>
-    <rect x="580" y="380" width="25" height="40"/>
-  </g>
-  <path d="M 610 330 L 690 220 L 770 330 Z" fill="#1A1A2A"/>
-  <path d="M 560 420 L 585 350 L 610 420 Z" fill="#1A1A2A"/>
-  <path d="M 820 380 L 852 300 L 885 380 Z" fill="#1A1A2A"/>
-  <path d="M 890 440 L 912 390 L 935 440 Z" fill="#1A1A2A"/>
-  <rect x="688" y="200" width="4" height="30" fill="#D4AF37"/>
-  <g fill="#FFD060" opacity="0.9">
-    <rect x="670" y="380" width="10" height="18"/><rect x="670" y="420" width="10" height="18"/><rect x="670" y="460" width="10" height="18"/>
-    <rect x="720" y="400" width="10" height="16"/><rect x="720" y="440" width="10" height="16"/>
-    <rect x="580" y="450" width="8" height="14"/><rect x="580" y="480" width="8" height="14"/>
-    <rect x="840" y="420" width="10" height="16"/><rect x="840" y="460" width="10" height="16"/>
-    <rect x="905" y="470" width="8" height="12"/>
-  </g>
-  <g><line x1="770" y1="550" x2="1050" y2="600" stroke="#3A3A4A" stroke-width="10"/><line x1="770" y1="560" x2="1050" y2="610" stroke="#2A2A3A" stroke-width="4"/>
-  <path d="M 790 560 Q 810 620 830 610" stroke="#2A2A3A" stroke-width="4" fill="none"/>
-  <path d="M 870 575 Q 890 630 910 620" stroke="#2A2A3A" stroke-width="4" fill="none"/>
-  <path d="M 950 590 Q 970 640 990 630" stroke="#2A2A3A" stroke-width="4" fill="none"/>
-  <line x1="830" y1="610" x2="830" y2="700" stroke="#2A2A3A" stroke-width="5"/>
-  <line x1="910" y1="620" x2="910" y2="710" stroke="#2A2A3A" stroke-width="5"/>
-  <line x1="990" y1="630" x2="990" y2="720" stroke="#2A2A3A" stroke-width="5"/></g>
-  <g class="boat"><path d="M 550 780 L 620 780 L 610 800 L 560 800 Z" fill="#2A1A0A"/><circle cx="585" cy="770" r="4" fill="#FFE080"/><circle cx="585" cy="770" r="20" fill="url(#glow)" opacity="0.6"/></g>
-  <g class="boat"><path d="M 350 820 L 420 820 L 410 840 L 360 840 Z" fill="#2A1A0A"/><circle cx="385" cy="810" r="4" fill="#FFE080"/><circle cx="385" cy="810" r="20" fill="url(#glow)" opacity="0.6"/></g>
-  </svg>`;
+if(effect==='space'){
+const stars=el.querySelectorAll('.twinkle');
+stars.forEach((s,i)=>{const o=0.4+0.6*Math.abs(Math.sin(t*1.5+i));s.setAttribute('opacity',o)});
+}
+if(effect==='petals'||effect==='leaves'){
+const items=el.querySelectorAll('.item');
+items.forEach((it,i)=>{const x=Math.sin(t*0.5+i)*10;const y=Math.sin(t*0.8+i*2)*8;it.setAttribute('transform','translate('+x+','+y+')')});
+}
+bgAnimId=requestAnimationFrame(()=>animateSvg(effect));
 }
 
 function beachSVG(){
-  return `<svg viewBox="0 0 1400 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <linearGradient id="bsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4A90D0"/><stop offset="50%" stop-color="#87CEEB"/><stop offset="100%" stop-color="#FFE4B5"/></linearGradient>
-    <linearGradient id="bsea" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#00B4D8"/><stop offset="50%" stop-color="#48CAE4"/><stop offset="100%" stop-color="#90E0EF"/></linearGradient>
-    <linearGradient id="sand" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#F5E8D0"/><stop offset="100%" stop-color="#E4D0A8"/></linearGradient>
-    <radialGradient id="bsun"><stop offset="0%" stop-color="#FFF5C0"/><stop offset="100%" stop-color="#FFD700"/></radialGradient>
-  </defs>
-  <rect width="1400" height="500" fill="url(#bsky)"/>
-  <circle cx="1100" cy="200" r="60" fill="url(#bsun)"/>
-  <circle cx="1100" cy="200" r="140" fill="#FFD700" opacity="0.2"/>
-  <g class="cloud" opacity="0.85" fill="#FFF"><ellipse cx="300" cy="180" rx="80" ry="30"/><ellipse cx="350" cy="165" rx="55" ry="22"/><ellipse cx="260" cy="190" rx="55" ry="20"/></g>
-  <g class="cloud" opacity="0.7" fill="#FFF"><ellipse cx="700" cy="140" rx="70" ry="25"/><ellipse cx="745" cy="125" rx="45" ry="18"/><ellipse cx="660" cy="150" rx="45" ry="18"/></g>
-  <rect y="500" width="1400" height="400" fill="url(#bsea)"/>
-  <g opacity="0.4"><ellipse cx="1100" cy="540" rx="80" ry="5" fill="#FFE080"/><ellipse cx="1120" cy="580" rx="60" ry="4" fill="#FFE080"/><ellipse cx="1080" cy="620" rx="40" ry="3" fill="#FFE080"/></g>
-  <g class="wave"><path d="M 0 660 Q 175 640 350 660 T 700 660 T 1050 660 T 1400 660 L 1400 700 L 0 700 Z" fill="#FFF" opacity="0.6"/></g>
-  <g class="wave"><path d="M 0 700 Q 175 680 350 700 T 700 700 T 1050 700 T 1400 700 L 1400 760 L 0 760 Z" fill="#FFF" opacity="0.8"/></g>
-  <path d="M 0 900 L 0 760 Q 300 730 600 760 T 1400 780 L 1400 900 Z" fill="url(#sand)"/>
-  <g transform="translate(200,0)">
-    <path d="M 0 760 Q -10 600 -30 480" stroke="#8B6F47" stroke-width="18" fill="none" stroke-linecap="round"/>
-    <g stroke="#8B6F47" stroke-width="2" opacity="0.5"><line x1="-8" y1="720" x2="8" y2="720"/><line x1="-12" y1="660" x2="4" y2="660"/><line x1="-16" y1="600" x2="0" y2="600"/><line x1="-20" y1="540" x2="-4" y2="540"/></g>
-    <g stroke="#2A6B2A" stroke-width="5" fill="none" stroke-linecap="round">
-      <path d="M -30 480 Q -130 430 -200 460"/>
-      <path d="M -30 480 Q -100 380 -160 340"/>
-      <path d="M -30 480 Q 30 380 100 350"/>
-      <path d="M -30 480 Q 80 430 160 470"/>
-      <path d="M -30 480 Q -80 480 -150 520"/>
-      <path d="M -30 480 Q 40 490 100 530"/>
-    </g>
-    <g fill="#5A3A1A"><circle cx="-25" cy="490" r="8"/><circle cx="-35" cy="500" r="8"/><circle cx="-15" cy="500" r="8"/></g>
-  </g>
-  <g transform="translate(1150,0)">
-    <path d="M 0 760 Q 10 600 30 480" stroke="#8B6F47" stroke-width="18" fill="none" stroke-linecap="round"/>
-    <g stroke="#8B6F47" stroke-width="2" opacity="0.5"><line x1="-8" y1="720" x2="8" y2="720"/><line x1="-4" y1="660" x2="12" y2="660"/><line x1="0" y1="600" x2="16" y2="600"/><line x1="4" y1="540" x2="20" y2="540"/></g>
-    <g stroke="#2A6B2A" stroke-width="5" fill="none" stroke-linecap="round">
-      <path d="M 30 480 Q 130 430 200 460"/>
-      <path d="M 30 480 Q 100 380 160 340"/>
-      <path d="M 30 480 Q -30 380 -100 350"/>
-      <path d="M 30 480 Q -80 430 -160 470"/>
-      <path d="M 30 480 Q 80 480 150 520"/>
-      <path d="M 30 480 Q -40 490 -100 530"/>
-    </g>
-    <g fill="#5A3A1A"><circle cx="25" cy="490" r="8"/><circle cx="35" cy="500" r="8"/><circle cx="15" cy="500" r="8"/></g>
-  </g>
-  </svg>`;
+return `<svg viewBox="0 0 1400 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="bsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4A90D0"/><stop offset="50%" stop-color="#87CEEB"/><stop offset="100%" stop-color="#FFE4B5"/></linearGradient>
+<linearGradient id="bsea" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#00B4D8"/><stop offset="50%" stop-color="#48CAE4"/><stop offset="100%" stop-color="#90E0EF"/></linearGradient>
+<linearGradient id="sand" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#F5E8D0"/><stop offset="100%" stop-color="#E4D0A8"/></linearGradient>
+<radialGradient id="bsun"><stop offset="0%" stop-color="#FFF5C0"/><stop offset="100%" stop-color="#FFD700"/></radialGradient>
+</defs>
+<rect width="1400" height="500" fill="url(#bsky)"/>
+<circle cx="1100" cy="200" r="60" fill="url(#bsun)"/>
+<circle cx="1100" cy="200" r="140" fill="#FFD700" opacity="0.2"/>
+<g class="cloud" opacity="0.85" fill="#FFF"><ellipse cx="300" cy="180" rx="80" ry="30"/><ellipse cx="350" cy="165" rx="55" ry="22"/><ellipse cx="260" cy="190" rx="55" ry="20"/></g>
+<g class="cloud" opacity="0.7" fill="#FFF"><ellipse cx="700" cy="140" rx="70" ry="25"/><ellipse cx="745" cy="125" rx="45" ry="18"/><ellipse cx="660" cy="150" rx="45" ry="18"/></g>
+<rect y="500" width="1400" height="400" fill="url(#bsea)"/>
+<g opacity="0.4"><ellipse cx="1100" cy="540" rx="80" ry="5" fill="#FFE080"/><ellipse cx="1120" cy="580" rx="60" ry="4" fill="#FFE080"/><ellipse cx="1080" cy="620" rx="40" ry="3" fill="#FFE080"/></g>
+<g class="wave"><path d="M 0 660 Q 175 640 350 660 T 700 660 T 1050 660 T 1400 660 L 1400 700 L 0 700 Z" fill="#FFF" opacity="0.6"/></g>
+<g class="wave"><path d="M 0 700 Q 175 680 350 700 T 700 700 T 1050 700 T 1400 700 L 1400 760 L 0 760 Z" fill="#FFF" opacity="0.8"/></g>
+<path d="M 0 900 L 0 760 Q 300 730 600 760 T 1400 780 L 1400 900 Z" fill="url(#sand)"/>
+<g transform="translate(200,0)">
+<path d="M 0 760 Q -10 600 -30 480" stroke="#8B6F47" stroke-width="18" fill="none" stroke-linecap="round"/>
+<g stroke="#8B6F47" stroke-width="2" opacity="0.5"><line x1="-8" y1="720" x2="8" y2="720"/><line x1="-12" y1="660" x2="4" y2="660"/><line x1="-16" y1="600" x2="0" y2="600"/><line x1="-20" y1="540" x2="-4" y2="540"/></g>
+<g stroke="#2A6B2A" stroke-width="5" fill="none" stroke-linecap="round">
+<path d="M -30 480 Q -130 430 -200 460"/>
+<path d="M -30 480 Q -100 380 -160 340"/>
+<path d="M -30 480 Q 30 380 100 350"/>
+<path d="M -30 480 Q 80 430 160 470"/>
+<path d="M -30 480 Q -80 480 -150 520"/>
+<path d="M -30 480 Q 40 490 100 530"/>
+</g>
+<g fill="#5A3A1A"><circle cx="-25" cy="490" r="8"/><circle cx="-35" cy="500" r="8"/><circle cx="-15" cy="500" r="8"/></g>
+</g>
+<g transform="translate(1150,0)">
+<path d="M 0 760 Q 10 600 30 480" stroke="#8B6F47" stroke-width="18" fill="none" stroke-linecap="round"/>
+<g stroke="#8B6F47" stroke-width="2" opacity="0.5"><line x1="-8" y1="720" x2="8" y2="720"/><line x1="-4" y1="660" x2="12" y2="660"/><line x1="0" y1="600" x2="16" y2="600"/><line x1="4" y1="540" x2="20" y2="540"/></g>
+<g stroke="#2A6B2A" stroke-width="5" fill="none" stroke-linecap="round">
+<path d="M 30 480 Q 130 430 200 460"/>
+<path d="M 30 480 Q 100 380 160 340"/>
+<path d="M 30 480 Q -30 380 -100 350"/>
+<path d="M 30 480 Q -80 430 -160 470"/>
+<path d="M 30 480 Q 80 480 150 520"/>
+<path d="M 30 480 Q -40 490 -100 530"/>
+</g>
+<g fill="#5A3A1A"><circle cx="25" cy="490" r="8"/><circle cx="35" cy="500" r="8"/><circle cx="15" cy="500" r="8"/></g>
+</g>
+</svg>`;
 }
 
 function spaceSVG(){
-  let stars='';
-  for(let i=0;i<300;i++){
-    const x=(i*73.7)%1400,y=(i*137.5)%900,r=Math.random()*1.5+0.4;
-    stars+=`<circle class="twinkle" cx="${x}" cy="${y}" r="${r}" fill="#E8F0FF" opacity="${Math.random()*0.6+0.3}"/>`;
-  }
-  return `<svg viewBox="0 0 1400 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <radialGradient id="galaxy"><stop offset="0%" stop-color="#8BA3E8" stop-opacity="0.3"/><stop offset="50%" stop-color="#E8A0C0" stop-opacity="0.15"/><stop offset="100%" stop-color="#0A0E2A" stop-opacity="0"/></radialGradient>
-    <radialGradient id="p1"><stop offset="0%" stop-color="#B8C8FF"/><stop offset="100%" stop-color="#4A6AB8"/></radialGradient>
-    <radialGradient id="p2"><stop offset="0%" stop-color="#FFC8E0"/><stop offset="100%" stop-color="#C858A8"/></radialGradient>
-    <radialGradient id="p3"><stop offset="0%" stop-color="#FFE080"/><stop offset="100%" stop-color="#D4A030"/></radialGradient>
-  </defs>
-  <rect width="1400" height="900" fill="#0A0E2A"/>
-  <circle cx="400" cy="350" r="600" fill="url(#galaxy)"/>
-  ${stars}
-  <circle class="shooting" cx="200" cy="100" r="3" fill="#FFF" opacity="0"/>
-  <g><circle cx="1150" cy="200" r="55" fill="url(#p1)"/><ellipse cx="1150" cy="200" rx="100" ry="22" fill="none" stroke="#D4B896" stroke-width="4" opacity="0.7" transform="rotate(-18 1150 200)"/></g>
-  <g><circle cx="250" cy="600" r="40" fill="url(#p2)"/></g>
-  <g><circle cx="700" cy="140" r="22" fill="url(#p3)"/></g>
-  <g><circle cx="950" cy="720" r="30" fill="#A88498"/></g>
-  <g><circle cx="350" cy="280" r="15" fill="#6B8EA3"/></g>
-  </svg>`;
+let stars='';
+for(let i=0;i<300;i++){
+const x=(i*73.7)%1400,y=(i*137.5)%900,r=Math.random()*1.5+0.4;
+stars+=`<circle class="twinkle" cx="${x}" cy="${y}" r="${r}" fill="#E8F0FF" opacity="${Math.random()*0.6+0.3}"/>`;
+}
+return `<svg viewBox="0 0 1400 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<radialGradient id="galaxy"><stop offset="0%" stop-color="#8BA3E8" stop-opacity="0.3"/><stop offset="50%" stop-color="#E8A0C0" stop-opacity="0.15"/><stop offset="100%" stop-color="#0A0E2A" stop-opacity="0"/></radialGradient>
+<radialGradient id="p1"><stop offset="0%" stop-color="#B8C8FF"/><stop offset="100%" stop-color="#4A6AB8"/></radialGradient>
+<radialGradient id="p2"><stop offset="0%" stop-color="#FFC8E0"/><stop offset="100%" stop-color="#C858A8"/></radialGradient>
+<radialGradient id="p3"><stop offset="0%" stop-color="#FFE080"/><stop offset="100%" stop-color="#D4A030"/></radialGradient>
+</defs>
+<rect width="1400" height="900" fill="#0A0E2A"/>
+<circle cx="400" cy="350" r="600" fill="url(#galaxy)"/>
+${stars}
+<g><circle cx="1150" cy="200" r="55" fill="url(#p1)"/><ellipse cx="1150" cy="200" rx="100" ry="22" fill="none" stroke="#D4B896" stroke-width="4" opacity="0.7" transform="rotate(-18 1150 200)"/></g>
+<g><circle cx="250" cy="600" r="40" fill="url(#p2)"/></g>
+<g><circle cx="700" cy="140" r="22" fill="url(#p3)"/></g>
+<g><circle cx="950" cy="720" r="30" fill="#A88498"/></g>
+<g><circle cx="350" cy="280" r="15" fill="#6B8EA3"/></g>
+</svg>`;
 }
 
 function petalsSVG(){
-  let flowers='';
-  const variants=[0,1,2,3,4];
-  for(let i=0;i<28;i++){
-    const x=(i*73.7)%1400,y=(i*137.5)%900,s=Math.random()*8+12;
-    const v=variants[i%5];
-    flowers+=`<g class="item" transform="translate(${x},${y})">`+roseSVG(s,v)+`</g>`;
-  }
-  return `<svg viewBox="0 0 1400 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <radialGradient id="r1"><stop offset="0%" stop-color="#FFD4E0"/><stop offset="100%" stop-color="#E878A8"/></radialGradient>
-    <radialGradient id="r2"><stop offset="0%" stop-color="#FF9AC0"/><stop offset="100%" stop-color="#C85A88"/></radialGradient>
-    <radialGradient id="r3"><stop offset="0%" stop-color="#FFF"/><stop offset="100%" stop-color="#FFE4EE"/></radialGradient>
-  </defs>
-  <rect width="1400" height="900" fill="#FCE8F0"/>
-  ${flowers}
-  </svg>`;
+let flowers='';
+const variants=[0,1,2,3,4];
+for(let i=0;i<28;i++){
+const x=(i*73.7)%1400,y=(i*137.5)%900,s=Math.random()*8+12;
+const v=variants[i%5];
+flowers+=`<g class="item" transform="translate(${x},${y})">`+roseSVG(s,v)+`</g>`;
+}
+return `<svg viewBox="0 0 1400 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<radialGradient id="r1"><stop offset="0%" stop-color="#FFD4E0"/><stop offset="100%" stop-color="#E878A8"/></radialGradient>
+<radialGradient id="r2"><stop offset="0%" stop-color="#FF9AC0"/><stop offset="100%" stop-color="#C85A88"/></radialGradient>
+<radialGradient id="r3"><stop offset="0%" stop-color="#FFF"/><stop offset="100%" stop-color="#FFE4EE"/></radialGradient>
+</defs>
+<rect width="1400" height="900" fill="#FCE8F0"/>
+${flowers}
+</svg>`;
 }
 function roseSVG(s,v){
-  if(v===0){
-    let p='';
-    for(let i=0;i<5;i++){const a=i*72;
-    p+=`<ellipse cx="0" cy="${-s*0.55}" rx="${s*0.5}" ry="${s*0.85}" fill="url(#r1)" transform="rotate(${a})"/>`}
-    return `<g>${p}<circle r="${s*0.32}" fill="#F4C430"/><circle r="${s*0.12}" fill="#E878A8"/></g>`;
-  }
-  if(v===1){
-    let p='';
-    for(let l=2;l>=0;l--){const r=s*0.3*(l+1);for(let i=0;i<5;i++){const a=i*72+l*17;p+=`<ellipse cx="0" cy="${-r*0.6}" rx="${r*0.5}" ry="${r*0.85}" fill="url(#r2)" transform="rotate(${a})"/>`}}
-    return `<g>${p}<circle r="${s*0.28}" fill="#FFE4EE"/></g>`;
-  }
-  if(v===2){
-    let p='';
-    for(let i=0;i<6;i++){const a=i*60;p+=`<path d="M0 0 Q -${s*0.3} -${s*0.5} 0 -${s} Q ${s*0.3} -${s*0.5} 0 0" fill="url(#r1)" transform="rotate(${a})"/>`}
-    return `<g>${p}<circle r="${s*0.2}" fill="#F4C430"/></g>`;
-  }
-  if(v===3){
-    let p='';
-    for(let i=0;i<5;i++){const a=i*72;p+=`<ellipse cx="0" cy="${-s*0.55}" rx="${s*0.45}" ry="${s*0.75}" fill="url(#r3)" transform="rotate(${a})"/>`}
-    return `<g>${p}<circle r="${s*0.28}" fill="#F4C430"/></g>`;
-  }
-  let p='';
-  for(let i=0;i<7;i++){const a=i*51;p+=`<ellipse cx="0" cy="${-s*0.5}" rx="${s*0.35}" ry="${s*0.65}" fill="url(#r2)" transform="rotate(${a})"/>`}
-  return `<g>${p}<circle r="${s*0.2}" fill="#FFF5E0"/></g>`;
+if(v===0){
+let p='';
+for(let i=0;i<5;i++){const a=i*72;
+p+=`<ellipse cx="0" cy="${-s*0.55}" rx="${s*0.5}" ry="${s*0.85}" fill="url(#r1)" transform="rotate(${a})"/>`}
+return `<g>${p}<circle r="${s*0.32}" fill="#F4C430"/><circle r="${s*0.12}" fill="#E878A8"/></g>`;
+}
+if(v===1){
+let p='';
+for(let l=2;l>=0;l--){const r=s*0.3*(l+1);for(let i=0;i<5;i++){const a=i*72+l*17;p+=`<ellipse cx="0" cy="${-r*0.6}" rx="${r*0.5}" ry="${r*0.85}" fill="url(#r2)" transform="rotate(${a})"/>`}}
+return `<g>${p}<circle r="${s*0.28}" fill="#FFE4EE"/></g>`;
+}
+if(v===2){
+let p='';
+for(let i=0;i<6;i++){const a=i*60;p+=`<path d="M0 0 Q -${s*0.3} -${s*0.5} 0 -${s} Q ${s*0.3} -${s*0.5} 0 0" fill="url(#r1)" transform="rotate(${a})"/>`}
+return `<g>${p}<circle r="${s*0.2}" fill="#F4C430"/></g>`;
+}
+if(v===3){
+let p='';
+for(let i=0;i<5;i++){const a=i*72;p+=`<ellipse cx="0" cy="${-s*0.55}" rx="${s*0.45}" ry="${s*0.75}" fill="url(#r3)" transform="rotate(${a})"/>`}
+return `<g>${p}<circle r="${s*0.28}" fill="#F4C430"/></g>`;
+}
+let p='';
+for(let i=0;i<7;i++){const a=i*51;p+=`<ellipse cx="0" cy="${-s*0.5}" rx="${s*0.35}" ry="${s*0.65}" fill="url(#r2)" transform="rotate(${a})"/>`}
+return `<g>${p}<circle r="${s*0.2}" fill="#FFF5E0"/></g>`;
 }
 
 function leavesSVG(){
-  let items='';
-  for(let i=0;i<30;i++){
-    const x=(i*73.7)%1400,y=(i*137.5)%900,s=Math.random()*8+12;
-    const c=['#C97B7B','#B8935A','#A8B5A0','#8B6F47'][i%4];
-    items+=`<g class="item" transform="translate(${x},${y})"><ellipse rx="${s}" ry="${s*0.4}" fill="${c}" transform="rotate(${i*23})"/></g>`;
-  }
-  return `<svg viewBox="0 0 1400 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><rect width="1400" height="900" fill="#F5E8D8"/>${items}</svg>`;
+let items='';
+for(let i=0;i<30;i++){
+const x=(i*73.7)%1400,y=(i*137.5)%900,s=Math.random()*8+12;
+const c=['#C97B7B','#B8935A','#A8B5A0','#8B6F47'][i%4];
+items+=`<g class="item" transform="translate(${x},${y})"><ellipse rx="${s}" ry="${s*0.4}" fill="${c}" transform="rotate(${i*23})"/></g>`;
+}
+return `<svg viewBox="0 0 1400 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><rect width="1400" height="900" fill="#F5E8D8"/>${items}</svg>`;
 }
 
 function updateGreeting(){const h=new Date().getHours();document.getElementById('greeting').textContent=h<12?'صباح الخير 🌿':h<17?'مساء النور ☀️':'مساء الخير 🌙'}
