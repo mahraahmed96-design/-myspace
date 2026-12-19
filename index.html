@@ -4,80 +4,75 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#F5F0E8">
 <title>مساحتي</title>
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&family=Cairo:wght@400;600;700&family=Amiri:wght@400;700&family=El+Messiri:wght@400;600;700&family=Almarai:wght@400;700&family=Noto+Kufi+Arabic:wght@400;700&family=Noto+Naskh+Arabic:wght@400;700&family=Reem+Kufi:wght@400;700&family=Rakkas&family=Lateef&family=Scheherazade+New:wght@400;700&family=Harmattan:wght@400;700&family=Mada:wght@400;700&family=Changa:wght@400;700&family=Kufam:wght@400;700&family=Markazi+Text:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Lalezar&family=Baloo+Bhaijaan+2:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;700&family=Alexandria:wght@400;700&family=Readex+Pro:wght@400;700&family=Rubik:wght@400;700&family=Blaka&family=Bona+Nova&family=Diwani+Letter&family=Gulzar&family=Jomhuria&family=Katibeh&family=Kavoon&family=Lemonada:wght@400;700&family=Mirza:wght@400;700&family=Qahiri&family=Rabab&family=Vazirmatn:wght@400;700&family=Abhaya+Libre:wght@400;700&family=Nuosu+SIL&family=Oregano&family=Prosto+One&family=Smokum&family=Yatra+One&display=swap" rel="stylesheet">
 <style>
-  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
-  body {
-    font-family: 'Tajawal', sans-serif;
-    background: #F5F0E8;
-    color: #3A3F3C;
-    min-height: 100vh;
-    padding: 20px;
-    padding-bottom: 60px; 
-   
-  }
-  body::before
-    content: '';
-    position: fixed;
-    top: -50%; right: -50%;
-    width: 100%; height: 100%;
-    background: radial-gradient(circle, rgba(107,142,123,0.08) 0%, transparent 70%);
-    pointer-events: none;
-    z-index: 0;
-  }
-  .container { position: relative; z-index: 1; max-width: 900px; margin: 0 auto; }
-  header { text-align: center; padding: 30px 20px 20px; margin-bottom: 20px; }
-  .greeting { font-size: 28px; font-weight: 700; color: #6B8E7B; margin-bottom: 8px; }
-  .date-time { font-size: 15px; color: #8B918D; font-weight: 300; }
-  .quote {
-    margin-top: 20px;
-    padding: 18px 22px;
-    background: rgba(255,255,255,0.6);
-    border-radius: 16px;
-    border-right: 3px solid #C9A96E;
-    font-size: 15px;
-    color: #6B756F;
-    font-style: italic;
-    line-height: 1.8;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    user-select: none;
-  }
-  .quote:active { transform: scale(0.98); background: rgba(255,255,255,0.85); }
-  .quote-hint { display: block; margin-top: 8px; font-size: 11px; color: #A8AEA9; font-style: normal; text-align: left; }
-  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 25px; }
-  .card {
-    background: rgba(255,255,255,0.75);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border-radius: 20px;
-    padding: 24px 18px;
-    text-align: center;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    border: 1px solid rgba(107,142,123,0.12);
-    box-shadow: 0 2px 12px rgba(107,142,123,0.06);
-    text-decoration: none;
-    color: inherit;
-    display: block;
-  }
-  .card:active { transform: scale(0.96); background: rgba(255,255,255,0.95); }
-  .card-icon { font-size: 36px; margin-bottom: 10px; display: block; }
-  .card-title { font-size: 16px; font-weight: 600; color: #4A554E; margin-bottom: 4px; }
-  .card-desc { font-size: 12px; color: #8B918D; font-weight: 300; }
-  .card:nth-child(1) { border-top: 3px solid #6B8E7B; }
-  .card:nth-child(2) { border-top: 3px solid #8BA3B8; }
-  .card:nth-child(3) { border-top: 3px solid #C9A96E; }
-  .card:nth-child(4) { border-top: 3px solid #A8B5A0; }
-  .card:nth-child(5) { border-top: 3px solid #B8A3C9; }
-  .card:nth-child(6) { border-top: 3px solid #C9A9A3; }
-  .card:nth-child(7) { border-top: 3px solid #D4B896; }
-  .card:nth-child(8) { border-top: 3px solid #C4A8B8; }
-  footer { text-align: center; margin-top: 40px; font-size: 12px; color: #A8AEA9; font-weight: 300; }
-  @media (min-width: 600px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  :root{--bg:#F5F0E8;--bg2:#FFFFFF;--text:#3A3F3C;--text2:#6B756F;--text3:#8B918D;--primary:#6B8E7B;--accent:#C9A96E;--card:rgba(255,255,255,0.75);--border:rgba(107,142,123,0.12);--font:'Tajawal',sans-serif;--radius:20px}
+  body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:100vh;padding:20px;padding-bottom:60px;transition:background 0.4s ease,color 0.4s ease}
+  body::before{content:'';position:fixed;top:-50%;right:-50%;width:100%;height:100%;background:radial-gradient(circle,color-mix(in srgb,var(--primary) 8%,transparent) 0%,transparent 70%);pointer-events:none;z-index:0}
+  .container{position:relative;z-index:1;max-width:900px;margin:0 auto}
+  header{text-align:center;padding:30px 20px 20px;margin-bottom:20px}
+  .greeting{font-size:28px;font-weight:700;color:var(--primary);margin-bottom:8px}
+  .date-time{font-size:15px;color:var(--text3);font-weight:300}
+  .quote{margin-top:20px;padding:18px 22px;background:var(--card);border-radius:16px;border-right:3px solid var(--accent);font-size:15px;color:var(--text2);font-style:italic;line-height:1.8;cursor:pointer;transition:all 0.3s ease;user-select:none}
+  .quote:active{transform:scale(0.98)}
+  .quote-hint{display:block;margin-top:8px;font-size:11px;color:var(--text3);font-style:normal;text-align:left}
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:25px}
+  .card{background:var(--card);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:var(--radius);padding:24px 18px;text-align:center;cursor:pointer;transition:all 0.3s ease;border:1px solid var(--border);box-shadow:0 2px 12px rgba(0,0,0,0.04);text-decoration:none;color:inherit;display:block}
+  .card:active{transform:scale(0.96)}
+  .card-icon{font-size:36px;margin-bottom:10px;display:block}
+  .card-title{font-size:16px;font-weight:600;color:var(--text);margin-bottom:4px}
+  .card-desc{font-size:12px;color:var(--text3);font-weight:300}
+  .card:nth-child(1){border-top:3px solid var(--primary)}
+  .card:nth-child(2){border-top:3px solid var(--accent)}
+  footer{text-align:center;margin-top:40px;font-size:12px;color:var(--text3);font-weight:300}
+  @media(min-width:600px){.grid{grid-template-columns:repeat(3,1fr)}}
+  .settings-btn{position:fixed;bottom:25px;left:25px;width:54px;height:54px;border-radius:50%;background:var(--primary);color:white;border:none;font-size:24px;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,0.2);z-index:100;display:flex;align-items:center;justify-content:center;transition:transform 0.2s}
+  .settings-btn:active{transform:scale(0.92)}
+  .settings-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.5);display:none;z-index:200;backdrop-filter:blur(4px)}
+  .settings-overlay.show{display:block}
+  .settings-panel{position:fixed;top:0;left:0;bottom:0;width:360px;max-width:88%;background:var(--bg2);padding:20px;overflow-y:auto;transform:translateX(-100%);transition:transform 0.3s ease;z-index:201}
+  .settings-overlay.show .settings-panel{transform:translateX(0)}
+  .settings-title{font-size:20px;font-weight:700;color:var(--primary);margin-bottom:20px;display:flex;justify-content:space-between;align-items:center}
+  .settings-close{background:none;border:none;font-size:22px;color:var(--text2);cursor:pointer;font-family:inherit}
+  .settings-section{margin-bottom:24px}
+  .settings-section-title{font-size:14px;font-weight:700;color:var(--text2);margin-bottom:10px}
+  .theme-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .theme-btn{padding:12px 6px;border-radius:12px;border:2px solid transparent;cursor:pointer;font-family:inherit;font-size:11px;font-weight:600;text-align:center;color:white;transition:all 0.2s}
+  .theme-btn.active{border-color:var(--primary);transform:scale(1.05);box-shadow:0 4px 12px rgba(0,0,0,0.15)}
+  .theme-btn .emoji{display:block;font-size:20px;margin-bottom:4px}
+  .font-select{width:100%;padding:14px 16px;border:2px solid var(--border);border-radius:12px;background:var(--bg);color:var(--text);font-family:inherit;font-size:15px;cursor:pointer;outline:none}
+  .font-select:focus{border-color:var(--primary)}
+  .font-preview{margin-top:10px;padding:14px;background:var(--card);border-radius:12px;text-align:center;font-size:18px;color:var(--text);border:1px solid var(--border)}
+  .color-btn-open{width:100%;padding:14px;border:2px solid var(--border);border-radius:12px;background:var(--card);cursor:pointer;font-family:inherit;font-size:14px;color:var(--text);display:flex;align-items:center;justify-content:space-between}
+  .color-preview{width:28px;height:28px;border-radius:8px;border:2px solid var(--border)}
+  .settings-input{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:10px;font-family:inherit;font-size:14px;color:var(--text);background:var(--bg);outline:none;margin-bottom:10px}
+  .reset-btn{width:100%;padding:12px;border:none;border-radius:12px;background:rgba(201,123,123,0.15);color:#C97B7B;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer}
+  .color-picker-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.6);display:none;align-items:center;justify-content:center;z-index:300;backdrop-filter:blur(4px)}
+  .color-picker-overlay.show{display:flex}
+  .color-picker-panel{background:#fff;border-radius:16px;padding:20px;width:320px;max-width:90%;box-shadow:0 20px 60px rgba(0,0,0,0.3);color:#333}
+  .cp-tabs{display:flex;gap:4px;margin-bottom:16px;border-bottom:1px solid #eee}
+  .cp-tab{flex:1;padding:10px;border:none;background:none;font-family:inherit;font-size:13px;font-weight:600;color:#666;cursor:pointer;border-bottom:2px solid transparent}
+  .cp-tab.active{color:#333;border-bottom-color:#4A90E2}
+  .cp-saturation{position:relative;width:100%;aspect-ratio:1.4;border-radius:8px;margin-bottom:14px;cursor:crosshair;overflow:hidden}
+  .cp-saturation-canvas{width:100%;height:100%;display:block}
+  .cp-sat-dot{position:absolute;width:16px;height:16px;border:3px solid white;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 1px rgba(0,0,0,0.3);pointer-events:none}
+  .cp-hue{position:relative;width:100%;height:20px;border-radius:10px;margin-bottom:14px;cursor:pointer;background:linear-gradient(90deg,#ff0000,#ffff00,#00ff00,#00ffff,#0000ff,#ff00ff,#ff0000)}
+  .cp-hue-dot{position:absolute;top:50%;width:16px;height:16px;border:3px solid white;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 1px rgba(0,0,0,0.3);pointer-events:none}
+  .cp-preview{display:flex;align-items:center;gap:10px;margin-bottom:14px;padding:10px;background:#f5f5f5;border-radius:10px}
+  .cp-preview-swatch{width:40px;height:40px;border-radius:10px;border:2px solid #ddd}
+  .cp-preview-text{font-size:13px;font-family:monospace;color:#333}
+  .cp-inputs{display:flex;gap:6px;margin-bottom:12px}
+  .cp-input-wrap{flex:1}
+  .cp-input-label{font-size:10px;color:#888;text-align:center;display:block;margin-bottom:2px}
+  .cp-input{width:100%;padding:8px 4px;border:2px solid #e0e0e0;border-radius:6px;font-family:inherit;font-size:13px;font-weight:600;text-align:center;color:#333;outline:none}
+  .cp-input:focus{border-color:#4A90E2}
+  .cp-actions{display:flex;gap:8px}
+  .cp-action{flex:1;padding:11px;border:none;border-radius:10px;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer}
+  .cp-cancel{background:#f0f0f0;color:#666}
+  .cp-ok{background:#4A90E2;color:white}
 </style>
 </head>
 <body>
@@ -91,45 +86,410 @@
     </div>
   </header>
   <div class="grid">
-    <a href="habits.html" class="card">
-      <span class="card-icon">🌱</span>
-      <div class="card-title">عاداتي</div>
-      <div class="card-desc">دينية · صحية · شخصية</div>
-    </a>
-    <a href="planner.html" class="card">
-      <span class="card-icon">📅</span>
-      <div class="card-title">منظمي</div>
-      <div class="card-desc">يوم · أسبوع · شهر · سنة</div>
-    </a>
-    <a href="journal.html" class="card">
-      <span class="card-icon">📖</span>
-      <div class="card-title">يومياتي</div>
-      <div class="card-desc">جورنالينج ومشاعر</div>
-    </a>
-    <a href="assistant.html" class="card">
-      <span class="card-icon">🤖</span>
-      <div class="card-title">مساعدي الذكي</div>
-      <div class="card-desc">رتّب أفكارك ومهامك</div>
-    </a>
-    <a href="goals.html" class="card">
-      <span class="card-icon">🎯</span>
-      <div class="card-title">أهدافي</div>
-      <div class="card-desc">أحلامي وخطواتي</div>
-    </a>
-    <a href="finance.html" class="card">
-      <span class="card-icon">💰</span>
-      <div class="card-title">ماليتي</div>
-      <div class="card-desc">مصاريف · دخل · أهداف</div>
-    </a>
-    <a href="selfcare.html" class="card">
-      <span class="card-icon">🌸</span>
-      <div class="card-title">عنايتي بنفسي</div>
-      <div class="card-desc">روتين · مزاج · طاقة</div>
-    </a>
+    <a href="habits.html" class="card"><span class="card-icon">🌱</span><div class="card-title">عاداتي</div><div class="card-desc">دينية · صحية · شخصية</div></a>
+    <a href="planner.html" class="card"><span class="card-icon">📅</span><div class="card-title">منظمي</div><div class="card-desc">يوم · أسبوع · شهر · سنة</div></a>
+    <a href="journal.html" class="card"><span class="card-icon">📖</span><div class="card-title">يومياتي</div><div class="card-desc">جورنالينج ومشاعر</div></a>
+    <a href="assistant.html" class="card"><span class="card-icon">🤖</span><div class="card-title">مساعدي الذكي</div><div class="card-desc">رتّب أفكارك ومهامك</div></a>
+    <a href="goals.html" class="card"><span class="card-icon">🎯</span><div class="card-title">أهدافي</div><div class="card-desc">أحلامي وخطواتي</div></a>
+    <a href="finance.html" class="card"><span class="card-icon">💰</span><div class="card-title">ماليتي</div><div class="card-desc">مصاريف · دخل · أهداف</div></a>
+    <a href="selfcare.html" class="card"><span class="card-icon">🌸</span><div class="card-title">عنايتي بنفسي</div><div class="card-desc">روتين · مزاج · طاقة</div></a>
   </div>
   <footer>مساحتي · مساحة هادئة لنموك 🌿</footer>
 </div>
+
+<button class="settings-btn" onclick="openSettings()">🎨</button>
+
+<div class="settings-overlay" id="settingsOverlay" onclick="closeSettingsOnBg(event)">
+  <div class="settings-panel" onclick="event.stopPropagation()">
+    <div class="settings-title"><span>🎨 تخصيص</span><button class="settings-close" onclick="closeSettings()">✕</button></div>
+    <div class="settings-section"><div class="settings-section-title">🎨 الثيم</div><div class="theme-grid" id="themeGrid"></div></div>
+    <div class="settings-section">
+      <div class="settings-section-title">✍️ الخط</div>
+      <select class="font-select" id="fontSelect" onchange="changeFont(this.value)"></select>
+      <div class="font-preview" id="fontPreview">مساحتي · تجربة الخط</div>
+    </div>
+    <div class="settings-section">
+      <div class="settings-section-title">🎨 لون الأساسي</div>
+      <button class="color-btn-open" onclick="openColorPicker('primary')"><span>اختر لون الأساسي</span><span class="color-preview" id="primaryPreview"></span></button>
+    </div>
+    <div class="settings-section">
+      <div class="settings-section-title">🎨 لون الإضاءة</div>
+      <button class="color-btn-open" onclick="openColorPicker('accent')"><span>اختر لون الإضاءة</span><span class="color-preview" id="accentPreview"></span></button>
+    </div>
+    <div class="settings-section">
+      <div class="settings-section-title">📏 حجم الحواف</div>
+      <input type="range" min="0" max="30" value="20" class="settings-input" id="radiusRange" oninput="applyRadius(this.value)">
+      <div style="font-size:12px;color:var(--text3);text-align:center;" id="radiusLabel">20px</div>
+    </div>
+    <div class="settings-section"><button class="reset-btn" onclick="resetSettings()">🔄 إعادة الافتراضي</button></div>
+  </div>
+</div>
+
+<div class="color-picker-overlay" id="colorPickerOverlay">
+  <div class="color-picker-panel">
+    <div class="cp-tabs">
+      <button class="cp-tab active" id="cpTabBg">Background</button>
+      <button class="cp-tab" id="cpTabText">Text</button>
+    </div>
+    <div class="cp-saturation" id="cpSaturation">
+      <canvas class="cp-saturation-canvas" id="cpSatCanvas" width="280" height="200"></canvas>
+      <div class="cp-sat-dot" id="cpSatDot"></div>
+    </div>
+    <div class="cp-hue" id="cpHue"><div class="cp-hue-dot" id="cpHueDot"></div></div>
+    <div class="cp-preview"><div class="cp-preview-swatch" id="cpPreviewSwatch"></div><div class="cp-preview-text" id="cpPreviewText">#6B8E7B</div></div>
+    <div class="cp-inputs">
+      <div class="cp-input-wrap"><span class="cp-input-label">Hex</span><input class="cp-input" id="cpHex" maxlength="7"></div>
+      <div class="cp-input-wrap"><span class="cp-input-label">R</span><input class="cp-input" id="cpR" type="number" min="0" max="255"></div>
+      <div class="cp-input-wrap"><span class="cp-input-label">G</span><input class="cp-input" id="cpG" type="number" min="0" max="255"></div>
+      <div class="cp-input-wrap"><span class="cp-input-label">B</span><input class="cp-input" id="cpB" type="number" min="0" max="255"></div>
+    </div>
+    <div class="cp-actions">
+      <button class="cp-action cp-cancel" onclick="closeColorPicker()">إلغاء</button>
+      <button class="cp-action cp-ok" onclick="applyPickedColor()">حفظ</button>
+    </div>
+  </div>
+</div>
 <script>
+  const THEMES = [
+    { name: 'الافتراضي', emoji: '🌿', bg: '#F5F0E8', bg2: '#FFFFFF', text: '#3A3F3C', text2: '#6B756F', text3: '#8B918D', primary: '#6B8E7B', accent: '#C9A96E' },
+    { name: 'ليلي', emoji: '🌙', bg: '#1A1A1A', bg2: '#2A2A2A', text: '#F0F0F0', text2: '#B0B0B0', text3: '#808080', primary: '#8BA3B8', accent: '#C9A96E' },
+    { name: 'وردي', emoji: '🌸', bg: '#FCE8F0', bg2: '#FFF0F8', text: '#5A3A4A', text2: '#8B6A7A', text3: '#A88A98', primary: '#E8A0C0', accent: '#C9A96E' },
+    { name: 'أزرق', emoji: '🌊', bg: '#E8F0F6', bg2: '#F5FAFF', text: '#3A4A5A', text2: '#6B7A8A', text3: '#8B9AA8', primary: '#6B8EA3', accent: '#C9A96E' },
+    { name: 'أخضر', emoji: '🍃', bg: '#E8F0E8', bg2: '#F0F8F0', text: '#3A4A3A', text2: '#6B7A6B', text3: '#8B9A8B', primary: '#6B8E7B', accent: '#C9A96E' },
+    { name: 'أمريكا', emoji: '🇺🇸', bg: '#F0F0F5', bg2: '#FFFFFF', text: '#2A2A4A', text2: '#6B6B8B', text3: '#8B8BA8', primary: '#C97B7B', accent: '#8BA3B8' },
+    { name: 'فكتوري', emoji: '🔮', bg: '#F5E8F0', bg2: '#FFFFFF', text: '#4A3A5A', text2: '#7A6A8A', text3: '#9A8AA8', primary: '#B8A3C9', accent: '#E8A0C0' },
+    { name: 'خريفي', emoji: '🍂', bg: '#F5E8D8', bg2: '#FFF5EA', text: '#4A3A2A', text2: '#8B6A4A', text3: '#A88A5A', primary: '#C9A96E', accent: '#B8935A' },
+    { name: 'ذهبي', emoji: '✨', bg: '#F5F0E0', bg2: '#FFFFFF', text: '#3A3A2A', text2: '#6B6A4A', text3: '#8B8A6A', primary: '#C9A96E', accent: '#B8935A' }
+  ];
+
+  const FONTS = [
+    { name: 'Tajawal', font: "'Tajawal', sans-serif", label: 'تجوال' },
+    { name: 'Cairo', font: "'Cairo', sans-serif", label: 'القاهرة' },
+    { name: 'Amiri', font: "'Amiri', serif", label: 'أميري' },
+    { name: 'El Messiri', font: "'El Messiri', sans-serif", label: 'المسيري' },
+    { name: 'Almarai', font: "'Almarai', sans-serif", label: 'المراعي' },
+    { name: 'Noto Kufi Arabic', font: "'Noto Kufi Arabic', sans-serif", label: 'كوفي' },
+    { name: 'Noto Naskh Arabic', font: "'Noto Naskh Arabic', serif", label: 'نسخ' },
+    { name: 'Reem Kufi', font: "'Reem Kufi', sans-serif", label: 'ريم كوفي' },
+    { name: 'Rakkas', font: "'Rakkas', cursive", label: 'رقاص' },
+    { name: 'Lateef', font: "'Lateef', serif", label: 'لطيف' },
+    { name: 'Scheherazade New', font: "'Scheherazade New', serif", label: 'شهرزاد' },
+    { name: 'Harmattan', font: "'Harmattan', sans-serif", label: 'هرمتان' },
+    { name: 'Mada', font: "'Mada', sans-serif", label: 'مدى' },
+    { name: 'Changa', font: "'Changa', sans-serif", label: 'شنغا' },
+    { name: 'Kufam', font: "'Kufam', sans-serif", label: 'كوفم' },
+    { name: 'Markazi Text', font: "'Markazi Text', serif", label: 'مركزي' },
+    { name: 'Aref Ruqaa', font: "'Aref Ruqaa', cursive", label: 'عارف رقعة' },
+    { name: 'Lalezar', font: "'Lalezar', cursive", label: 'لاله زار' },
+    { name: 'Baloo Bhaijaan 2', font: "'Baloo Bhaijaan 2', cursive", label: 'بالو' },
+    { name: 'IBM Plex Sans Arabic', font: "'IBM Plex Sans Arabic', sans-serif", label: 'IBM بلكس' },
+    { name: 'Alexandria', font: "'Alexandria', sans-serif", label: 'الإسكندرية' },
+    { name: 'Readex Pro', font: "'Readex Pro', sans-serif", label: 'ريادكس' },
+    { name: 'Rubik', font: "'Rubik', sans-serif", label: 'روبيك' },
+    { name: 'Blaka', font: "'Blaka', cursive", label: 'بلكا' },
+    { name: 'Bona Nova', font: "'Bona Nova', serif", label: 'بونا نوفا' },
+    { name: 'Diwani Letter', font: "'Diwani Letter', cursive", label: 'ديواني' },
+    { name: 'Gulzar', font: "'Gulzar', serif", label: 'جولزار' },
+    { name: 'Jomhuria', font: "'Jomhuria', serif", label: 'جمهورية' },
+    { name: 'Katibeh', font: "'Katibeh', cursive", label: 'كاتبة' },
+    { name: 'Kavoon', font: "'Kavoon', cursive", label: 'كافون' },
+    { name: 'Lemonada', font: "'Lemonada', cursive", label: 'ليموندا' },
+    { name: 'Mirza', font: "'Mirza', serif", label: 'ميرزا' },
+    { name: 'Qahiri', font: "'Qahiri', cursive", label: 'قاهري' },
+    { name: 'Rabab', font: "'Rabab', serif", label: 'رباب' },
+    { name: 'Vazirmatn', font: "'Vazirmatn', sans-serif", label: 'فازير' },
+    { name: 'Abhaya Libre', font: "'Abhaya Libre', serif", label: 'أبايا' },
+    { name: 'Nuosu SIL', font: "'Nuosu SIL', serif", label: 'نوسو' },
+    { name: 'Oregano', font: "'Oregano', cursive", label: 'أوريغانو' },
+    { name: 'Prosto One', font: "'Prosto One', cursive", label: 'بروستو' },
+    { name: 'Smokum', font: "'Smokum', serif", label: 'سموكم' },
+    { name: 'Yatra One', font: "'Yatra One', cursive", label: 'ياترا' }
+  ];
+
+  let settings = {};
+  try { settings = JSON.parse(localStorage.getItem('appSettings') || '{}'); } catch(e) { settings = {}; }
+  let currentColorKey = null;
+  let cpColor = { h: 140, s: 30, v: 50 };
+
+  function saveSettings() { localStorage.setItem('appSettings', JSON.stringify(settings)); }
+
+  function applySettings() {
+    const root = document.documentElement;
+    if (settings.theme !== undefined && THEMES[settings.theme]) {
+      const t = THEMES[settings.theme];
+      root.style.setProperty('--bg', t.bg);
+      root.style.setProperty('--bg2', t.bg2);
+      root.style.setProperty('--text', t.text);
+      root.style.setProperty('--text2', t.text2);
+      root.style.setProperty('--text3', t.text3);
+      root.style.setProperty('--primary', t.primary);
+      root.style.setProperty('--accent', t.accent);
+      document.querySelector('meta[name="theme-color"]').setAttribute('content', t.bg);
+    }
+    if (settings.primary) root.style.setProperty('--primary', settings.primary);
+    if (settings.accent) root.style.setProperty('--accent', settings.accent);
+    if (settings.font !== undefined && FONTS[settings.font]) {
+      root.style.setProperty('--font', FONTS[settings.font].font);
+    }
+    if (settings.radius !== undefined) {
+      root.style.setProperty('--radius', settings.radius + 'px');
+    }
+    updateColorPreviews();
+  }
+
+  function updateColorPreviews() {
+    const root = getComputedStyle(document.documentElement);
+    const p = document.getElementById('primaryPreview');
+    const a = document.getElementById('accentPreview');
+    if (p) p.style.background = settings.primary || root.getPropertyValue('--primary').trim();
+    if (a) a.style.background = settings.accent || root.getPropertyValue('--accent').trim();
+  }
+
+  function buildThemeGrid() {
+    const g = document.getElementById('themeGrid');
+    g.innerHTML = '';
+    THEMES.forEach((t, i) => {
+      const btn = document.createElement('button');
+      btn.className = 'theme-btn' + (settings.theme === i ? ' active' : '');
+      btn.style.background = 'linear-gradient(135deg, ' + t.bg + ', ' + t.primary + ')';
+      btn.innerHTML = '<span class="emoji">' + t.emoji + '</span>' + t.name;
+      btn.onclick = () => { settings.theme = i; settings.primary = null; settings.accent = null; saveSettings(); applySettings(); buildThemeGrid(); };
+      g.appendChild(btn);
+    });
+  }
+
+  function buildFontSelect() {
+    const sel = document.getElementById('fontSelect');
+    sel.innerHTML = '';
+    FONTS.forEach((f, i) => {
+      const opt = document.createElement('option');
+      opt.value = i;
+      opt.textContent = f.label + ' — ' + f.name;
+      opt.style.fontFamily = f.font;
+      sel.appendChild(opt);
+    });
+    if (settings.font !== undefined && FONTS[settings.font]) {
+      sel.value = settings.font;
+      document.getElementById('fontPreview').style.fontFamily = FONTS[settings.font].font;
+    } else {
+      sel.value = 0;
+      document.getElementById('fontPreview').style.fontFamily = FONTS[0].font;
+    }
+  }
+
+  function changeFont(val) {
+    const i = parseInt(val);
+    settings.font = i;
+    document.getElementById('fontPreview').style.fontFamily = FONTS[i].font;
+    saveSettings();
+    applySettings();
+  }
+
+  function applyRadius(v) {
+    settings.radius = parseInt(v);
+    document.getElementById('radiusLabel').textContent = v + 'px';
+    saveSettings();
+    applySettings();
+  }
+
+  function resetSettings() {
+    if (!confirm('تأكيد إعادة الإعدادات الافتراضية؟')) return;
+    settings = {};
+    saveSettings();
+    location.reload();
+  }
+
+  function openSettings() {
+    buildThemeGrid();
+    buildFontSelect();
+    document.getElementById('radiusRange').value = settings.radius || 20;
+    document.getElementById('radiusLabel').textContent = (settings.radius || 20) + 'px';
+    updateColorPreviews();
+    document.getElementById('settingsOverlay').classList.add('show');
+  }
+  function closeSettings() { document.getElementById('settingsOverlay').classList.remove('show'); }
+  function closeSettingsOnBg(e) { if (e.target.id === 'settingsOverlay') closeSettings(); }
+
+  function hsvToRgb(h, s, v) {
+    s /= 100; v /= 100;
+    const c = v * s;
+    const x = c * (1 - Math.abs((h / 60) % 2 - 1));
+    const m = v - c;
+    let r, g, b;
+    if (h < 60) { r = c; g = x; b = 0; }
+    else if (h < 120) { r = x; g = c; b = 0; }
+    else if (h < 180) { r = 0; g = c; b = x; }
+    else if (h < 240) { r = 0; g = x; b = c; }
+    else if (h < 300) { r = x; g = 0; b = c; }
+    else { r = c; g = 0; b = x; }
+    return { r: Math.round((r + m) * 255), g: Math.round((g + m) * 255), b: Math.round((b + m) * 255) };
+  }
+
+  function rgbToHex(r, g, b) {
+    return '#' + [r, g, b].map(x => Math.round(x).toString(16).padStart(2, '0')).join('').toUpperCase();
+  }
+
+  function hexToRgb(hex) {
+    hex = hex.replace('#', '');
+    if (hex.length === 3) hex = hex.split('').map(c => c + c).join('');
+    return { r: parseInt(hex.substr(0, 2), 16), g: parseInt(hex.substr(2, 2), 16), b: parseInt(hex.substr(4, 2), 16) };
+  }
+
+  function rgbToHsv(r, g, b) {
+    r /= 255; g /= 255; b /= 255;
+    const max = Math.max(r, g, b), min = Math.min(r, g, b);
+    const d = max - min;
+    let h;
+    if (d === 0) h = 0;
+    else if (max === r) h = ((g - b) / d) % 6;
+    else if (max === g) h = ((b - r) / d) + 2;
+    else h = ((r - g) / d) + 4;
+    h = h * 60;
+    if (h < 0) h += 360;
+    const s = max === 0 ? 0 : (d / max) * 100;
+    const v = max * 100;
+    return { h: h, s: s, v: v };
+  }
+
+  function drawColorCanvas() {
+    const canvas = document.getElementById('cpSatCanvas');
+    const ctx = canvas.getContext('2d');
+    const W = canvas.width, H = canvas.height;
+
+    const c = hsvToRgb(cpColor.h, 100, 100);
+    ctx.fillStyle = 'rgb(' + c.r + ',' + c.g + ',' + c.b + ')';
+    ctx.fillRect(0, 0, W, H);
+
+    const gradWhite = ctx.createLinearGradient(0, 0, W, 0);
+    gradWhite.addColorStop(0, 'rgba(255,255,255,1)');
+    gradWhite.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = gradWhite;
+    ctx.fillRect(0, 0, W, H);
+
+    const gradBlack = ctx.createLinearGradient(0, 0, 0, H);
+    gradBlack.addColorStop(0, 'rgba(0,0,0,0)');
+    gradBlack.addColorStop(1, 'rgba(0,0,0,1)');
+    ctx.fillStyle = gradBlack;
+    ctx.fillRect(0, 0, W, H);
+
+    const dotX = (cpColor.s / 100) * W;
+    const dotY = (1 - cpColor.v / 100) * H;
+    document.getElementById('cpSatDot').style.left = dotX + 'px';
+    document.getElementById('cpSatDot').style.top = dotY + 'px';
+
+    document.getElementById('cpHueDot').style.left = (cpColor.h / 360 * 100) + '%';
+
+    const rgb = hsvToRgb(cpColor.h, cpColor.s, cpColor.v);
+    const hex = rgbToHex(rgb.r, rgb.g, rgb.b);
+    document.getElementById('cpPreviewSwatch').style.background = hex;
+    document.getElementById('cpPreviewText').textContent = hex;
+    document.getElementById('cpHex').value = hex;
+    document.getElementById('cpR').value = rgb.r;
+    document.getElementById('cpG').value = rgb.g;
+    document.getElementById('cpB').value = rgb.b;
+  }
+
+  function openColorPicker(key) {
+    currentColorKey = key;
+    const root = getComputedStyle(document.documentElement);
+    let currentHex = settings[key] || root.getPropertyValue('--' + key).trim() || '#6B8E7B';
+    const rgb = hexToRgb(currentHex);
+    cpColor = rgbToHsv(rgb.r, rgb.g, rgb.b);
+    drawColorCanvas();
+    document.getElementById('colorPickerOverlay').classList.add('show');
+  }
+
+  function closeColorPicker() {
+    document.getElementById('colorPickerOverlay').classList.remove('show');
+    currentColorKey = null;
+  }
+
+  function applyPickedColor() {
+    if (!currentColorKey) return;
+    const hex = document.getElementById('cpHex').value.trim();
+    if (!/^#?[0-9a-fA-F]{6}$/.test(hex)) { alert('اكتبي كود لون صحيح مثل #6B8E7B'); return; }
+    const finalHex = hex.startsWith('#') ? hex : '#' + hex;
+    settings[currentColorKey] = finalHex.toUpperCase();
+    saveSettings();
+    applySettings();
+    closeColorPicker();
+  }
+
+  function setupColorPickerEvents() {
+    const satEl = document.getElementById('cpSaturation');
+    const hueEl = document.getElementById('cpHue');
+
+    function handleSat(e) {
+      e.preventDefault();
+      const rect = satEl.getBoundingClientRect();
+      const t = e.touches ? e.touches[0] : e;
+      let x = (t.clientX - rect.left) / rect.width;
+      let y = (t.clientY - rect.top) / rect.height;
+      x = Math.max(0, Math.min(1, x));
+      y = Math.max(0, Math.min(1, y));
+      cpColor.s = x * 100;
+      cpColor.v = (1 - y) * 100;
+      drawColorCanvas();
+    }
+
+    function handleHue(e) {
+      e.preventDefault();
+      const rect = hueEl.getBoundingClientRect();
+      const t = e.touches ? e.touches[0] : e;
+      let x = (t.clientX - rect.left) / rect.width;
+      x = Math.max(0, Math.min(1, x));
+      cpColor.h = x * 360;
+      drawColorCanvas();
+    }
+
+    let satDragging = false;
+    satEl.addEventListener('mousedown', function(e){ satDragging = true; handleSat(e); });
+    document.addEventListener('mousemove', function(e){ if (satDragging) handleSat(e); });
+    document.addEventListener('mouseup', function(){ satDragging = false; });
+    satEl.addEventListener('touchstart', function(e){ satDragging = true; handleSat(e); }, {passive:false});
+    document.addEventListener('touchmove', function(e){ if (satDragging) handleSat(e); }, {passive:false});
+    document.addEventListener('touchend', function(){ satDragging = false; });
+
+    let hueDragging = false;
+    hueEl.addEventListener('mousedown', function(e){ hueDragging = true; handleHue(e); });
+    document.addEventListener('mousemove', function(e){ if (hueDragging) handleHue(e); });
+    document.addEventListener('mouseup', function(){ hueDragging = false; });
+    hueEl.addEventListener('touchstart', function(e){ hueDragging = true; handleHue(e); }, {passive:false});
+    document.addEventListener('touchmove', function(e){ if (hueDragging) handleHue(e); }, {passive:false});
+    document.addEventListener('touchend', function(){ hueDragging = false; });
+
+    document.getElementById('cpHex').addEventListener('input', function(e){
+      let hex = e.target.value.trim();
+      if (/^#[0-9a-fA-F]{6}$/.test(hex)) {
+        const rgb = hexToRgb(hex);
+        cpColor = rgbToHsv(rgb.r, rgb.g, rgb.b);
+        drawColorCanvas();
+      }
+    });
+
+    ['cpR', 'cpG', 'cpB'].forEach(function(id){
+      document.getElementById(id).addEventListener('input', function(){
+        const r = parseInt(document.getElementById('cpR').value) || 0;
+        const g = parseInt(document.getElementById('cpG').value) || 0;
+        const b = parseInt(document.getElementById('cpB').value) || 0;
+        cpColor = rgbToHsv(r, g, b);
+        drawColorCanvas();
+      });
+    });
+
+    document.getElementById('cpTabBg').onclick = function(){
+      document.getElementById('cpTabBg').classList.add('active');
+      document.getElementById('cpTabText').classList.remove('active');
+    };
+    document.getElementById('cpTabText').onclick = function(){
+      document.getElementById('cpTabText').classList.add('active');
+      document.getElementById('cpTabBg').classList.remove('active');
+    };
+  }
+
+  setupColorPickerEvents();
+  applySettings();
+
   function updateGreeting() {
     const hour = new Date().getHours();
     let greeting;
@@ -138,8 +498,10 @@
     else greeting = 'مساء الخير 🌙';
     document.getElementById('greeting').textContent = greeting;
   }
+
   const arabicDays = ['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
   const arabicMonths = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+
   function updateDateTime() {
     const now = new Date();
     const day = arabicDays[now.getDay()];
@@ -150,8 +512,9 @@
     const minutes = String(now.getMinutes()).padStart(2, '0');
     const period = hours >= 12 ? 'م' : 'ص';
     hours = hours % 12 || 12;
-    document.getElementById('dateTime').textContent = `${day}، ${date} ${month} ${year} · ${hours}:${minutes} ${period}`;
+    document.getElementById('dateTime').textContent = day + '، ' + date + ' ' + month + ' ' + year + ' · ' + hours + ':' + minutes + ' ' + period;
   }
+
   const quotes = [
     '﴿وَمَن يَتَّقِ اللَّهَ يَجْعَل لَّهُ مَخْرَجًا﴾ 🌿',
     '﴿إِنَّ مَعَ الْعُسْرِ يُسْرًا﴾ ✨',
@@ -193,6 +556,7 @@
     'خفف عن نفسك، فالدنيا لا تحتاج كل هذا الثقل 🕊️',
     'أنت تستحق الهدوء 🌙'
   ];
+
   let currentQuoteIndex = -1;
   function randomQuote() {
     let newIndex;
@@ -207,6 +571,7 @@
     currentQuoteIndex = dayOfYear % quotes.length;
     document.getElementById('quoteText').textContent = quotes[currentQuoteIndex];
   }
+
   updateGreeting();
   updateDateTime();
   dailyQuote();
