@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="theme-color" content="#1A0E2A">
 <title>مساحتي</title>
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&family=Cairo:wght@400;600;700&family=Amiri:wght@400;700&family=El+Messiri:wght@400;600;700&family=Almarai:wght@400;700&family=Noto+Kufi+Arabic:wght@400;700&family=Reem+Kufi:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Lalezar&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--bg:#F5F0E8;--bg2:#FFF;--text:#3A3F3C;--text2:#6B756F;--text3:#8B918D;--primary:#6B8E7B;--accent:#C9A96E;--card:rgba(255,255,255,0.75);--border:rgba(107,142,123,0.12);--font:'Tajawal',sans-serif;--radius:20px}
@@ -89,7 +89,17 @@ const THEMES=[
 {name:'وردي',emoji:'🌸',bg:'#FCE8F0',bg2:'#FFF0F8',text:'#5A3A4A',text2:'#8B6A7A',text3:'#A88A98',primary:'#E8A0C0',accent:'#C9A96E',bgEffect:'petals'},
 {name:'أخضر',emoji:'🍃',bg:'#E8F0E8',bg2:'#F0F8F0',text:'#3A4A3A',text2:'#6B7A6B',text3:'#8B9A8B',primary:'#6B8E7B',accent:'#C9A96E',bgEffect:'leaves'}
 ];
-const FONTS=[{name:'Tajawal',font:"'Tajawal',sans-serif",label:'تجوال'}];
+const FONTS=[
+{name:'Tajawal',font:"'Tajawal',sans-serif",label:'تجوال'},
+{name:'Cairo',font:"'Cairo',sans-serif",label:'القاهرة'},
+{name:'Amiri',font:"'Amiri',serif",label:'أميري'},
+{name:'El Messiri',font:"'El Messiri',sans-serif",label:'المسيري'},
+{name:'Almarai',font:"'Almarai',sans-serif",label:'المراعي'},
+{name:'Noto Kufi Arabic',font:"'Noto Kufi Arabic',sans-serif",label:'كوفي'},
+{name:'Reem Kufi',font:"'Reem Kufi',sans-serif",label:'ريم كوفي'},
+{name:'Aref Ruqaa',font:"'Aref Ruqaa',cursive",label:'عارف رقعة'},
+{name:'Lalezar',font:"'Lalezar',cursive",label:'لاله زار'}
+];
 let settings={};try{settings=JSON.parse(localStorage.getItem('appSettings')||'{}')}catch(e){settings={}}
 let bgAnimId;
 
@@ -104,6 +114,7 @@ root.style.setProperty('--text3',t.text3);root.style.setProperty('--primary',t.p
 root.style.setProperty('--accent',t.accent);
 startBg(t.bgEffect);
 } else startBg(null);
+if(settings.font!==undefined&&FONTS[settings.font])root.style.setProperty('--font',FONTS[settings.font].font);
 if(settings.radius!==undefined)root.style.setProperty('--radius',settings.radius+'px');
 }
 function buildThemeGrid(){
@@ -119,10 +130,11 @@ g.appendChild(b);
 }
 function buildFontSelect(){
 const s=document.getElementById('fontSelect');s.innerHTML='';
-FONTS.forEach((f,i)=>{const o=document.createElement('option');o.value=i;o.textContent=f.label;s.appendChild(o)});
+FONTS.forEach((f,i)=>{const o=document.createElement('option');o.value=i;o.textContent=f.label+' — '+f.name;s.appendChild(o)});
 s.value=settings.font||0;
+document.getElementById('fontPreview').style.fontFamily=FONTS[settings.font||0].font;
 }
-function changeFont(v){settings.font=parseInt(v);saveSettings();applySettings()}
+function changeFont(v){settings.font=parseInt(v);document.getElementById('fontPreview').style.fontFamily=FONTS[parseInt(v)].font;saveSettings();applySettings()}
 function applyRadius(v){settings.radius=parseInt(v);document.getElementById('radiusLabel').textContent=v+'px';saveSettings();applySettings()}
 function resetSettings(){if(confirm('إعادة الافتراضي؟')){settings={};saveSettings();location.reload()}}
 function openSettings(){buildThemeGrid();buildFontSelect();document.getElementById('radiusRange').value=settings.radius||20;document.getElementById('radiusLabel').textContent=(settings.radius||20)+'px';document.getElementById('settingsOverlay').classList.add('show')}
