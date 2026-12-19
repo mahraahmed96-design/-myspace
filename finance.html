@@ -27,7 +27,7 @@
   .summary-card.income{border-top:4px solid #6B8E7B}
   .summary-card.expense{border-top:4px solid #C97B7B}
   .summary-card.obligation{border-top:4px solid #8BA3B8}
-  .summary-card.net{border-top:4px solid #B8935A;grid-column:span 2}
+  .summary-card.net{border-top:4px solid #B8935A}
   .summary-label{font-size:12px;color:#8B918D;margin-bottom:6px;font-weight:500}
   .summary-amount{font-size:18px;font-weight:700;color:#4A554E}
   .summary-card.income .summary-amount{color:#6B8E7B}
@@ -119,7 +119,8 @@
       <label class="modal-label">الوصف</label>
       <input type="text" class="modal-input" id="txDesc" placeholder="قهوة الصباح">
       <div id="catSection">
-        <label class="modal-label">التصنيف</label>
+        <label class="modal-label">التصنيف (اكتبي أو اختاري)</label>
+        <input type="text" class="modal-input" id="catCustom" placeholder="مثلاً: هدايا">
         <div class="category-select" id="categorySelect"></div>
       </div>
       <label class="modal-label">التاريخ</label>
@@ -170,7 +171,7 @@ function navigate(delta){currentMonth.setMonth(currentMonth.getMonth()+delta);re
 function getSalary(mk){if(salaries[mk])return salaries[mk];const keys=Object.keys(salaries).filter(k=>k<mk).sort();if(keys.length>0)return salaries[keys[keys.length-1]];return 0}
 function render(){const c=document.getElementById('viewContent');if(currentView==='overview')rOverview(c);else if(currentView==='income')rIncome(c);else if(currentView==='obligations')rObligations(c);else if(currentView==='goals')rGoals(c);else if(currentView==='expenses')rExpenses(c)}
 
-function rOverview(c){
+ function rOverview(c){
   const mk=monthKey(currentMonth);
   const salary=getSalary(mk);
   const oblTotal=obligations.reduce((s,o)=>s+Number(o.amount||0),0);
@@ -201,7 +202,6 @@ function rOverview(c){
   }
   c.innerHTML=h;
 }
-
 function rIncome(c){
   const mk=monthKey(currentMonth);
   const salary=getSalary(mk);
@@ -216,7 +216,6 @@ function rIncome(c){
   c.innerHTML=h;
 }
 function saveSalary(){const mk=monthKey(currentMonth);const val=parseFloat(document.getElementById('salaryEdit').value);if(isNaN(val)||val<0){showToast('أدخلي مبلغ صحيح');return}salaries[mk]=val;save();showToast('✓ تم حفظ الراتب');render()}
-
 function rObligations(c){
   let h=`<div class="obligations-section"><div class="section-title">📌 التزاماتي الشهرية</div>`;
   if(obligations.length===0){h+=`<div class="empty-state"><span class="empty-state-icon">📌</span>ما فيه التزامات بعد</div>`}
@@ -224,7 +223,6 @@ function rObligations(c){
   h+=`<button class="add-obl-btn" onclick="openObligationModal()">➕ إضافة التزام</button></div>`;
   c.innerHTML=h;
 }
-
 function rGoals(c){
   let h=`<div class="goals-section"><div class="section-title">🎯 أهدافي المالية</div>`;
   if(goals.length===0){h+=`<div class="empty-state"><span class="empty-state-icon">🎯</span>ما فيه أهداف بعد</div>`}
@@ -236,7 +234,6 @@ function rGoals(c){
   h+=`<button class="add-goal-btn" onclick="openGoalModal()">➕ هدف جديد</button></div>`;
   c.innerHTML=h;
 }
-
 function rExpenses(c){
   const mk=monthKey(currentMonth);
   const list=transactions.filter(t=>t.type==='expense'&&t.date.startsWith(mk)).sort((a,b)=>b.date.localeCompare(a.date));
@@ -247,7 +244,6 @@ function rExpenses(c){
     h+='</div>'}
   c.innerHTML=h;
 }
-
 function openAddModal(){if(currentView==='obligations'){openObligationModal();return}if(currentView==='expenses'){openTxModal();return}}
 function openTxModal(){
   currentModalType='expense';
@@ -257,6 +253,7 @@ function openTxModal(){
   document.getElementById('txAmount').value='';
   document.getElementById('txDesc').value='';
   document.getElementById('txDesc').placeholder='قهوة الصباح';
+  document.getElementById('catCustom').value='';
   document.getElementById('txDate').value=dateKey(new Date());
   selectedCategory=EXPENSE_CATEGORIES[0].id;
   renderCategorySelect();
@@ -306,7 +303,7 @@ function renderCategorySelect(){
     const btn=document.createElement('button');
     btn.className='cat-opt'+(selectedCategory===c.id?' selected':'');
     btn.textContent=`${c.icon} ${c.id}`;
-    btn.onclick=()=>{selectedCategory=c.id;renderCategorySelect()};
+    btn.onclick=()=>{selectedCategory=c.id;document.getElementById('catCustom').value='';renderCategorySelect()};
     sel.appendChild(btn);
   });
 }
@@ -318,29 +315,34 @@ function addFromModal(){
     const desc=document.getElementById('txDesc').value.trim();
     if(!amount||amount<=0){showToast('أدخلي مبلغ صحيح');return}
     const date=document.getElementById('txDate').value||dateKey(new Date());
-    transactions.push({id:'tx_'+Date.now()+'_'+Math.random().toString(36).substr(2,4),type:'expense',amount,desc:desc||selectedCategory,category:selectedCategory,date});
-    save();closeModal();render();showToast('✓ تمت الإضافة');
-  }else if(currentModalType==='obligation'){
+    const customCat=document.getElementById('catCustom').value.trim();
+    const finalCat=customCat||selectedCategory;
+    transactions.push({id:'tx_'+Date.now()+'_'+Math.random().toString(36).substr(2,4),type:'expense',amount,desc:desc||finalCat,category:finalCat,date});
+    save();closeModal();render();showToast('✓
+  }
+  else if(currentModalType==='obligation'){
     const amount=parseFloat(document.getElementById('txAmount').value);
     const desc=document.getElementById('txDesc').value.trim();
     if(!amount||amount<=0){showToast('أدخلي مبلغ');return}
     if(!desc){showToast('اكتبي اسم الالتزام');return}
     obligations.push({id:'o_'+Date.now()+'_'+Math.random().toString(36).substr(2,4),name:desc,amount});
     save();closeModal();render();showToast('✓ تمت الإضافة');
-  }else if(currentModalType==='goal'){
+  }
+  else if(currentModalType==='goal'){
     const name=document.getElementById('goalName').value.trim();
     const target=parseFloat(document.getElementById('goalTarget').value);
     const saved=parseFloat(document.getElementById('goalSaved').value)||0;
     if(!name||!target||target<=0){showToast('أكملي البيانات');return}
     goals.push({id:'g_'+Date.now()+'_'+Math.random().toString(36).substr(2,4),name,target,saved});
     save();closeModal();render();showToast('✓ تم إنشاء الهدف');
-  }else if(currentModalType==='addtogoal'){
+  }
+  else if(currentModalType==='addtogoal'){
     const amount=parseFloat(document.getElementById('addGoalAmount').value);
     if(!amount||amount<=0){showToast('أدخلي مبلغ');return}
     const goal=goals.find(g=>g.id===addToGoalId);
     if(goal){goal.saved=(goal.saved||0)+amount;save()}
     closeModal();render();showToast('✓ تمت الإضافة');
-     }
+  }
 }
 function deleteTx(id){if(!confirm('تأكيد الحذف؟'))return;transactions=transactions.filter(t=>t.id!==id);save();render();showToast('✓ تم الحذف')}
 function deleteObligation(id){if(!confirm('تأكيد الحذف؟'))return;obligations=obligations.filter(o=>o.id!==id);save();render();showToast('✓ تم الحذف')}
@@ -349,3 +351,4 @@ render();
 </script>
 </body>
 </html>
+                                           
