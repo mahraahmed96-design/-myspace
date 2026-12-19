@@ -3,352 +3,173 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="theme-color" content="#F5F0E8">
 <title>ماليتي 💰</title>
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
 <style>
   *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  body{font-family:'Tajawal',sans-serif;background:#F5F0E8;color:#3A3F3C;min-height:100vh;padding:20px 20px 100px}
+  body{font-family:'Tajawal',sans-serif;background:#F5F0E8;color:#3A3F3C;padding:20px 20px 100px}
   .container{max-width:750px;margin:0 auto}
-  .header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;padding:10px 0}
-  .back-btn{background:rgba(255,255,255,0.75);border:none;border-radius:12px;padding:10px 16px;font-family:inherit;font-size:15px;color:#B8935A;cursor:pointer;text-decoration:none;font-weight:500}
-  .page-title{font-size:22px;font-weight:700;color:#B8935A;text-align:center;flex:1}
-  .spacer{width:70px}
-  .main-tabs{display:flex;gap:4px;background:rgba(255,255,255,0.5);padding:6px;border-radius:16px;margin-bottom:20px;overflow-x:auto;scrollbar-width:none}
-  .main-tabs::-webkit-scrollbar{display:none}
-  .main-tab{flex:1;min-width:76px;padding:10px 6px;border:none;background:transparent;border-radius:12px;font-family:inherit;font-size:11px;font-weight:500;color:#6B756F;cursor:pointer;white-space:nowrap}
-  .main-tab.active{background:#B8935A;color:white;box-shadow:0 2px 8px rgba(184,147,90,0.3)}
-  .month-nav{display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,0.7);border-radius:16px;padding:12px 16px;margin-bottom:16px;border:1px solid rgba(184,147,90,0.15)}
-  .nav-btn{background:rgba(184,147,90,0.1);border:none;border-radius:10px;padding:8px 14px;font-size:16px;color:#B8935A;cursor:pointer;font-family:inherit}
-  .current-date{font-size:15px;font-weight:600;color:#4A554E;text-align:center}
-  .summary-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:16px}
-  .summary-card{background:rgba(255,255,255,0.85);border-radius:16px;padding:16px 12px;text-align:center;border:1px solid rgba(184,147,90,0.12);box-shadow:0 2px 10px rgba(184,147,90,0.06)}
-  .summary-card.income{border-top:4px solid #6B8E7B}
-  .summary-card.expense{border-top:4px solid #C97B7B}
-  .summary-card.obligation{border-top:4px solid #8BA3B8}
-  .summary-card.net{border-top:4px solid #B8935A}
-  .summary-label{font-size:12px;color:#8B918D;margin-bottom:6px;font-weight:500}
-  .summary-amount{font-size:18px;font-weight:700;color:#4A554E}
-  .summary-card.income .summary-amount{color:#6B8E7B}
-  .summary-card.expense .summary-amount{color:#C97B7B}
-  .summary-card.obligation .summary-amount{color:#6B8EA3}
-  .summary-card.net .summary-amount{color:#B8935A;font-size:22px}
-  .summary-currency{font-size:11px;font-weight:400;color:#8B918D}
-  .section-title{font-size:15px;font-weight:700;color:#B8935A;margin-bottom:12px;padding-right:4px;display:flex;align-items:center;gap:8px}
-  .salary-box{background:rgba(255,255,255,0.85);border-radius:18px;padding:18px;margin-bottom:16px;border:1px solid rgba(184,147,90,0.15)}
-  .salary-label{font-size:13px;color:#6B756F;margin-bottom:8px;font-weight:500}
-  .salary-display{font-size:24px;font-weight:700;color:#6B8E7B;margin-bottom:12px;direction:ltr;text-align:center}
-  .salary-input{width:100%;padding:14px;border:2px solid rgba(184,147,90,0.2);border-radius:12px;font-family:inherit;font-size:18px;font-weight:700;color:#6B8E7B;text-align:center;outline:none;margin-bottom:10px;direction:ltr;background:white}
-  .salary-input:focus{border-color:#B8935A}
-  .salary-btn{width:100%;padding:12px;background:#6B8E7B;color:white;border:none;border-radius:12px;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer}
-  .salary-hint{font-size:12px;color:#8B918D;text-align:center;margin-top:8px}
-  .obligations-section,.goals-section{background:rgba(255,255,255,0.85);border-radius:18px;padding:18px;margin-bottom:16px;border:1px solid rgba(184,147,90,0.12)}
-  .obligation-item{background:rgba(139,163,184,0.08);border-radius:12px;padding:12px 14px;margin-bottom:8px;display:flex;align-items:center;gap:12px;border-right:3px solid #8BA3B8}
-  .obligation-info{flex:1}
-  .obligation-name{font-size:14px;font-weight:600;color:#4A554E;margin-bottom:4px}
-  .obligation-amount{font-size:12px;color:#6B8EA3;font-weight:600}
-  .obligation-delete{background:none;border:none;font-size:16px;color:#C4A8B8;cursor:pointer;padding:4px;opacity:0.5;font-family:inherit}
-  .add-obl-btn{width:100%;padding:12px;background:rgba(139,163,184,0.15);border:none;border-radius:12px;font-family:inherit;font-size:13px;color:#6B8EA3;cursor:pointer;font-weight:600;margin-top:8px}
-  .goal-item{background:rgba(184,147,90,0.08);border-radius:12px;padding:14px;margin-bottom:10px}
-  .goal-name{font-size:15px;font-weight:600;color:#4A554E;margin-bottom:6px}
-  .goal-amounts{font-size:12px;color:#8B918D;margin-bottom:8px;font-weight:500}
-  .goal-left{color:#B8935A;font-weight:700;font-size:14px;margin-bottom:8px}
-  .goal-progress-bar{height:8px;background:rgba(184,147,90,0.15);border-radius:10px;overflow:hidden;margin-bottom:10px}
-  .goal-progress-fill{height:100%;background:linear-gradient(90deg,#C9A96E,#B8935A);border-radius:10px;transition:width 0.5s ease}
-  .goal-actions{display:flex;gap:8px}
-  .goal-btn{flex:1;padding:8px 12px;border-radius:10px;border:1px solid rgba(184,147,90,0.2);background:white;font-family:inherit;font-size:12px;color:#B8935A;cursor:pointer;font-weight:600}
-  .goal-btn.primary{background:#B8935A;color:white;border-color:#B8935A}
-  .add-goal-btn{width:100%;padding:12px;background:#B8935A;color:white;border:none;border-radius:12px;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;margin-top:8px}
-  .transactions-list{display:flex;flex-direction:column;gap:10px}
-  .transaction{background:rgba(255,255,255,0.85);border-radius:14px;padding:14px 16px;display:flex;align-items:center;gap:12px;border-right:4px solid #C97B7B;box-shadow:0 2px 8px rgba(184,147,90,0.05)}
-  .transaction.income{border-right-color:#6B8E7B}
-  .transaction-icon{width:42px;height:42px;border-radius:12px;background:rgba(201,123,123,0.15);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
-  .transaction.income .transaction-icon{background:rgba(107,142,123,0.15)}
-  .transaction-info{flex:1}
-  .transaction-title{font-size:15px;font-weight:600;color:#4A554E;margin-bottom:4px}
-  .transaction-meta{font-size:12px;color:#8B918D}
-  .transaction-amount{font-size:16px;font-weight:700;color:#C97B7B;flex-shrink:0}
-  .transaction-delete{background:none;border:none;font-size:16px;color:#C4A8B8;cursor:pointer;padding:4px;opacity:0.5;font-family:inherit}
-  .empty-state{text-align:center;padding:30px 20px;color:#A8AEA9;font-size:14px;line-height:1.8}
-  .empty-state-icon{font-size:44px;margin-bottom:10px;display:block;opacity:0.6}
-  .add-btn{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);background:#B8935A;color:white;border:none;border-radius:50px;padding:16px 28px;font-family:inherit;font-size:16px;font-weight:600;cursor:pointer;box-shadow:0 6px 20px rgba(184,147,90,0.4);display:flex;align-items:center;gap:8px;z-index:100}
-  .modal-overlay{position:fixed;inset:0;background:rgba(58,63,60,0.5);display:none;align-items:flex-end;justify-content:center;z-index:200;backdrop-filter:blur(4px)}
-  .modal-overlay.show{display:flex}
-  .modal{background:#F5F0E8;width:100%;max-width:500px;border-radius:24px 24px 0 0;padding:24px 20px 30px;max-height:85vh;overflow-y:auto}
-  .modal-title{font-size:18px;font-weight:700;color:#B8935A;margin-bottom:16px;text-align:center}
-  .modal-input{width:100%;padding:13px 15px;border:1px solid rgba(184,147,90,0.2);border-radius:12px;background:white;font-family:inherit;font-size:15px;color:#3A3F3C;margin-bottom:12px;outline:none}
-  .modal-input:focus{border-color:#B8935A}
-  .modal-label{font-size:13px;color:#6B756F;margin-bottom:6px;display:block;font-weight:500}
-  .category-select{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
-  .cat-opt{background:rgba(255,255,255,0.8);border:1px solid rgba(184,147,90,0.15);border-radius:10px;padding:8px 12px;font-family:inherit;font-size:13px;color:#6B756F;cursor:pointer;transition:all 0.2s}
-  .cat-opt.selected{background:#B8935A;color:white;border-color:#B8935A}
-  .modal-actions{display:flex;gap:10px;margin-top:8px}
-  .modal-btn{flex:1;padding:13px;border:none;border-radius:12px;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer}
-  .modal-btn.primary{background:#B8935A;color:white}
-  .modal-btn.secondary{background:rgba(184,147,90,0.1);color:#B8935A}
-  .row-2{display:flex;gap:10px}
-  .row-2 > div{flex:1}
-  .toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%) translateY(100px);background:#6B8E7B;color:white;padding:14px 24px;border-radius:50px;font-size:14px;font-weight:600;box-shadow:0 6px 20px rgba(107,142,123,0.4);opacity:0;transition:all 0.3s ease;z-index:300}
-  .toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+  .header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+  .back{background:#fff;border:none;border-radius:12px;padding:10px 16px;font:500 15px 'Tajawal';color:#B8935A;text-decoration:none}
+  .title{font-size:22px;font-weight:700;color:#B8935A;text-align:center;flex:1}
+  .tabs{display:flex;gap:4px;background:rgba(255,255,255,0.5);padding:6px;border-radius:16px;margin-bottom:20px;overflow-x:auto}
+  .tab{flex:1;min-width:74px;padding:10px;border:none;background:transparent;border-radius:12px;font:500 11px 'Tajawal';color:#6B756F;cursor:pointer;white-space:nowrap}
+  .tab.active{background:#B8935A;color:#fff}
+  .board{background:rgba(255,255,255,0.85);border-radius:18px;padding:18px;margin-bottom:16px}
+  .status{display:flex;justify-content:space-between;padding:10px 14px;background:rgba(184,147,90,0.1);border-radius:12px;font:600 13px 'Tajawal';color:#6B5A7B;margin-bottom:16px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+  .card{background:rgba(255,255,255,0.85);border-radius:16px;padding:14px;text-align:center;border-top:4px solid #ccc}
+  .card.inc{border-color:#6B8E7B}.card.obl{border-color:#8BA3B8}.card.exp{border-color:#C97B7B}.card.net{border-color:#B8935A}
+  .card small{font-size:12px;color:#8B918D;display:block;margin-bottom:4px}
+  .card b{font-size:18px}
+  .box{background:#fff;border-radius:14px;padding:16px;margin-bottom:16px}
+  .inp{width:100%;padding:12px;border:1px solid rgba(184,147,90,0.3);border-radius:10px;font:700 16px 'Tajawal';color:#6B8E7B;text-align:center;margin-bottom:10px;direction:ltr;outline:none}
+  .btn{width:100%;padding:14px;background:#B8935A;color:#fff;border:none;border-radius:14px;font:700 15px 'Tajawal';cursor:pointer}
+  .item{background:rgba(184,147,90,0.08);border-radius:12px;padding:12px 14px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .item-info{flex:1}
+  .item-title{font:700 14px 'Tajawal';color:#4A554E;margin-bottom:4px}
+  .item-sub{font-size:12px;color:#8B918D}
+  .item-del{background:none;border:none;font-size:16px;cursor:pointer;opacity:0.6}
+  .bar{height:8px;background:rgba(184,147,90,0.2);border-radius:10px;overflow:hidden;margin-top:6px}
+  .bar div{height:100%;background:#B8935A}
+  .add{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);background:#B8935A;color:#fff;border:none;border-radius:50px;padding:16px 28px;font:700 16px 'Tajawal';cursor:pointer;box-shadow:0 6px 20px rgba(184,147,90,0.4)}
+  .modal{position:fixed;inset:0;background:rgba(0,0,0,0.5);display:none;align-items:flex-end;justify-content:center;z-index:200}
+  .modal.show{display:flex}
+  .modal-content{background:#F5F0E8;width:100%;max-width:500px;border-radius:24px 24px 0 0;padding:24px 20px 30px}
+  .modal-title{font:700 18px 'Tajawal';color:#B8935A;text-align:center;margin-bottom:16px}
+  .modal-input{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;font:400 15px 'Tajawal';margin-bottom:12px}
+  .modal-actions{display:flex;gap:10px;margin-top:10px}
+  .modal-btn{flex:1;padding:12px;border:none;border-radius:10px;font:700 15px 'Tajawal';cursor:pointer}
+  .primary{background:#B8935A;color:#fff}.secondary{background:#eee;color:#666}
+  .toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#6B8E7B;color:#fff;padding:12px 24px;border-radius:30px;font:600 14px 'Tajawal';opacity:0;transition:.3s;z-index:300;pointer-events:none}
+  .toast.show{opacity:1}
 </style>
 </head>
 <body>
 <div class="container">
   <div class="header">
-    <a href="index.html" class="back-btn">← رجوع</a>
-    <div class="page-title">💰 ماليتي</div>
-    <div class="spacer"></div>
+    <a href="index.html" class="back">← رجوع</a>
+    <div class="title">💰 ماليتي</div>
+    <div style="width:60px"></div>
   </div>
-  <div class="main-tabs">
-    <button class="main-tab active" onclick="switchView('overview')">📊 نظرة</button>
-    <button class="main-tab" onclick="switchView('income')">💵 دخلي</button>
-    <button class="main-tab" onclick="switchView('obligations')">📌 التزاماتي</button>
-    <button class="main-tab" onclick="switchView('goals')">🎯 أهدافي</button>
-    <button class="main-tab" onclick="switchView('expenses')">💸 مصاريفي</button>
+  <div class="tabs">
+    <button class="tab active" onclick="go('overview')">📊 نظرة</button>
+    <button class="tab" onclick="go('income')">💵 دخلي</button>
+    <button class="tab" onclick="go('obligations')">📌 التزاماتي</button>
+    <button class="tab" onclick="go('goals')">🎯 أهدافي</button>
+    <button class="tab" onclick="go('expenses')">💸 مصاريفي</button>
   </div>
-  <div id="viewContent"></div>
+  <div id="view"></div>
 </div>
-<button class="add-btn" id="addBtn" onclick="openAddModal()">➕ إضافة</button>
-<div class="modal-overlay" id="modal" onclick="closeModalOnBg(event)">
-  <div class="modal" onclick="event.stopPropagation()">
-    <div class="modal-title" id="modalTitle">مصروف جديد</div>
-    <div id="txFields">
-      <label class="modal-label">المبلغ</label>
-      <input type="number" class="modal-input" id="txAmount" placeholder="50" step="0.01">
-      <label class="modal-label">الوصف</label>
-      <input type="text" class="modal-input" id="txDesc" placeholder="قهوة الصباح">
-      <div id="catSection">
-        <label class="modal-label">التصنيف (اكتبي أو اختاري)</label>
-        <input type="text" class="modal-input" id="catCustom" placeholder="مثلاً: هدايا">
-        <div class="category-select" id="categorySelect"></div>
-      </div>
-      <label class="modal-label">التاريخ</label>
-      <input type="date" class="modal-input" id="txDate">
-    </div>
-    <div id="goalFields" style="display:none">
-      <label class="modal-label">اسم الهدف</label>
-      <input type="text" class="modal-input" id="goalName" placeholder="لابتوب جديد">
-      <div class="row-2">
-        <div>
-          <label class="modal-label">المطلوب</label>
-          <input type="number" class="modal-input" id="goalTarget" placeholder="5000">
-        </div>
-        <div>
-          <label class="modal-label">المجمّع</label>
-          <input type="number" class="modal-input" id="goalSaved" placeholder="0">
-        </div>
-      </div>
-    </div>
+<button class="add" id="addBtn" onclick="openModal()">➕ إضافة</button>
+
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()">
+  <div class="modal-content" onclick="event.stopPropagation()">
+    <div class="modal-title" id="modalTitle"></div>
+    <input class="modal-input" id="mAmount" type="number" placeholder="المبلغ">
+    <input class="modal-input" id="mDesc" type="text" placeholder="الوصف / الاسم">
+    <input class="modal-input" id="mCat" type="text" placeholder="التصنيف (اكتبي أي شي)">
+    <div id="dateWrap"><input class="modal-input" id="mDate" type="date"></div>
     <div class="modal-actions">
       <button class="modal-btn secondary" onclick="closeModal()">إلغاء</button>
-      <button class="modal-btn primary" onclick="addFromModal()">إضافة</button>
+      <button class="modal-btn primary" onclick="saveModal()">حفظ</button>
     </div>
   </div>
 </div>
-<div class="toast" id="toast">✓ تم الحفظ</div>
-<script>
-let transactions=[],obligations=[],goals=[],salaries={};
-try{transactions=JSON.parse(localStorage.getItem('financeTransactions')||'[]')}catch(e){}
-try{obligations=JSON.parse(localStorage.getItem('financeObligations')||'[]')}catch(e){}
-try{goals=JSON.parse(localStorage.getItem('financeGoals')||'[]')}catch(e){}
-try{salaries=JSON.parse(localStorage.getItem('financeSalaries')||'{}')}catch(e){}
-let currentView='overview';
-let currentMonth=new Date();currentMonth.setDate(1);
-let currentModalType='expense';
-let selectedCategory='أكل';
-let addToGoalId=null;
-const EXPENSE_CATEGORIES=[{id:'أكل',icon:'🍽️'},{id:'مواصلات',icon:'🚗'},{id:'تسوق',icon:'🛍️'},{id:'فواتير',icon:'📄'},{id:'صحة',icon:'💊'},{id:'ترفيه',icon:'🎬'},{id:'تعليم',icon:'📚'},{id:'أخرى',icon:'📦'}];
-const arabicMonths=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
-function dateKey(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
-function monthKey(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')}
-function save(){try{localStorage.setItem('financeTransactions',JSON.stringify(transactions));localStorage.setItem('financeObligations',JSON.stringify(obligations));localStorage.setItem('financeGoals',JSON.stringify(goals));localStorage.setItem('financeSalaries',JSON.stringify(salaries))}catch(e){}}
-function escapeHtml(t){const div=document.createElement('div');div.textContent=t;return div.innerHTML}
-function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2000)}
-function formatMoney(n){return Number(n||0).toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:2})}
-function switchView(view){currentView=view;document.querySelectorAll('.main-tab').forEach((btn,i)=>{const views=['overview','income','obligations','goals','expenses'];btn.classList.toggle('active',views[i]===view)});document.getElementById('addBtn').style.display=(view==='obligations'||view==='expenses')?'flex':'none';render()}
-function navigate(delta){currentMonth.setMonth(currentMonth.getMonth()+delta);render()}
-function getSalary(mk){if(salaries[mk])return salaries[mk];const keys=Object.keys(salaries).filter(k=>k<mk).sort();if(keys.length>0)return salaries[keys[keys.length-1]];return 0}
-function render(){const c=document.getElementById('viewContent');if(currentView==='overview')rOverview(c);else if(currentView==='income')rIncome(c);else if(currentView==='obligations')rObligations(c);else if(currentView==='goals')rGoals(c);else if(currentView==='expenses')rExpenses(c)}
+<div class="toast" id="toast"></div>
 
- function rOverview(c){
-  const mk=monthKey(currentMonth);
-  const salary=getSalary(mk);
-  const oblTotal=obligations.reduce((s,o)=>s+Number(o.amount||0),0);
-  const txExp=transactions.filter(t=>t.type==='expense'&&t.date.startsWith(mk));
-  const txExpTotal=txExp.reduce((s,t)=>s+Number(t.amount||0),0);
-  const remaining=salary-oblTotal-txExpTotal;
-  let h=`<div class="month-nav"><button class="nav-btn" onclick="navigate(-1)">›</button><div class="current-date">${arabicMonths[currentMonth.getMonth()]} ${currentMonth.getFullYear()}</div><button class="nav-btn" onclick="navigate(1)">‹</button></div>
-  <div class="summary-grid">
-    <div class="summary-card income"><div class="summary-label">💵 الراتب</div><div class="summary-amount">${formatMoney(salary)} <span class="summary-currency">د.إ</span></div></div>
-    <div class="summary-card obligation"><div class="summary-label">📌 الالتزامات</div><div class="summary-amount">${formatMoney(oblTotal)} <span class="summary-currency">د.إ</span></div></div>
-    <div class="summary-card expense"><div class="summary-label">💸 المصاريف</div><div class="summary-amount">${formatMoney(txExpTotal)} <span class="summary-currency">د.إ</span></div></div>
-    <div class="summary-card net"><div class="summary-label">💎 الباقي لك</div><div class="summary-amount" style="color:${remaining>=0?'#6B8E7B':'#C97B7B'}">${formatMoney(remaining)} <span class="summary-currency">د.إ</span></div></div>
-  </div>`;
-  if(goals.length>0){
-    h+=`<div class="goals-section"><div class="section-title">🎯 كم باقي لكل هدف؟</div>`;
-    goals.forEach(g=>{
-      const left=Math.max(0,(g.target||0)-(g.saved||0));
-      const percent=g.target>0?Math.min(100,Math.round(((g.saved||0)/g.target)*100)):0;
-      h+=`<div class="goal-item">
-        <div class="goal-name">${escapeHtml(g.name)}</div>
-        <div class="goal-amounts">✅ مجمّع: ${formatMoney(g.saved)} د.إ</div>
-        <div class="goal-left">🎯 باقي: ${formatMoney(left)} د.إ</div>
-        <div class="goal-progress-bar"><div class="goal-progress-fill" style="width:${percent}%"></div></div>
-        <div class="goal-amounts">${percent}% مكتمل</div>
+<script>
+let tx = JSON.parse(localStorage.getItem('finTx') || '[]');
+let obl = JSON.parse(localStorage.getItem('finObl') || '[]');
+let goals = JSON.parse(localStorage.getItem('finGoals') || '[]');
+let sal = JSON.parse(localStorage.getItem('finSal') || '{}');
+let cur = 'overview';
+let curMonth = new Date();
+let modalType = '';
+
+function save(){ localStorage.setItem('finTx', JSON.stringify(tx)); localStorage.setItem('finObl', JSON.stringify(obl)); localStorage.setItem('finGoals', JSON.stringify(goals)); localStorage.setItem('finSal', JSON.stringify(sal)); }
+function toast(m){ let t = document.getElementById('toast'); t.textContent = m; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'), 2000); }
+function mk(){ return curMonth.getFullYear() + '-' + String(curMonth.getMonth()+1).padStart(2,'0'); }
+function dk(){ return new Date().toISOString().split('T')[0]; }
+function money(n){ return Number(n||0).toLocaleString('en-US'); }
+function salOf(m){ if(sal[m]) return sal[m]; let k = Object.keys(sal).filter(x=>x<m).sort(); return k.length ? sal[k[k.length-1]] : 0; }
+function go(v){ cur = v; document.querySelectorAll('.tab').forEach((b,i)=>b.classList.toggle('active', ['overview','income','obligations','goals','expenses'][i]===v)); document.getElementById('addBtn').style.display = (v==='obligations'||v==='expenses') ? 'block' : 'none'; render(); }
+
+function render(){
+  let c = document.getElementById('view');
+  let m = mk();
+  let s = salOf(m);
+  let o = obl.reduce((a,b)=>a+Number(b.amount||0),0);
+  let e = tx.filter(x=>x.date.startsWith(m)).reduce((a,b)=>a+Number(b.amount||0),0);
+  let left = s - o - e;
+
+  if(cur==='overview'){
+    c.innerHTML = `
+      <div class="board">
+        <div class="status"><button onclick="nav(-1)">›</button><span>${curMonth.getFullYear()} ${curMonth.getMonth()+1}</span><button onclick="nav(1)">‹</button></div>
+        <div class="grid">
+          <div class="card inc"><small>💵 الراتب</small><b>${money(s)}</b></div>
+          <div class="card obl"><small>📌 الالتزامات</small><b>${money(o)}</b></div>
+          <div class="card exp"><small>💸 المصاريف</small><b>${money(e)}</b></div>
+          <div class="card net"><small>💎 الباقي</small><b style="color:${left>=0?'#6B8E7B':'#C97B7B'}">${money(left)}</b></div>
+        </div>
+        ${goals.length ? `<div class="box"><div class="item-title" style="margin-bottom:10px">🎯 كم باقي لكل هدف؟</div>` + goals.map(g=>{
+          let p = g.target ? Math.min(100, Math.round((g.saved/g.target)*100)) : 0;
+          let r = Math.max(0, (g.target||0) - (g.saved||0));
+          return `<div class="item"><div class="item-info"><div class="item-title">${g.name}</div><div class="item-sub">✅ ${money(g.saved)} / 🎯 ${money(g.target)}</div><div class="item-sub" style="color:#B8935A;font-weight:700">باقي: ${money(r)}</div><div class="bar"><div style="width:${p}%"></div></div></div></div>`;
+        }).join('') + `</div>` : ''}
       </div>`;
-    });
-    h+=`</div>`;
   }
-  c.innerHTML=h;
+  else if(cur==='income'){
+    c.innerHTML = `<div class="board"><div class="box"><div class="item-title" style="margin-bottom:10px">💵 راتب الشهر</div><input class="inp" id="salInp" type="number" value="${s||''}"><button class="btn" onclick="saveSal()">💾 حفظ</button></div></div>`;
+  }
+  else if(cur==='obligations'){
+    c.innerHTML = `<div class="board">${obl.length ? obl.map(x=>`<div class="item"><div class="item-info"><div class="item-title">${x.name}</div><div class="item-sub">${money(x.amount)} د.إ</div></div><button class="item-del" onclick="delObl('${x.id}')">🗑️</button></div>`).join('') : '<div style="text-align:center;padding:20px;color:#aaa">لا التزامات</div>'}</div>`;
+  }
+  else if(cur==='goals'){
+    c.innerHTML = `<div class="board">${goals.length ? goals.map(g=>{
+      let p = g.target ? Math.min(100, Math.round((g.saved/g.target)*100)) : 0;
+      return `<div class="item"><div class="item-info"><div class="item-title">${g.name}</div><div class="item-sub">${money(g.saved)} / ${money(g.target)}</div><div class="bar"><div style="width:${p}%"></div></div></div><button class="item-del" onclick="delGoal('${g.id}')">🗑️</button></div>`;
+    }).join('') : '<div style="text-align:center;padding:20px;color:#aaa">لا أهداف</div>'}<button class="btn" onclick="openModal('goal')">➕ هدف جديد</button></div>`;
+  }
+  else if(cur==='expenses'){
+    let list = tx.filter(x=>x.date.startsWith(m)).sort((a,b)=>b.date.localeCompare(a.date));
+    c.innerHTML = `<div class="board">${list.length ? list.map(x=>`<div class="item"><div class="item-info"><div class="item-title">${x.desc}</div><div class="item-sub">${x.cat} · ${x.date}</div></div><div style="font-weight:700;color:#C97B7B">-${money(x.amount)}</div><button class="item-del" onclick="delTx('${x.id}')">🗑️</button></div>`).join('') : '<div style="text-align:center;padding:20px;color:#aaa">لا مصاريف</div>'}</div>`;
+  }
 }
-function rIncome(c){
-  const mk=monthKey(currentMonth);
-  const salary=getSalary(mk);
-  let h=`<div class="month-nav"><button class="nav-btn" onclick="navigate(-1)">›</button><div class="current-date">${arabicMonths[currentMonth.getMonth()]} ${currentMonth.getFullYear()}</div><button class="nav-btn" onclick="navigate(1)">‹</button></div>
-  <div class="salary-box">
-    <div class="salary-label">💵 راتب الشهر</div>
-    <div class="salary-display">${formatMoney(salary)} د.إ</div>
-    <input type="number" class="salary-input" id="salaryEdit" placeholder="اكتبي الراتب" value="${salary||''}" step="0.01">
-    <button class="salary-btn" onclick="saveSalary()">💾 حفظ</button>
-    <div class="salary-hint">✨ يُحفظ تلقائياً للشهر الجديد</div>
-  </div>`;
-  c.innerHTML=h;
-}
-function saveSalary(){const mk=monthKey(currentMonth);const val=parseFloat(document.getElementById('salaryEdit').value);if(isNaN(val)||val<0){showToast('أدخلي مبلغ صحيح');return}salaries[mk]=val;save();showToast('✓ تم حفظ الراتب');render()}
-function rObligations(c){
-  let h=`<div class="obligations-section"><div class="section-title">📌 التزاماتي الشهرية</div>`;
-  if(obligations.length===0){h+=`<div class="empty-state"><span class="empty-state-icon">📌</span>ما فيه التزامات بعد</div>`}
-  else{obligations.forEach(o=>{h+=`<div class="obligation-item"><div class="obligation-info"><div class="obligation-name">${escapeHtml(o.name)}</div><div class="obligation-amount">${formatMoney(o.amount)} د.إ</div></div><button class="obligation-delete" onclick="deleteObligation('${o.id}')">🗑️</button></div>`})}
-  h+=`<button class="add-obl-btn" onclick="openObligationModal()">➕ إضافة التزام</button></div>`;
-  c.innerHTML=h;
-}
-function rGoals(c){
-  let h=`<div class="goals-section"><div class="section-title">🎯 أهدافي المالية</div>`;
-  if(goals.length===0){h+=`<div class="empty-state"><span class="empty-state-icon">🎯</span>ما فيه أهداف بعد</div>`}
-  else{goals.forEach(g=>{
-    const percent=g.target>0?Math.min(100,Math.round(((g.saved||0)/g.target)*100)):0;
-    const left=Math.max(0,(g.target||0)-(g.saved||0));
-    h+=`<div class="goal-item"><div class="goal-name">${escapeHtml(g.name)}</div><div class="goal-amounts">${formatMoney(g.saved)} / ${formatMoney(g.target)} د.إ (${percent}%)</div><div class="goal-left">🎯 باقي: ${formatMoney(left)} د.إ</div><div class="goal-progress-bar"><div class="goal-progress-fill" style="width:${percent}%"></div></div><div class="goal-actions"><button class="goal-btn primary" onclick="openAddToGoal('${g.id}')">+ إضافة مبلغ</button><button class="goal-btn" onclick="deleteGoal('${g.id}')">🗑️</button></div></div>`;
-  })}
-  h+=`<button class="add-goal-btn" onclick="openGoalModal()">➕ هدف جديد</button></div>`;
-  c.innerHTML=h;
-}
-function rExpenses(c){
-  const mk=monthKey(currentMonth);
-  const list=transactions.filter(t=>t.type==='expense'&&t.date.startsWith(mk)).sort((a,b)=>b.date.localeCompare(a.date));
-  let h=`<div class="month-nav"><button class="nav-btn" onclick="navigate(-1)">›</button><div class="current-date">${arabicMonths[currentMonth.getMonth()]} ${currentMonth.getFullYear()}</div><button class="nav-btn" onclick="navigate(1)">‹</button></div>`;
-  if(list.length===0){h+=`<div class="empty-state"><span class="empty-state-icon">💸</span>لا مصاريف في هذا الشهر</div>`}
-  else{h+='<div class="transactions-list">';
-    list.forEach(t=>{const cat=EXPENSE_CATEGORIES.find(c=>c.id===t.category);const [y,m,d]=t.date.split('-').map(Number);h+=`<div class="transaction"><div class="transaction-icon">${cat?cat.icon:'📦'}</div><div class="transaction-info"><div class="transaction-title">${escapeHtml(t.desc)}</div><div class="transaction-meta">${t.category} · ${d}/${m}</div></div><div class="transaction-amount">-${formatMoney(t.amount)}</div><button class="transaction-delete" onclick="deleteTx('${t.id}')">🗑️</button></div>`});
-    h+='</div>'}
-  c.innerHTML=h;
-}
-function openAddModal(){if(currentView==='obligations'){openObligationModal();return}if(currentView==='expenses'){openTxModal();return}}
-function openTxModal(){
-  currentModalType='expense';
-  document.getElementById('modalTitle').textContent='مصروف جديد 💸';
-  document.getElementById('txFields').style.display='block';
-  document.getElementById('goalFields').style.display='none';
-  document.getElementById('txAmount').value='';
-  document.getElementById('txDesc').value='';
-  document.getElementById('txDesc').placeholder='قهوة الصباح';
-  document.getElementById('catCustom').value='';
-  document.getElementById('txDate').value=dateKey(new Date());
-  selectedCategory=EXPENSE_CATEGORIES[0].id;
-  renderCategorySelect();
-  document.getElementById('catSection').style.display='block';
-  document.getElementById('txDate').parentElement.style.display='block';
+function nav(d){ curMonth.setMonth(curMonth.getMonth()+d); render(); }
+function saveSal(){ sal[mk()] = parseFloat(document.getElementById('salInp').value) || 0; save(); toast('✓ تم الحفظ'); render(); }
+function delObl(id){ if(confirm('تأكيد؟')){ obl = obl.filter(x=>x.id!==id); save(); render(); } }
+function delGoal(id){ if(confirm('تأكيد؟')){ goals = goals.filter(x=>x.id!==id); save(); render(); } }
+function delTx(id){ if(confirm('تأكيد؟')){ tx = tx.filter(x=>x.id!==id); save(); render(); } }
+
+function openModal(type){
+  if(!type) type = cur==='obligations' ? 'obligation' : 'expense';
+  modalType = type;
+  document.getElementById('modalTitle').textContent = type==='expense' ? 'مصروف جديد 💸' : type==='obligation' ? 'التزام جديد 📌' : 'هدف مالي 🎯';
+  document.getElementById('mAmount').value = '';
+  document.getElementById('mDesc').value = '';
+  document.getElementById('mCat').value = '';
+  document.getElementById('mDate').value = dk();
+  document.getElementById('mCat').style.display = type==='expense' ? 'block' : 'none';
+  document.getElementById('dateWrap').style.display = type==='expense' ? 'block' : 'none';
   document.getElementById('modal').classList.add('show');
 }
-function openObligationModal(){
-  currentModalType='obligation';
-  document.getElementById('modalTitle').textContent='التزام جديد 📌';
-  document.getElementById('txFields').style.display='block';
-  document.getElementById('goalFields').style.display='none';
-  document.getElementById('txAmount').value='';
-  document.getElementById('txDesc').value='';
-  document.getElementById('txDesc').placeholder='إيجار، فاتورة كهرباء...';
-  document.getElementById('catSection').style.display='none';
-  document.getElementById('txDate').parentElement.style.display='none';
-  document.getElementById('modal').classList.add('show');
-}
-function openGoalModal(){
-  currentModalType='goal';
-  document.getElementById('modalTitle').textContent='هدف مالي جديد 🎯';
-  document.getElementById('txFields').style.display='none';
-  document.getElementById('goalFields').style.display='block';
-  document.getElementById('goalName').value='';
-  document.getElementById('goalTarget').value='';
-  document.getElementById('goalSaved').value='0';
-  document.getElementById('modal').classList.add('show');
-}
-function openAddToGoal(id){
-  addToGoalId=id;
-  currentModalType='addtogoal';
-  document.getElementById('modalTitle').textContent='إضافة مبلغ للهدف';
-  document.getElementById('txFields').style.display='none';
-  document.getElementById('goalFields').style.display='none';
-  const extra=document.getElementById('extraFields');
-  if(extra)extra.remove();
-  const div=document.createElement('div');
-  div.id='extraFields';
-  div.innerHTML='<label class="modal-label">المبلغ</label><input type="number" class="modal-input" id="addGoalAmount" placeholder="100" step="0.01">';
-  document.querySelector('.modal-actions').parentElement.insertBefore(div,document.querySelector('.modal-actions'));
-  document.getElementById('modal').classList.add('show');
-}
-function renderCategorySelect(){
-  const sel=document.getElementById('categorySelect');sel.innerHTML='';
-  EXPENSE_CATEGORIES.forEach(c=>{
-    const btn=document.createElement('button');
-    btn.className='cat-opt'+(selectedCategory===c.id?' selected':'');
-    btn.textContent=`${c.icon} ${c.id}`;
-    btn.onclick=()=>{selectedCategory=c.id;document.getElementById('catCustom').value='';renderCategorySelect()};
-    sel.appendChild(btn);
-  });
-}
-function closeModal(){document.getElementById('modal').classList.remove('show');const extra=document.getElementById('extraFields');if(extra)extra.remove();document.getElementById('catSection').style.display='block';document.getElementById('txDate').parentElement.style.display='block';addToGoalId=null}
-function closeModalOnBg(e){if(e.target.id==='modal')closeModal()}
-function addFromModal(){
-  if(currentModalType==='expense'){
-    const amount=parseFloat(document.getElementById('txAmount').value);
-    const desc=document.getElementById('txDesc').value.trim();
-    if(!amount||amount<=0){showToast('أدخلي مبلغ صحيح');return}
-    const date=document.getElementById('txDate').value||dateKey(new Date());
-    const customCat=document.getElementById('catCustom').value.trim();
-    const finalCat=customCat||selectedCategory;
-    transactions.push({id:'tx_'+Date.now()+'_'+Math.random().toString(36).substr(2,4),type:'expense',amount,desc:desc||finalCat,category:finalCat,date});
-    save();closeModal();render();showToast('✓
+function closeModal(){ document.getElementById('modal').classList.remove('show'); }
+function saveModal(){
+  let amt = parseFloat(document.getElementById('mAmount').value);
+  let desc = document.getElementById('mDesc').value.trim();
+  if(!amt || amt<=0 || !desc){ toast('أكملي البيانات'); return; }
+  if(modalType==='expense'){
+    tx.push({id:Date.now(), amount:amt, desc, cat:document.getElementById('mCat').value.trim()||'أخرى', date:document.getElementById('mDate').value});
+  } else if(modalType==='obligation'){
+    obl.push({id:Date.now(), amount:amt, name:desc});
+  } else if(modalType==='goal'){
+    goals.push({id:Date.now(), target:amt, saved:0, name:desc});
   }
-  else if(currentModalType==='obligation'){
-    const amount=parseFloat(document.getElementById('txAmount').value);
-    const desc=document.getElementById('txDesc').value.trim();
-    if(!amount||amount<=0){showToast('أدخلي مبلغ');return}
-    if(!desc){showToast('اكتبي اسم الالتزام');return}
-    obligations.push({id:'o_'+Date.now()+'_'+Math.random().toString(36).substr(2,4),name:desc,amount});
-    save();closeModal();render();showToast('✓ تمت الإضافة');
-  }
-  else if(currentModalType==='goal'){
-    const name=document.getElementById('goalName').value.trim();
-    const target=parseFloat(document.getElementById('goalTarget').value);
-    const saved=parseFloat(document.getElementById('goalSaved').value)||0;
-    if(!name||!target||target<=0){showToast('أكملي البيانات');return}
-    goals.push({id:'g_'+Date.now()+'_'+Math.random().toString(36).substr(2,4),name,target,saved});
-    save();closeModal();render();showToast('✓ تم إنشاء الهدف');
-  }
-  else if(currentModalType==='addtogoal'){
-    const amount=parseFloat(document.getElementById('addGoalAmount').value);
-    if(!amount||amount<=0){showToast('أدخلي مبلغ');return}
-    const goal=goals.find(g=>g.id===addToGoalId);
-    if(goal){goal.saved=(goal.saved||0)+amount;save()}
-    closeModal();render();showToast('✓ تمت الإضافة');
-  }
+  save(); closeModal(); render(); toast('✓ تم الحفظ');
 }
-function deleteTx(id){if(!confirm('تأكيد الحذف؟'))return;transactions=transactions.filter(t=>t.id!==id);save();render();showToast('✓ تم الحذف')}
-function deleteObligation(id){if(!confirm('تأكيد الحذف؟'))return;obligations=obligations.filter(o=>o.id!==id);save();render();showToast('✓ تم الحذف')}
-function deleteGoal(id){if(!confirm('تأكيد حذف الهدف؟'))return;goals=goals.filter(g=>g.id!==id);save();render();showToast('✓ تم الحذف')}
 render();
 </script>
 </body>
 </html>
-                                           
