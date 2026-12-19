@@ -85,6 +85,7 @@ footer{text-align:center;margin-top:40px;font-size:12px;color:var(--text3);font-
 <a href="goals.html" class="card"><span class="card-icon">🎯</span><div class="card-title">أهدافي</div><div class="card-desc">أحلامي وخطواتي</div></a>
 <a href="finance.html" class="card"><span class="card-icon">💰</span><div class="card-title">ماليتي</div><div class="card-desc">مصاريف · دخل · أهداف</div></a>
 <a href="selfcare.html" class="card"><span class="card-icon">🌸</span><div class="card-title">عنايتي بنفسي</div><div class="card-desc">روتين · مزاج · طاقة</div></a>
+<a href="#" onclick="openCollage();return false;" class="card"><span class="card-icon">🎨</span><div class="card-title">الكولاج</div><div class="card-desc">قصاصات · صور · أشكال</div></a>
 </div>
 <footer>مساحتي · مساحة هادئة لنموك 🌿</footer>
 </div>
@@ -113,6 +114,34 @@ footer{text-align:center;margin-top:40px;font-size:12px;color:var(--text3);font-
 </div>
 <div class="cp-actions"><button class="cp-action cp-cancel" onclick="closeColorPicker()">إلغاء</button><button class="cp-action cp-ok" onclick="applyPickedColor()">موافقة</button></div>
 </div>
+</div>
+
+<!-- نافذة الكولاج -->
+<div id="collageModal" style="position:fixed;inset:0;background:rgba(0,0,0,0.7);display:none;align-items:center;justify-content:center;z-index:400;backdrop-filter:blur(4px);padding:20px">
+  <div style="background:#F5F0E8;border-radius:20px;padding:20px;width:100%;max-width:700px;max-height:90vh;overflow-y:auto;position:relative">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+      <h2 style="color:#C9A96E;font-size:20px">🎨 الكولاج</h2>
+      <button onclick="closeCollage()" style="background:none;border:none;font-size:24px;color:#6B756F;cursor:pointer">✕</button>
+    </div>
+    <div style="background:#fff;border-radius:16px;padding:14px;margin-bottom:12px">
+      <div style="color:#C9A96E;font-size:14px;font-weight:700;margin-bottom:10px">🎨 الشكل</div>
+      <div id="collageShapes" style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px"></div>
+    </div>
+    <div style="background:#fff;border-radius:16px;padding:14px;margin-bottom:12px">
+      <div style="color:#C9A96E;font-size:14px;font-weight:700;margin-bottom:10px">📸 الصور</div>
+      <input type="file" id="collageFileInput" accept="image/*" multiple style="display:none" onchange="collageAddImages(event)">
+      <button onclick="document.getElementById('collageFileInput').click()" style="width:100%;padding:14px;border-radius:12px;border:2px dashed #C9A96E;background:rgba(201,169,110,0.05);cursor:pointer;font-family:inherit;font-size:14px;color:#C9A96E;font-weight:700;margin-bottom:10px">📤 اختاري الصور</button>
+      <div id="collageImages" style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px"></div>
+    </div>
+    <div style="background:#fff;border-radius:16px;padding:14px;margin-bottom:12px">
+      <div style="color:#C9A96E;font-size:14px;font-weight:700;margin-bottom:10px">🖼️ المعاينة</div>
+      <canvas id="collageCanvas" width="600" height="600" style="width:100%;border-radius:12px;background:#F5F0E8"></canvas>
+    </div>
+    <div style="display:flex;gap:10px">
+      <button onclick="collageClear()" style="flex:1;padding:12px;border:none;border-radius:12px;background:rgba(201,123,123,0.15);color:#C97B7B;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer">🗑️ مسح</button>
+      <button onclick="collageSave()" style="flex:1;padding:12px;border:none;border-radius:12px;background:linear-gradient(135deg,#C9A96E,#B8935A);color:#fff;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer">💾 حفظ كصورة</button>
+    </div>
+  </div>
 </div>
 
 <script>
@@ -509,6 +538,144 @@ items.forEach(it=>{it.x+=it.vx+Math.sin(t+it.y/100)*0.5;it.y+=it.vy;it.rot+=it.r
 bgAnimId=requestAnimationFrame(anim);
 }
 anim();
+}
+
+// ===== الكولاج =====
+let collageImages=[];
+let collageShape='grid';
+let collageCanvas=null;
+let collageCtx=null;
+
+function openCollage(){
+document.getElementById('collageModal').style.display='flex';
+collageCanvas=document.getElementById('collageCanvas');
+collageCtx=collageCanvas.getContext('2d');
+renderCollageShapes();
+renderCollageImages();
+drawCollage();
+}
+function closeCollage(){document.getElementById('collageModal').style.display='none'}
+
+function renderCollageShapes(){
+const shapes=[{id:'grid',icon:'⊞',label:'شبكة'},{id:'circle',icon:'●',label:'دائرة'},{id:'heart',icon:'♥',label:'قلب'},{id:'strip',icon:'≡',label:'شريط'}];
+const g=document.getElementById('collageShapes');g.innerHTML='';
+shapes.forEach(s=>{
+const b=document.createElement('button');
+b.style.cssText='padding:12px 6px;border-radius:12px;border:2px solid '+(collageShape===s.id?'#C9A96E':'rgba(201,169,110,0.2)')+';background:'+(collageShape===s.id?'rgba(201,169,110,0.15)':'#fff')+';cursor:pointer;font-family:inherit;font-size:11px;color:'+(collageShape===s.id?'#C9A96E':'#6B756F')+';font-weight:600';
+b.innerHTML='<span style="font-size:20px;display:block;margin-bottom:4px">'+s.icon+'</span>'+s.label;
+b.onclick=()=>{collageShape=s.id;renderCollageShapes();drawCollage()};
+g.appendChild(b);
+});
+}
+
+function collageAddImages(e){
+const files=e.target.files;
+for(let i=0;i<files.length;i++){
+const reader=new FileReader();
+reader.onload=(ev)=>{
+const img=new Image();
+img.onload=()=>{collageImages.push(img);renderCollageImages();drawCollage()};
+img.src=ev.target.result;
+};
+reader.readAsDataURL(files[i]);
+}
+e.target.value='';
+}
+
+function renderCollageImages(){
+const g=document.getElementById('collageImages');g.innerHTML='';
+collageImages.forEach((img,idx)=>{
+const d=document.createElement('div');
+d.style.cssText='position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden';
+d.innerHTML='<img src="'+img.src+'" style="width:100%;height:100%;object-fit:cover"><button onclick="collageRemove('+idx+')" style="position:absolute;top:2px;left:2px;width:22px;height:22px;border-radius:50%;background:rgba(201,123,123,0.9);color:#fff;border:none;cursor:pointer;font-size:12px">✕</button>';
+g.appendChild(d);
+});
+}
+
+function collageRemove(idx){collageImages.splice(idx,1);renderCollageImages();drawCollage()}
+function collageClear(){if(!confirm('مسح كل الصور؟'))return;collageImages=[];renderCollageImages();drawCollage()}
+
+function drawCollage(){
+if(!collageCtx)return;
+const W=collageCanvas.width,H=collageCanvas.height;
+collageCtx.fillStyle='#F5F0E8';collageCtx.fillRect(0,0,W,H);
+if(collageImages.length===0){
+collageCtx.fillStyle='#C9C9C9';collageCtx.font='24px Tajawal';collageCtx.textAlign='center';
+collageCtx.fillText('اختاري صور',W/2,H/2);return;
+}
+if(collageShape==='grid')collageDrawGrid(W,H);
+else if(collageShape==='circle')collageDrawCircle(W,H);
+else if(collageShape==='heart')collageDrawHeart(W,H);
+else if(collageShape==='strip')collageDrawStrip(W,H);
+}
+
+function collageDrawGrid(W,H){
+const cols=Math.ceil(Math.sqrt(collageImages.length));
+const rows=Math.ceil(collageImages.length/cols);
+const cw=W/cols,ch=H/rows,gap=8;
+collageImages.forEach((img,i)=>{
+const x=(i%cols)*cw+gap/2;
+const y=Math.floor(i/cols)*ch+gap/2;
+collageCover(img,x,y,cw-gap,ch-gap);
+});
+}
+
+function collageDrawCircle(W,H){
+const cx=W/2,cy=H/2,R=Math.min(W,H)*0.42,n=collageImages.length;
+collageImages.forEach((img,i)=>{
+const angle=(Math.PI*2/n)*i-Math.PI/2;
+const x=cx+Math.cos(angle)*R*0.55;
+const y=cy+Math.sin(angle)*R*0.55;
+const size=R*0.6;
+collageCtx.save();
+collageCtx.beginPath();
+collageCtx.arc(x,y,size/2,0,Math.PI*2);
+collageCtx.clip();
+collageCover(img,x-size/2,y-size/2,size,size);
+collageCtx.restore();
+});
+}
+
+function collageDrawHeart(W,H){
+const cx=W/2,cy=H/2,scale=Math.min(W,H)/650;
+collageCtx.save();
+collageCtx.beginPath();
+for(let t=0;t<=Math.PI*2;t+=0.01){
+const x=16*Math.pow(Math.sin(t),3);
+const y=-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t));
+const px=cx+x*scale*13,py=cy+y*scale*13;
+if(t===0)collageCtx.moveTo(px,py);else collageCtx.lineTo(px,py);
+}
+collageCtx.closePath();
+collageCtx.clip();
+const n=collageImages.length;
+collageImages.forEach((img,i)=>{collageCover(img,i*(W/n),0,W/n,H)});
+collageCtx.restore();
+}
+
+function collageDrawStrip(W,H){
+const gap=8,n=collageImages.length;
+const h=(H-gap*(n+1))/n;
+collageImages.forEach((img,i)=>{
+const y=gap+i*(h+gap);
+collageCover(img,gap,y,W-gap*2,h);
+});
+}
+
+function collageCover(img,x,y,w,h){
+const ir=img.width/img.height,br=w/h;
+let sx=0,sy=0,sw=img.width,sh=img.height;
+if(ir>br){sw=img.height*br;sx=(img.width-sw)/2}
+else{sh=img.width/br;sy=(img.height-sh)/2}
+collageCtx.drawImage(img,sx,sy,sw,sh,x,y,w,h);
+}
+
+function collageSave(){
+if(collageImages.length===0){alert('أضيفي صور أولاً');return}
+const link=document.createElement('a');
+link.download='كولاج-'+Date.now()+'.png';
+link.href=collageCanvas.toDataURL('image/png');
+link.click();
 }
 
 setupColorPickerEvents();
