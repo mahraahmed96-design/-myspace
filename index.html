@@ -176,7 +176,7 @@ const FONTS=[
 let settings={};try{settings=JSON.parse(localStorage.getItem('appSettings')||'{}')}catch(e){settings={}}
 let currentColorKey=null;
 let cpColor={h:140,s:30,v:50};
-let bgCanvas,bgCtx,bgAnimId,bgParticles=[];
+let bgAnimId;
 
 function saveSettings(){localStorage.setItem('appSettings',JSON.stringify(settings))}
 function applySettings(){
@@ -284,6 +284,7 @@ document.addEventListener('touchmove',function(e){if(hueDragging)handleHue(e)},{
 document.addEventListener('touchend',function(){hueDragging=false});
 document.getElementById('cpHex').addEventListener('input',function(e){let hex=e.target.value.trim();if(/^#[0-9a-fA-F]{6}$/.test(hex)){const rgb=hexToRgb(hex);cpColor=rgbToHsv(rgb.r,rgb.g,rgb.b);drawColorCanvas()}});
 ['cpR','cpG','cpB'].forEach(function(id){document.getElementById(id).addEventListener('input',function(){const r=parseInt(document.getElementById('cpR').value)||0;const g=parseInt(document.getElementById('cpG').value)||0;const b=parseInt(document.getElementById('cpB').value)||0;cpColor=rgbToHsv(r,g,b);drawColorCanvas()})});
+document.getElementById('colorPickerOverlay').addEventListener('click',function(e){if(e.target===this)closeColorPicker()});
 }
 
 function startBgEffect(effect){
